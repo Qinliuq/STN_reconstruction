@@ -16,6 +16,10 @@ Delivered input (log): GPe arrivals per cell per s and delivered GPe conductance
 
 Paired statistic per readout: d_s = PD_s - healthy_s (same input seed); reported as mean(d) / SE(d), SE = sd/sqrt(n).
 Seeds where a readout is NaN in either state are dropped from that pair (n reported).
+PPC exception: healthy beta episodes are rare (0.5 Hz x 0.15 s), so on 3 s runs most healthy seeds have no valid per-seed
+PPC (< 2 episodes with spikes per cell). PPC is therefore compared UNPAIRED: each PD seed against the healthy PPC pooled
+over all healthy seeds (across-episode PPC_1 with spikes pooled per cell, as in results/ctx_topography); SE = SE of the PD
+seeds only (the pooled healthy value has no seed SE). Rows are marked paired = False.
 Flags: profile bins with n_eff < 8 are flagged; population values use all cells (n = 58; PV+ 12, PV- 46).
 
 Usage: python results/pd_state_E/analyze.py [--out phaseA] [--healthy E_healthy] [--pd E_P0_uniform E_P0_graded ...]
@@ -99,14 +103,22 @@ PER_TYPE = ['norm_beta_PVP', 'norm_beta_PVN', 'ppc_PVP', 'ppc_PVN', 'beta_frac_P
 RAW = ['raw_beta_pow', 'raw_pair_all', 'raw_pair_PVP', 'raw_pair_PVN']
 
 
-def paired(H, P, keys):
+def paired(H, P, keys, Hpool=None):
     rows = []
     for k in keys:
+        if Hpool is not None and k in Hpool:  # unpaired: PD seeds vs pooled healthy
+            v = np.array([P[s][k] for s in P if np.isfinite(P[s][k])])
+            n = len(v)
+            se = v.std(ddof=1) / np.sqrt(n) if n > 1 else np.nan
+            d = v.mean() - Hpool[k]
+            rows.append(dict(readout=k, n=n, paired=False, healthy=Hpool[k], pd=v.mean(), diff=d, se=se,
+                             z=d / se if n > 1 and se > 0 else np.nan, rel_pct=100 * d / abs(Hpool[k])))
+            continue
         seeds = [s for s in P if s in H and np.isfinite(P[s][k]) and np.isfinite(H[s][k])]
         d = np.array([P[s][k] - H[s][k] for s in seeds])
         n = len(d)
         se = d.std(ddof=1) / np.sqrt(n) if n > 1 else np.nan
-        rows.append(dict(readout=k, n=n, healthy=np.mean([H[s][k] for s in seeds]) if n else np.nan,
+        rows.append(dict(readout=k, n=n, paired=True, healthy=np.mean([H[s][k] for s in seeds]) if n else np.nan,
                          pd=np.mean([P[s][k] for s in seeds]) if n else np.nan, diff=d.mean() if n else np.nan, se=se,
                          z=d.mean() / se if n > 1 and se > 0 else np.nan,
                          rel_pct=100 * d.mean() / abs(np.mean([H[s][k] for s in seeds])) if n else np.nan))
@@ -139,21 +151,30 @@ def main():
     pd.DataFrame(per).to_csv(os.path.join(out, 'per_seed.csv'), index=False, float_format='%.5g')
     configs = sorted({r['config'] for r in per})
     H = data[a.healthy]
+    hp = NM.beta_ppc([load(a.healthy, s)[0] for s in seeds if s in H], n_shuffle=0)
+    Hpool = dict(ppc=hp['ppc_mean'], ppc_PVP=hp['ppc_PVP'], ppc_PVN=hp['ppc_PVN'])
+    Hpool_prof, Hpool_neff = np.array(hp['profile_ppc']), np.array(hp['profile_ppc_n_eff'])
+    print(f"healthy PPC pooled over {len(H)} seeds: all {Hpool['ppc']:.4f}, PV+ {Hpool['ppc_PVP']:.4f}, PV- {Hpool['ppc_PVN']:.4f} "
+          f"(valid cells {hp['n_valid']}); per-seed valid: {sum(np.isfinite(H[s]['ppc']) for s in H)}/{len(H)}")
     rows, pjson = [], {'positions': POS.tolist(), 'config': configs}
     for lab in a.pd:
         P = data[lab]
         for grp, keys in (('primary', PRIMARY), ('per_type', PER_TYPE), ('raw (comparison only)', RAW)):
-            for r in paired(H, P, keys):
+            for r in paired(H, P, keys, Hpool):
                 rows.append(dict(pd_state=lab, group=grp, **r))
         # profiles: paired per-seed differences along x
         ss = [s for s in P if s in H]
         for k in ('norm', 'num', 'ppc', 'raw'):
-            D = np.array([np.nan_to_num(profs[(lab, s)][k]) - np.nan_to_num(profs[(a.healthy, s)][k]) for s in ss])
+            if k == 'ppc':  # unpaired: PD seed profiles minus the pooled healthy profile
+                D = np.array([profs[(lab, s)][k] - Hpool_prof for s in P])
+            else:
+                D = np.array([profs[(lab, s)][k] - profs[(a.healthy, s)][k] for s in ss])
             ne = np.mean([profs[(lab, s)]['ppc_neff' if k == 'ppc' else 'neff'] for s in ss], 0)
-            se = D.std(0, ddof=1) / np.sqrt(len(D))
-            pjson[f'{lab}|{k}'] = dict(diff=D.mean(0).tolist(), se=se.tolist(), n_eff=ne.tolist(), flag=(ne < FLAG).tolist(),
+            se = np.nanstd(D, 0, ddof=1) / np.sqrt(np.isfinite(D).sum(0))
+            pjson[f'{lab}|{k}'] = dict(diff=np.nanmean(D, 0).tolist(), se=se.tolist(), n_eff=ne.tolist(), flag=(ne < FLAG).tolist(),
                                        pd=np.mean([profs[(lab, s)][k] for s in ss], 0).tolist(),
-                                       healthy=np.mean([profs[(a.healthy, s)][k] for s in ss], 0).tolist())
+                                       healthy=(Hpool_prof if k == 'ppc' else np.mean([profs[(a.healthy, s)][k] for s in ss], 0)).tolist(),
+                                       paired=k != 'ppc')
     df = pd.DataFrame(rows)
     df.insert(0, 'config', '+'.join(configs))
     df.to_csv(os.path.join(out, 'paired.csv'), index=False, float_format='%.5g')

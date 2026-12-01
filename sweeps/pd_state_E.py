@@ -20,6 +20,10 @@ E = configs.overrides('E')
 PD = {'ctx_state': 'parkinsonian', 'gpe_state': 'parkinsonian'}
 HEALTHY = {'ctx_state': 'healthy', 'gpe_state': 'healthy'}
 DEPTH = {'graded': {}, 'uniform': {'gpe_params': {'beta_width': 1e9}}}
+# supplementary control (added after the Phase A uniform/graded runs): uniform depth at the graded condition's mean group
+# depth (0.498 ~ 0.5; depth = beta_floor 0.2 + (beta_modulation - 0.2) x 1 = 0.5), so uniform and graded deliver the same
+# mean pallidal beta depth. The main 'uniform' condition (depth 1.0, as Dref_uni_pd) delivers ~2x the graded mean.
+DEPTH['uniform05'] = {'gpe_params': {'beta_width': 1e9, 'beta_modulation': 0.5}}
 
 conditions = [{'label': 'E_healthy', 'group': 'healthy', 'x': 0, 'cfg': {**E, **HEALTHY}}]
 for i, (dep, dcfg) in enumerate(DEPTH.items()):
