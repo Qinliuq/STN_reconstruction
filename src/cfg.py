@@ -122,6 +122,10 @@ cfg.channel_block = {}
 # network metrics (src/network_metrics.py) saved after each run to <filename>_metrics.json; computed from t >= metrics_t0 (ms)
 cfg.metrics_t0 = 500
 
+# named configuration label (src/configs.py: 'D' = these defaults, 'E' = D + F1 + F2 + T1); checked by init.py and
+# written into <filename>_metrics.json. Set via configs.overrides(name) in sweep specs.
+cfg.config_name = 'D'
+
 cfg.savePickle = True
 # cfg.verbose = True
 tRange = [0, cfg.duration]

@@ -15,6 +15,12 @@ else:
 
 cfg, netParams = sim.readCmdLineArgs(simConfigDefault='src/cfg.py', netParamsDefault='src/netParams.py')
 
+try:
+    from configs import check as check_config
+except ImportError:
+    from src.configs import check as check_config
+check_config(cfg)  # cfg must match its named configuration (src/configs.py)
+
 sim.create(netParams, cfg)
 
 for cell in sim.net.cells:
