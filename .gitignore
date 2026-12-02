@@ -24,3 +24,4 @@ sweeps/drive_topography_run*.log
 sweeps/edge_artefacts_run*.log
 sweeps/ctx_topography_*.log
 sweeps/pd_state_E_*.log
+results/pd_state_E/katp_lognormal/*.log
