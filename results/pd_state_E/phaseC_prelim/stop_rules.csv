@@ -1,0 +1,6 @@
+label,mean_rate_all,mean_rate_PVP,mean_rate_PVN,silent_frac_PVP,silent_frac_PVN,block_proxy_cells,stop_mean_lt_2Hz,stop_type_outside_rat_range
+E_healthy,23.83,40.32,19.53,0,0,0,False,False
+C_P0_uniform05,21.25,37.49,17.02,0,0,0,False,False
+C_P0_graded,21.49,37.78,17.24,0,0,0,False,False
+C_P1_uniform05,17.63,31.53,14,0,0,0,False,False
+C_P1_graded,17.63,31.38,14.04,0,0,0,False,False
