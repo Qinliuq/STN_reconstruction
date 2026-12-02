@@ -33,7 +33,7 @@ DEPTH = {'uniform05': {'beta_width': 1e9, 'beta_modulation': 0.5}, 'graded': {}}
 # silences every PV- cell in isolation), PD only, k_Ca 20 uM. The per-cell switch (cfg.katp_dist) stays available.
 KATP = {'katp_gbar': 6.5e-6, 'katp_kca': 0.02}
 CTX = {'P2': 0.34, 'P2s': 0.26}
-GPE_BASELINE_MALLET = None  # set after the seed-1 calibration (results/pd_state_E/phaseC/README.md)
+GPE_BASELINE_MALLET = 4.3  # seed-1 calibration: baseline 6 -> GPe 15.1 Hz, 12 -> 19.9 Hz (both depths); linear to 13.7 Hz
 STATES = {
     'P0': ({}, {}),
     'P1': (KATP, {}),
