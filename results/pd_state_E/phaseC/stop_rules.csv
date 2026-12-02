@@ -1,0 +1,14 @@
+label,mean_rate_all,mean_rate_PVP,mean_rate_PVN,silent_frac_PVP,silent_frac_PVN,block_proxy_cells,stop_mean_lt_2Hz,stop_type_outside_rat_range
+E_healthy,23.83,40.32,19.53,0,0,0,False,False
+C_P0_uniform05,21.25,37.49,17.02,0,0,0,False,False
+C_P0_graded,21.49,37.78,17.24,0,0,0,False,False
+C_P1_uniform05,17.63,31.53,14,0,0,0,False,False
+C_P1_graded,17.63,31.38,14.04,0,0,0,False,False
+C_P2_uniform05,12,25.49,8.477,0,0,0,False,False
+C_P2_graded,11.88,25.65,8.283,0,0,0,False,False
+C_P2s_uniform05,11.08,23.79,7.758,0,0,0,False,True
+C_P2s_graded,11.06,23.95,7.701,0,0,0,False,True
+C_P3_uniform05,9.127,19.79,6.344,0,0,1,False,True
+C_P3_graded,9.385,20.22,6.558,0,0,0,False,True
+C_P0m_uniform05,29.66,46.43,25.28,0,0,0,False,False
+C_P0m_graded,29.74,46.51,25.36,0,0,0,False,False
