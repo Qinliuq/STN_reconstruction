@@ -94,3 +94,16 @@ PV+ is 12 cells per run, so its per-type values have larger seed SE.
    - Population ν·m (2.6 SE) and population beta fraction (2.6 SE).
 5. **Raw beta power separates less than the per-spike measures at graded depth** (2.0 SE). Earlier tables based on raw power understated the PD
    separation per spike, because PD rates are 12–18% lower.
+
+## Addendum (Phase C item 5): PPC paired per seed against 20 s healthy references
+
+E_healthy20 runs 20 s (analysis from 0.5 s) for seeds 1–8 with the same inputs as E_healthy. Healthy PPC is then valid in all 8 seeds, and it is ≈ 0 (population −0.0006).
+Pairing is now limited by the 3 s PD runs, where PPC is valid in 6–7 of 8 seeds. Output: `results/pd_state_E/phaseA_ppc20/`.
+
+| PD condition | n | PD PPC | paired z | (earlier unpaired z) | PV+ z | PV− z |
+|---|---|---|---|---|---|---|
+| uniform 1.0 | 7 | 0.081 | 11.7 | 10.8 | 8.2 | 9.9 |
+| uniform 0.5 | 7 | 0.030 | 3.4 | 3.3 | 2.0 | 3.0 |
+| graded | 6 | 0.040 | 6.2 | 5.9 | 6.9 | 5.6 |
+
+The paired values confirm the unpaired ones. Relative changes (`rel_pct`) are meaningless here because healthy PPC is ≈ 0.
