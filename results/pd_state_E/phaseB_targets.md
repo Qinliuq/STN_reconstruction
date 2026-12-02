@@ -102,3 +102,28 @@ GPe → STN miniature IPSCs (mIPSCs) in mice, eGFP-expressing (NMDAR-intact) STN
 ## 4. K_ATP calibration in isolated cells (k_Ca = 20 µM, same density in PV+ and PV−)
 
 See `katp_calib/README.md`.
+
+## 5. Mallet et al. 2008, J Neurosci 28:14245–14258 (doi 10.1523/JNEUROSCI.4199-08.2008), added for Phase C
+
+GP (= GPe) single units recorded in urethane-anaesthetised rats: 18 control rats and 27 rats with 6-OHDA lesions. Values are means ± SEM.
+They are quoted verbatim from the Results and the Figure 5 legend, read on the PMC article page (PMC4243385). The PDF was not reachable.
+
+| state | control | 6-OHDA | ratio |
+|---|---|---|---|
+| cortical activation (the state with β oscillations in lesioned rats) | 33.7 ± 1.3 Hz, n = 149 neurons | 14.6 ± 0.4 Hz, n = 478 | **0.43** |
+| slow-wave activity (SWA) | 25.9 ± 1.0 Hz, n = 171 | 20.2 ± 0.5 Hz, n = 487 | 0.78 |
+| CV (activation / SWA) | 0.43 ± 0.01 / 0.49 ± 0.01 | 0.74 ± 0.01 / 1.28 ± 0.02 | |
+
+- Lesioned GP neurons fire at a lower rate than controls "regardless of brain state (Fig. 5A,B)". The comparison is shown in the figure, with p < 0.01 asterisks; no test statistic is given in the text.
+- Lesioned GP-TI / GP-TA neurons (Figure 6I,J; TI 280 and TA 62 neurons): 24.2 ± 0.7 / 11.8 ± 1.1 Hz in SWA and 14.1 ± 0.5 / 19.4 ± 1.4 Hz during β oscillations.
+  In lesioned SWA, 72% of GP neurons are GP-TI, 17% GP-TA and 12% not modulated (n = 487).
+- The paper itself is inconsistent on one count: the Fig. 1 legend gives 483 lesioned SWA neurons, while the text and Fig. 5 give 487.
+- STN neurons were "hyperactive during both brain states in lesioned rats compared with controls". The values are only in supplemental Fig. 1G, which I did not read.
+
+**Model comparison and implied PD GPe rate**
+- In configuration E (scale 2.0), the realised GPe group rate is 31.7 ± 0.4 Hz healthy and 29.9 ± 0.3 Hz PD, i.e. ×0.94 (8 seeds). The model's
+  rate-based STN→GPe feedback barely lowers the GPe rate in PD.
+- **The data-implied PD GPe rate is ×0.43 (activation) → 13.7 Hz.** It is applied to the realised model healthy rate. The model's healthy rate (31.7 Hz) is close to
+  Mallet's control activation rate (33.7 Hz), and the absolute lesioned value is 14.6 Hz.
+- I use the activation ratio because the model's PD state carries β, which in Mallet's lesioned rats occurs during activation.
+- The SWA ratio (×0.78 → 24.7 Hz) is the alternative. It is closer to the anaesthetised conditions of the held-out rat STN recordings.
