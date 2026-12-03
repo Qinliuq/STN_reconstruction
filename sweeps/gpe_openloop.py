@@ -1,7 +1,8 @@
 # Open-loop GPe PD model (configuration F, src/gpe_openloop.py; parameters results/gpe_openloop/parameters.md).
 # Healthy: independent Poisson GP-TI trains; PD: lower GP-TI rate + beta-locked fraction in episodes, GPe->STN x1.45.
 # Cortex healthy (T1) in both, no STN->GPe feedback, K_ATP off, no spatial topography in the GPe drive.
-# 8 input seeds, 3 s. GPE_OL_LABELS restricts the set (the healthy check runs first: GPE_OL_LABELS=F_healthy).
+# 8 input seeds. Healthy 3 s here (healthy check vs E_healthy); PD runs are 10 s (sweeps/gpe_openloop_pd.py), healthy
+# 20 s references for paired PPC in sweeps/gpe_openloop_h20.py.
 import os
 import sys
 
@@ -15,6 +16,5 @@ reference_group = 'healthy'
 outdir = 'sweeps/out/gpe_openloop'
 F = configs.overrides('F')
 ALL = [{'label': 'F_healthy', 'group': 'healthy', 'x': 0, 'cfg': {**F, 'gpe_state': 'healthy'}},
-       {'label': 'F_PD', 'group': 'parkinsonian', 'x': 1, 'cfg': {**F, 'gpe_state': 'parkinsonian'}}]
-want = os.environ.get('GPE_OL_LABELS', 'F_healthy,F_PD').split(',')
-conditions = [c for c in ALL if c['label'] in want]
+       ]
+conditions = ALL

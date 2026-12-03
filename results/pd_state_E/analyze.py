@@ -134,7 +134,14 @@ def main():
     ap.add_argument('--pd', nargs='+', default=['E_P0_uniform', 'E_P0_graded'])
     ap.add_argument('--seeds', default='1,2,3,4,5,6,7,8')
     ap.add_argument('--healthy-ppc', default=None, help='label of long healthy runs for a paired per-seed PPC')
+    ap.add_argument('--runs', default=None, help='sweep output directory (default sweeps/out/pd_state_E)')
+    ap.add_argument('--ppc-ref-pd', action='store_true',
+                    help='healthy has no imposed beta (configuration F): score the --healthy-ppc spikes against the SAME '
+                         "seed's PD beta phase and episode series (first PD label), over the PD run's length")
     a = ap.parse_args()
+    global RUNS
+    if a.runs:
+        RUNS = os.path.abspath(a.runs)
     seeds = [int(x) for x in a.seeds.split(',')]
     out = os.path.join(HERE, a.out)
     os.makedirs(out, exist_ok=True)
@@ -166,6 +173,17 @@ def main():
             if x is None:
                 print(f'missing {a.healthy_ppc} s{s}')
                 continue
+            if a.ppc_ref_pd:
+                ref = load(a.pd[0], s)
+                if ref is None:
+                    print(f'missing {a.pd[0]} s{s} (PPC reference)')
+                    continue
+                d0 = dict(x[0])
+                ph, ib = ref[0]['gpe_beta_phase'], ref[0]['gpe_in_burst']
+                tmax = len(ph) * float(ref[0]['gpe_dt_ms'])
+                keep = d0['spkt'] < tmax
+                d0.update(gpe_beta_phase=ph, gpe_in_burst=ib, spkt=d0['spkt'][keep], spkid=d0['spkid'][keep], t1=tmax)
+                x = (d0, x[1])
             q = NM.beta_ppc(x[0], n_shuffle=0)
             H20[s] = dict(ppc=q['ppc_mean'], ppc_PVP=q['ppc_PVP'], ppc_PVN=q['ppc_PVN'], prof=np.array(q['profile_ppc']))
             per.append(dict(label=a.healthy_ppc, seed=s, ppc=q['ppc_mean'], ppc_PVP=q['ppc_PVP'], ppc_PVN=q['ppc_PVN'], ppc_n_valid=q['n_valid']))

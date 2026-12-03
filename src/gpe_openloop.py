@@ -27,7 +27,7 @@ import gpe_feedback_v3
 # Values marked PROPOSED are not given by the sources and await review (results/gpe_openloop/parameters.md).
 STATES = {
     "healthy": dict(
-        rate_hz=33.7,          # PROPOSED: pooled control GP rate, cortical activation (Mallet 2008b); control GP-TI rate not reported
+        rate_hz=33.7,          # pooled control GP rate, cortical activation (Mallet 2008b; control GP-TI rate not reported), chosen 2026-12-03
         locked_fraction=0.0,   # independent Poisson (control: 0.6 % of GP pairs beta-coherent, Mallet 2008b)
         synapse_scale=1.0,
     ),
