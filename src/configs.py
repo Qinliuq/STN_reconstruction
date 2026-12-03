@@ -6,6 +6,9 @@
      clipped) + F2 (cfg.gpe_coverage_norm: per-cell GPe->STN weight normalised so that every cell's total equals the
      population mean) + T1 (cfg.ctx_topo_variant 'T1': uniform cortical arrival rate). Every other parameter as in D,
      not recalibrated (T1 moved mean rates by at most 8.4%, results/ctx_topography).
+  F  E with the open-loop GPe (cfg.input_version 4, src/gpe_openloop.py): hard-coded GP-TI trains, healthy =
+     independent Poisson, PD = lower rate + beta-locked fraction in episodes; no STN->GPe feedback; cortex in the
+     healthy state in both conditions (cfg.ctx_state 'healthy'); K_ATP off. PD is selected by cfg.gpe_state only.
 
 Usage in a sweep spec:  cfg = {**configs.overrides('E'), ...}  (sets cfg.config_name too, so outputs are labelled).
 init.py checks that cfg matches its cfg.config_name (configs.check) before running, so a label cannot drift from the
@@ -15,6 +18,8 @@ parameters it names.
 CONFIGS = {
     'D': {'loc_grid': 'original', 'gpe_coverage_norm': False, 'ctx_topo_variant': None},
     'E': {'loc_grid': 'centred', 'gpe_coverage_norm': True, 'ctx_topo_variant': 'T1'},
+    'F': {'loc_grid': 'centred', 'gpe_coverage_norm': True, 'ctx_topo_variant': 'T1', 'input_version': 4,
+          'ctx_state': 'healthy', 'katp_gbar': 0.0, 'katp_dist': None},
 }
 
 
