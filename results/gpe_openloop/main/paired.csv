@@ -1,0 +1,25 @@
+config,pd_state,group,readout,n,paired,healthy,pd,diff,se,z,rel_pct
+F,F_PD,primary,norm_beta,8,True,0.0068007,0.0065216,-0.00027905,0.00054272,-0.51416,-4.1032
+F,F_PD,primary,ppc,8,False,,0.0060306,,0.0013946,,
+F,F_PD,primary,beta_frac,8,True,0.15927,0.17287,0.013596,0.0069528,1.9555,8.5363
+F,F_PD,primary,sync,8,True,0.012824,0.013675,0.00085056,0.0014325,0.59376,6.6326
+F,F_PD,primary,bursts,8,True,0.058026,0.03689,-0.021136,0.0020657,-10.232,-36.426
+F,F_PD,primary,rate_PVP,8,True,40.579,47.783,7.2037,0.32323,22.287,17.752
+F,F_PD,primary,rate_PVN,8,True,18.935,25.791,6.8567,0.16664,41.148,36.212
+F,F_PD,primary,num,8,True,2.6861,3.4163,0.73024,0.13239,5.516,27.186
+F,F_PD,per_type,norm_beta_PVP,8,True,0.0030222,0.0036892,0.00066697,0.0010186,0.65477,22.069
+F,F_PD,per_type,norm_beta_PVN,8,True,0.0081822,0.0077512,-0.00043097,0.00079789,-0.54014,-5.2672
+F,F_PD,per_type,ppc_PVP,8,False,,0.0031361,,0.00085555,,
+F,F_PD,per_type,ppc_PVN,8,False,,0.0067364,,0.0018178,,
+F,F_PD,per_type,beta_frac_PVP,8,True,0.092955,0.078629,-0.014326,0.0058121,-2.4648,-15.411
+F,F_PD,per_type,beta_frac_PVN,8,True,0.15602,0.17244,0.016421,0.0057924,2.8349,10.525
+F,F_PD,per_type,sync_PVP,8,True,0.0097167,0.013443,0.0037265,0.0045032,0.82754,38.352
+F,F_PD,per_type,sync_PVN,8,True,0.014005,0.01442,0.00041543,0.001354,0.30681,2.9663
+F,F_PD,per_type,bursts_PVP,8,True,0.034328,0.0088133,-0.025515,0.0024348,-10.479,-74.326
+F,F_PD,per_type,bursts_PVN,8,True,0.071267,0.050459,-0.020808,0.0025904,-8.0327,-29.197
+F,F_PD,per_type,num_PVP,8,True,2.8147,4.0371,1.2224,0.64042,1.9088,43.43
+F,F_PD,per_type,num_PVN,8,True,2.3769,3.1628,0.78593,0.13623,5.7692,33.065
+F,F_PD,raw (comparison only),raw_beta_pow,8,True,0.024034,0.032962,0.0089283,0.0013203,6.7625,37.149
+F,F_PD,raw (comparison only),raw_pair_all,8,True,3.3e-06,5.515e-06,2.215e-06,3.7899e-07,5.8446,67.123
+F,F_PD,raw (comparison only),raw_pair_PVP,8,True,5.0526e-06,8.4406e-06,3.388e-06,1.762e-06,1.9228,67.054
+F,F_PD,raw (comparison only),raw_pair_PVN,8,True,2.9583e-06,5.1735e-06,2.2152e-06,3.6414e-07,6.0835,74.88
