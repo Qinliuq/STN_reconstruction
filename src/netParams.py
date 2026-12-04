@@ -23,8 +23,14 @@ pvn = netParams.importCellParams(label='PVN_cell', fileName='cells/SThprotocell.
 pvp.secs.soma['threshold'] = -30
 pvn.secs.soma['threshold'] = -30
 from tools import add_katp, katp_density
-add_katp(pvp, katp_density(cfg, 'PVP'), cfg.katp_pdscale, cfg.katp_kca)
-add_katp(pvn, katp_density(cfg, 'PVN'), cfg.katp_pdscale, cfg.katp_kca)
+from tools import katp_state_factor
+if getattr(cfg, 'katp_dist', None):  # per-cell lognormal densities, set in init.py (results/pd_state_E); replaces katp_gbar
+    if katp_state_factor(cfg) > 0:
+        add_katp(pvp, 0.0, cfg.katp_pdscale, cfg.katp_kca, force=True)
+        add_katp(pvn, 0.0, cfg.katp_pdscale, cfg.katp_kca, force=True)
+else:
+    add_katp(pvp, katp_density(cfg, 'PVP'), cfg.katp_pdscale, cfg.katp_kca)
+    add_katp(pvn, katp_density(cfg, 'PVN'), cfg.katp_pdscale, cfg.katp_kca)
 
 
 # ------------------------------------------------ NETWORK & POPULATIONS ------------------------------------------------

@@ -114,6 +114,11 @@ cfg.katp_state = None
 # half-activating [Ca]i (mM). The mod default (5e-4 = 0.5 uM) is far below this model's Cacum range
 # (~0.1-1 uM when silent, ~30-80 uM when firing), which keeps K_ATP almost fully open in any active cell
 cfg.katp_kca = 5e-4
+# per-cell K_ATP densities (results/pd_state_E): None (off) or {'median': m, 'sigma': s, 'seed': k}, a lognormal shared by
+# both types, stratified quantiles per type (tools.katp_cell_densities), x katp_state_scale; replaces katp_gbar when set
+cfg.katp_dist = None
+# PD-only factor on the cortical conductance per arrival (Chu et al. 2017; results/pd_state_E); 1.0 = unchanged
+cfg.ctx_pd_gscale = 1.0
 
 # pharmacology: factor per conductance scale applied to all STN cells, e.g. {'gKir': 0.5} = 50% Kir block;
 # prefix with PVP_ / PVN_ to block in one cell type only, e.g. {'PVP_gKir': 0.5}
@@ -121,6 +126,10 @@ cfg.channel_block = {}
 
 # network metrics (src/network_metrics.py) saved after each run to <filename>_metrics.json; computed from t >= metrics_t0 (ms)
 cfg.metrics_t0 = 500
+
+# named configuration label (src/configs.py: 'D' = these defaults, 'E' = D + F1 + F2 + T1); checked by init.py and
+# written into <filename>_metrics.json. Set via configs.overrides(name) in sweep specs.
+cfg.config_name = 'D'
 
 cfg.savePickle = True
 # cfg.verbose = True

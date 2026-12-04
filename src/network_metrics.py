@@ -69,6 +69,7 @@ def spike_data(sim, cfg, gpe=None):
     sel = np.isin(spk, stnGids)
     d = dict(spkid=spk[sel].astype(np.int32), spkt=spkt[sel], t0=cfg.metrics_t0, t1=cfg.duration,
              axis=np.array([np.clip((cellsByGid[g].tags['xnorm'] + cellsByGid[g].tags['ynorm']) / 2, 0, 1) for g in stnGids]),
+             config_name=str(getattr(cfg, 'config_name', 'D')),
              **{f'gids_{pop}': np.array(gidsByPop[pop], dtype=np.int32) for pop in STN_POPS})
     if gpe is not None:
         d['gpe_rate'] = np.array(gpe.rates).mean(1) # mean over GPe groups, one value per step of gpe_dt_ms
@@ -94,7 +95,7 @@ def compute_metrics(d):
     spk, spkt = d['spkid'], d['spkt']
     gidsByPop = {pop: list(d[f'gids_{pop}']) for pop in STN_POPS}
     stnGids = [g for pop in STN_POPS for g in gidsByPop[pop]]
-    m = {}
+    m = {'config_name': str(d['config_name']) if 'config_name' in d else 'D (unlabelled)'}
     for pop, gids in gidsByPop.items():
         m[f'rate_{pop}'] = float((np.isin(spk, gids) & (spkt >= t0)).sum() / len(gids) / T)
 
@@ -293,7 +294,7 @@ def write_metrics(d, filename):
     with open(f'{filename}_metrics.json', 'w') as fh:
         json.dump(m, fh, indent=1)
     np.savez(f'{filename}_psd.npz', f=f, P=P)
-    print('Metrics:', ', '.join(f'{k} {v:.4g}' for k, v in m.items() if not isinstance(v, dict)))
+    print('Metrics:', ', '.join(f'{k} {v:.4g}' if not isinstance(v, str) else f'{k} {v}' for k, v in m.items() if not isinstance(v, dict)))
     return m
 
 

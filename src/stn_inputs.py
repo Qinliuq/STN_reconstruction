@@ -12,7 +12,7 @@ Connect the STN input models to the NetPyNE network:
 cfg.input_version selects the input models: 1 = cortical_arrivals.py + gpe_feedback.py (cortical beta),
 2 = cortical_arrivals_v2.py + gpe_feedback_v2.py (GPe is the primary beta source, cortical beta a
 supplement), 3 = cortical_arrivals_v2.py + gpe_feedback_v3.py (as 2, with topographic GPe-STN connections
-and parkinsonian beta graded along the STN axis). cfg.ctx_state / cfg.gpe_state choose each model's 'healthy' or 'parkinsonian' state
+and parkinsonian beta graded along the STN axis), 4 = cortical_arrivals_v2.py + gpe_openloop.py (open-loop GPe, configuration F). cfg.ctx_state / cfg.gpe_state choose each model's 'healthy' or 'parkinsonian' state
 (gpe_state applies to v2 only).
 
 Both generators index STN cells 0..nSTN-1 in gid order: PV+ cells first, then PV-.
@@ -30,6 +30,7 @@ import cortical_arrivals_v2
 import gpe_feedback
 import gpe_feedback_v2
 import gpe_feedback_v3
+import gpe_openloop
 import input_modulation
 
 STN_POPS = ['PVP_pop', 'PVN_pop']
@@ -45,6 +46,8 @@ def input_models(cfg):
         return cortical_arrivals_v2, gpe_feedback_v2
     if cfg.input_version == 3:
         return cortical_arrivals_v2, gpe_feedback_v3
+    if cfg.input_version == 4:  # open-loop GPe (configuration F): hard-coded GP-TI trains, no STN->GPe feedback
+        return cortical_arrivals_v2, gpe_openloop
     raise ValueError(f'unknown cfg.input_version {cfg.input_version}')
 
 
@@ -114,6 +117,10 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     # cellLocsPerPop: {pop: cellsList with 'xnorm'/'ynorm'}, in STN index order (PVP_pop, PVN_pop)
     ctxModel, _ = input_models(cfg)
     params = dataclasses.replace(ctxModel.STATES[cfg.ctx_state], **cfg.ctx_overrides)
+    # PD-only cortico-STN conductance factor (results/pd_state_E, Chu et al. 2017: x0.34; default 1.0 = unchanged)
+    pdG = getattr(cfg, 'ctx_pd_gscale', 1.0)
+    if cfg.ctx_state == 'parkinsonian' and pdG != 1.0:
+        params = dataclasses.replace(params, conductance_nS=params.conductance_nS * pdG)
     cellLocs = [loc for locs in cellLocsPerPop.values() for loc in locs]
     nSTN = len(cellLocs)
     nAssemblies = max(1, math.ceil(nSTN / cfg.ctx_cells_per_assembly))
@@ -221,6 +228,11 @@ class GPeFeedback:
             CELL_SCALES['gpe_synapse_scale'] = (np.full(len(gids), synapseScale) if driveS is None
                                                 else 1.0 + (synapseScale - 1.0) * driveS).astype(np.float32)
         self.rng = np.random.default_rng(cfg.gpe_seed)
+        if hasattr(self.generator, 'locked'):  # open-loop GPe (input_version 4): locked GP-TI trains per STN cell (log)
+            lk = np.zeros(len(gids))
+            for tg, lm in zip(self.generator.targets_by_gpe_group, self.generator.locked):
+                np.add.at(lk, tg[lm], 1)
+            CELL_SCALES['gpe_locked_trains_cell'] = lk.astype(np.float32)
 
         # GPe->STN coverage / resolution fixes (results/edge_artefacts; off by default). Per-arrival weight factor f_i:
         #  cfg.gpe_coverage_norm (F2): f_i proportional to 1 / (number of GPe groups cell i receives), so every cell gets

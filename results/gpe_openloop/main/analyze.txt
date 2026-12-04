@@ -1,0 +1,36 @@
+healthy PPC pooled over 8 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/8
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/user/STN_reconstruction/results/pd_state_E/analyze.py:221: RuntimeWarning: Mean of empty slice
+  pjson[f'{lab}|{k}'] = dict(diff=np.nanmean(D, 0).tolist(), se=se.tolist(), n_eff=ne.tolist(), flag=(ne < FLAG).tolist(),
+configuration(s): ['F']
+config pd_state                 group      readout  n  paired  healthy       pd     diff      se         z   rel_pct
+     F     F_PD               primary    norm_beta  8    True  0.00680  0.00652 -0.00028 0.00054  -0.51416  -4.10323
+     F     F_PD               primary          ppc  8   False      NaN  0.00603      NaN 0.00139       NaN       NaN
+     F     F_PD               primary    beta_frac  8    True  0.15927  0.17287  0.01360 0.00695   1.95549   8.53634
+     F     F_PD               primary         sync  8    True  0.01282  0.01367  0.00085 0.00143   0.59376   6.63257
+     F     F_PD               primary       bursts  8    True  0.05803  0.03689 -0.02114 0.00207 -10.23197 -36.42557
+     F     F_PD               primary     rate_PVP  8    True 40.57917 47.78289  7.20373 0.32323  22.28682  17.75228
+     F     F_PD               primary     rate_PVN  8    True 18.93478 25.79148  6.85669 0.16664  41.14758  36.21216
+     F     F_PD               primary          num  8    True  2.68610  3.41634  0.73024 0.13239   5.51598  27.18611
+     F     F_PD raw (comparison only) raw_beta_pow  8    True  0.02403  0.03296  0.00893 0.00132   6.76251  37.14895
+     F     F_PD raw (comparison only) raw_pair_all  8    True  0.00000  0.00001  0.00000 0.00000   5.84457  67.12280
+     F     F_PD raw (comparison only) raw_pair_PVP  8    True  0.00001  0.00001  0.00000 0.00000   1.92280  67.05409
+     F     F_PD raw (comparison only) raw_pair_PVN  8    True  0.00000  0.00001  0.00000 0.00000   6.08345  74.87966
+config pd_state    group       readout  n  paired  healthy      pd     diff      se         z   rel_pct
+     F     F_PD per_type norm_beta_PVP  8    True  0.00302 0.00369  0.00067 0.00102   0.65477  22.06915
+     F     F_PD per_type norm_beta_PVN  8    True  0.00818 0.00775 -0.00043 0.00080  -0.54014  -5.26719
+     F     F_PD per_type       ppc_PVP  8   False      NaN 0.00314      NaN 0.00086       NaN       NaN
+     F     F_PD per_type       ppc_PVN  8   False      NaN 0.00674      NaN 0.00182       NaN       NaN
+     F     F_PD per_type beta_frac_PVP  8    True  0.09295 0.07863 -0.01433 0.00581  -2.46481 -15.41135
+     F     F_PD per_type beta_frac_PVN  8    True  0.15602 0.17244  0.01642 0.00579   2.83489  10.52481
+     F     F_PD per_type      sync_PVP  8    True  0.00972 0.01344  0.00373 0.00450   0.82754  38.35160
+     F     F_PD per_type      sync_PVN  8    True  0.01401 0.01442  0.00042 0.00135   0.30681   2.96630
+     F     F_PD per_type    bursts_PVP  8    True  0.03433 0.00881 -0.02551 0.00243 -10.47925 -74.32640
+     F     F_PD per_type    bursts_PVN  8    True  0.07127 0.05046 -0.02081 0.00259  -8.03274 -29.19717
+     F     F_PD per_type       num_PVP  8    True  2.81469 4.03712  1.22243 0.64042   1.90880  43.43016
+     F     F_PD per_type       num_PVN  8    True  2.37691 3.16284  0.78593 0.13623   5.76925  33.06500
+           gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                            
+F_PD                41.47               65.95           39.70               50.55
+F_healthy           99.44              109.44           95.21               83.76

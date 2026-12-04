@@ -79,6 +79,25 @@ def katp_density(cfg, cell_type):
     scale = getattr(cfg, 'katp_state_scale', None) or {}
     return float(g) * scale.get(state, 1.0)
 
+def katp_state_factor(cfg):
+    """cfg.katp_state_scale[state] for this run (state as in katp_density)."""
+    state = getattr(cfg, 'katp_state', None) or \
+        ('parkinsonian' if cfg.ctx_state == 'parkinsonian' and cfg.gpe_state == 'parkinsonian' else 'healthy')
+    return (getattr(cfg, 'katp_state_scale', None) or {}).get(state, 1.0)
+
+def katp_cell_densities(cfg, cell_type, n):
+    """Per-cell K_ATP densities (S/cm2) for n cells of cell_type 'PVP' / 'PVN' from cfg.katp_dist (results/pd_state_E):
+    {'median': m, 'sigma': s, 'seed': k}: lognormal with median m and log-sd s, the SAME distribution for both types.
+    Stratified draw: the n quantiles (i + 0.5)/n, randomly permuted over the type's cells (rng seeded by seed and type,
+    independent of the input seeds), times the state factor (katp_state_scale). Returns None if cfg.katp_dist is not set."""
+    spec = getattr(cfg, 'katp_dist', None)
+    if not spec:
+        return None
+    from scipy.stats import norm
+    q = spec['median'] * np.exp(spec['sigma'] * norm.ppf((np.arange(n) + 0.5) / n))
+    rng = np.random.default_rng([spec.get('seed', 1), {'PVP': 0, 'PVN': 1}[cell_type]])
+    return rng.permutation(q) * katp_state_factor(cfg)
+
 def add_katp(cellParams, gbar, pdscale=1.0, kca=5e-4, force=False):
     # insert the Ca2+-gated K_ATP current (mod/katp_stn.mod) uniformly in all sections (gbar in S/cm2);
     # skipped when gbar is 0 (unless force), so the model is unchanged by default
