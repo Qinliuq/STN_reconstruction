@@ -117,6 +117,10 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     # cellLocsPerPop: {pop: cellsList with 'xnorm'/'ynorm'}, in STN index order (PVP_pop, PVN_pop)
     ctxModel, _ = input_models(cfg)
     params = dataclasses.replace(ctxModel.STATES[cfg.ctx_state], **cfg.ctx_overrides)
+    # state-independent scalar on the cortical conductance per arrival (configuration F2c healthy recalibration; 1.0 = off)
+    ctxScale = getattr(cfg, 'ctx_drive_scale', 1.0)
+    if ctxScale != 1.0:
+        params = dataclasses.replace(params, conductance_nS=params.conductance_nS * ctxScale)
     # PD-only cortico-STN conductance factor (results/pd_state_E, Chu et al. 2017: x0.34; default 1.0 = unchanged)
     pdG = getattr(cfg, 'ctx_pd_gscale', 1.0)
     if cfg.ctx_state == 'parkinsonian' and pdG != 1.0:

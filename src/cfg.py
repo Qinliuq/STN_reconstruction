@@ -122,6 +122,8 @@ cfg.katp_kca = 5e-4
 cfg.katp_dist = None
 # PD-only factor on the cortical conductance per arrival (Chu et al. 2017; results/pd_state_E); 1.0 = unchanged
 cfg.ctx_pd_gscale = 1.0
+# factor on the cortical conductance per arrival in every state (arrival statistics unchanged); 1.0 = off (configuration F2c)
+cfg.ctx_drive_scale = 1.0
 
 # pharmacology: factor per conductance scale applied to all STN cells, e.g. {'gKir': 0.5} = 50% Kir block;
 # prefix with PVP_ / PVN_ to block in one cell type only, e.g. {'PVP_gKir': 0.5}
