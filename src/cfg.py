@@ -95,6 +95,9 @@ cfg.loc_grid = 'original'
 cfg.gpe_coverage_norm = False
 cfg.gpe_drive_ref = None
 cfg.gpe_params = {} # other GPeInputGenerator arguments, e.g. {'n_gpe_groups': 12, 'target_probability': 0.35, 'stn_to_gpe_gain': 0.5}
+cfg.gpe_n_trains = None # open-loop GPe (input_version 4) only: GP-TI trains per STN cell (None = v3 connections, configuration F); total GPe weight per cell kept (configuration F2)
+cfg.save_gpe_arrivals = False # save per-cell GPe arrivals per gpe_dt step (gpe_arrival_counts in _spikes.npz; volley readout)
+cfg.gpe_duty = 'episodes' # open-loop GPe only: 'episodes' (configuration F) or 'sustained' (beta 100 % of the time, configuration F2)
 cfg.gpe_seed = 2
 
 # time-varying input rates (held-out validation hooks, src/input_modulation.py); None = off (the default model).

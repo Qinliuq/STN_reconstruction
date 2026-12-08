@@ -26,3 +26,4 @@ sweeps/ctx_topography_*.log
 sweeps/pd_state_E_*.log
 results/pd_state_E/katp_lognormal/*.log
 sweeps/gpe_openloop*.log
+sweeps/gpe_F2*.log

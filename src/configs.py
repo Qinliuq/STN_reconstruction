@@ -9,6 +9,9 @@
   F  E with the open-loop GPe (cfg.input_version 4, src/gpe_openloop.py): hard-coded GP-TI trains, healthy =
      independent Poisson, PD = lower rate + beta-locked fraction in episodes; no STN->GPe feedback; cortex in the
      healthy state in both conditions (cfg.ctx_state 'healthy'); K_ATP off. PD is selected by cfg.gpe_state only.
+  F2 F with 95 GP-TI trains per STN cell (cfg.gpe_n_trains; GPe->STN convergence derived from Baufreton et al. 2009),
+     unitary weight scaled so each cell's total GPe weight equals F's. The beta duty cycle (cfg.gpe_duty) and the PD
+     depth (cfg.gpe_params) are set per condition. F2_N57 / F2_N130: the convergence bracket.
 
 Usage in a sweep spec:  cfg = {**configs.overrides('E'), ...}  (sets cfg.config_name too, so outputs are labelled).
 init.py checks that cfg matches its cfg.config_name (configs.check) before running, so a label cannot drift from the
@@ -21,6 +24,10 @@ CONFIGS = {
     'F': {'loc_grid': 'centred', 'gpe_coverage_norm': True, 'ctx_topo_variant': 'T1', 'input_version': 4,
           'ctx_state': 'healthy', 'katp_gbar': 0.0, 'katp_dist': None},
 }
+_F = CONFIGS['F']
+CONFIGS['F2'] = {**_F, 'gpe_n_trains': 95}           # convergence from Baufreton et al. 2009 (results/gpe_openloop_F2)
+CONFIGS['F2_N57'] = {**_F, 'gpe_n_trains': 57}       # convergence bracket, lower
+CONFIGS['F2_N130'] = {**_F, 'gpe_n_trains': 130}     # convergence bracket, upper
 
 
 def overrides(name):

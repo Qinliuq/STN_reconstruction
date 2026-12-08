@@ -79,6 +79,12 @@ def spike_data(sim, cfg, gpe=None):
             d['gpe_in_burst'] = np.array(gpe.inBurst, dtype=bool)
         at, ac = np.asarray(gpe.arrivalTimes), np.asarray(gpe.arrivalCells, dtype=int)
         d['gpe_arrivals_cell'] = np.bincount(ac[at >= cfg.metrics_t0], minlength=len(stnGids)).astype(np.int32)  # delivered (log)
+        if getattr(cfg, 'save_gpe_arrivals', False):  # per-cell GPe arrivals per gpe_dt step, from t = 0 (volley readout, F2)
+            nStep = len(gpe.rates)
+            k = np.clip(np.round(at / gpe.dt).astype(int), 0, nStep - 1)
+            cnt = np.zeros((len(stnGids), nStep), dtype=np.uint16)
+            np.add.at(cnt, (ac, k), 1)
+            d['gpe_arrival_counts'] = cnt
     try: # cortical input signals (1 ms bins; see stn_inputs.CTX_SIGNALS)
         from stn_inputs import CTX_SIGNALS
         d.update({k: np.asarray(v) for k, v in CTX_SIGNALS.items()})

@@ -1,0 +1,10 @@
+healthy false positives 0.0935 (Mallet control 3/491 = 0.006)
+sustained depth 0.3: 0.153 +- 0.010
+sustained depth 0.4: 0.294 +- 0.021
+sustained depth 0.5: 0.610 +- 0.008
+sustained depth 0.6: 0.723 +- 0.039
+sustained depth 0.7: 0.655 +- 0.037
+sustained depth 0.8: 0.674 +- 0.038
+sustained depth 1.0: 0.681 +- 0.043
+calibrated depth 0.447
+check {'mean': 0.44180790960451977, 'se': 0.01892163412466802} episodes (info) {'mean': 0.11087570621468927, 'se': 0.0032730593859481532} full depth {'mean': 0.6997175141242937, 'se': 0.011359304668295525}

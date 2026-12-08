@@ -194,6 +194,11 @@ class GPeFeedback:
         # arrivals for a step are computed from the previous step's spikes, which adds one step to the feedback delay
         _, gpeModel = input_models(cfg)
         stateParams = {**(gpeModel.STATES[cfg.gpe_state] if hasattr(gpeModel, 'STATES') else {}), **cfg.gpe_params}
+        if cfg.input_version == 4:  # configuration F2 switches (defaults = configuration F)
+            stateParams.setdefault('n_trains', getattr(cfg, 'gpe_n_trains', None))
+            stateParams.setdefault('duty', getattr(cfg, 'gpe_duty', 'episodes'))
+        elif getattr(cfg, 'gpe_n_trains', None) is not None or getattr(cfg, 'gpe_duty', 'episodes') != 'episodes':
+            raise ValueError('cfg.gpe_n_trains / cfg.gpe_duty need the open-loop GPe (cfg.input_version 4)')
         synapseScale = stateParams.get('synapse_scale', 1.0) # GPe->STN conductance multiplier of the state (v3)
         cellsByGid = {cell.gid: cell for cell in sim.net.cells}
         if cfg.input_version >= 3:
@@ -243,7 +248,10 @@ class GPeFeedback:
         nGroups = np.asarray(self.generator.inputs_per_stn, dtype=float)
         axisAll = np.asarray(stateParams['stn_axis'], dtype=float) if 'stn_axis' in stateParams else None
         baseW = np.array([gabaScale0(cfg, cellsByGid[gid].tags['cellType']) for gid in gids])  # type factor (for the mean)
-        targetTotal = (nGroups * baseW).mean()
+        # F2 (gpe_openloop n_trains): the population-mean total weight is that of the reference (configuration F) layout,
+        # so with the coverage normalisation each cell's total GPe weight is unchanged and the unitary weight x n_F / n
+        nRefTrains = np.asarray(getattr(self.generator, 'reference_inputs_per_stn', nGroups), dtype=float)
+        targetTotal = (nRefTrains * baseW).mean()
         ref = getattr(cfg, 'gpe_drive_ref', None)
         if (ref or getattr(cfg, 'gpe_coverage_norm', False)) and getattr(cfg, 'gpe_gscale', None):
             raise ValueError('cfg.gpe_coverage_norm / gpe_drive_ref are defined with cfg.gpe_gaba_scale, not cfg.gpe_gscale')
