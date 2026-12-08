@@ -132,35 +132,35 @@ g_p99_over_mean_PVP   1.2578  1.5338 121.3513  21.9497 1.2195    0.0019
 g_p99_over_mean_PVN   1.2572  1.5305 131.5059  21.7402 1.2174    0.0018
 g_p99_over_mean_all   1.2573  1.5312 168.3794  21.7835 1.2178    0.0014
 
-== N95 sustained, depth 1.0 (sensitivity bound): F2c_PD_sustained_fulldepth vs F2c_healthy (n = 4)
+== N95 sustained, depth 1.0 (sensitivity bound): F2c_PD_sustained_fulldepth vs F2c_healthy (n = 8)
             readout  healthy      pd        z  rel_pct  ratio  ratio_se
-           rate_PVP  29.7083 39.1930  15.1854  31.9259 1.3223    0.0305
-           rate_PVN  10.0130 16.9554  95.1660  69.3329 1.6967    0.0287
-           rate_all  14.0879 21.5563  42.2595  53.0123 1.5332    0.0289
-             cv_PVP   0.4620  0.3760 -10.3040 -18.6070 0.8149    0.0132
-             cv_PVN   0.6818  0.6042  -8.3854 -11.3771 0.8865    0.0127
-             cv_all   0.6363  0.5570 -13.7846 -12.4631 0.8754    0.0088
-     pause_rate_PVP   1.9167  0.7807  -7.0155 -59.2677 0.4086    0.0621
-     pause_rate_PVN   1.2174  1.8513  16.2892  52.0677 1.5352    0.0674
-     pause_rate_all   1.3621  1.6298   4.9603  19.6536 1.2039    0.0494
-   rebound_rate_PVP   0.0250  0.0044  -2.0591 -82.4561    inf       NaN
-   rebound_rate_PVN   0.0087  0.0097   0.1155  11.8421    inf       NaN
-   rebound_rate_all   0.0121  0.0086  -0.4222 -28.5714    inf       NaN
-   rebound_frac_PVP   0.0104  0.0033  -1.2945 -68.1818    inf       NaN
-   rebound_frac_PVN   0.0061  0.0054  -0.1115 -10.6669    inf       NaN
-   rebound_frac_all   0.0070  0.0050  -0.3958 -28.9333    inf       NaN
-         g_mean_PVP   1.3851  0.8431 -29.4451 -39.1290 0.6087    0.0012
-         g_mean_PVN   1.0671  0.6479 -28.4261 -39.2798 0.6072    0.0006
-         g_mean_all   1.1329  0.6883 -28.7576 -39.2416 0.6076    0.0003
-           g_sd_PVP   0.1724  0.2665  14.5139  54.5895 1.5443    0.0253
-           g_sd_PVN   0.1331  0.2068  39.0442  55.4322 1.5550    0.0072
-           g_sd_all   0.1412  0.2192  28.0397  55.2193 1.5522    0.0060
-          g_p99_PVP   1.8046  1.4826 -25.3043 -17.8462 0.8214    0.0054
-          g_p99_PVN   1.3915  1.1404 -22.5711 -18.0476 0.8197    0.0020
-          g_p99_all   1.4770  1.2112 -24.8132 -17.9966 0.8201    0.0019
-g_p99_over_mean_PVP   1.3028  1.7577  41.2638  34.9193 1.3492    0.0090
-g_p99_over_mean_PVN   1.3039  1.7600 211.6866  34.9822 1.3498    0.0021
-g_p99_over_mean_all   1.3037  1.7596 156.7865  34.9692 1.3497    0.0026
+           rate_PVP  29.9542 39.2544  30.2169  31.0482 1.3124    0.0154
+           rate_PVN  10.1761 17.0372 103.8494  67.4237 1.6773    0.0191
+           rate_all  14.2681 21.6338  74.9177  51.6238 1.5185    0.0163
+             cv_PVP   0.4590  0.3759 -19.6778 -18.1041 0.8196    0.0066
+             cv_PVN   0.6758  0.6021 -12.2527 -10.9131 0.8912    0.0082
+             cv_all   0.6309  0.5553 -17.0385 -11.9954 0.8802    0.0065
+     pause_rate_PVP   2.0125  0.7599 -12.0364 -62.2426 0.3811    0.0329
+     pause_rate_PVN   1.1696  1.8658  17.4943  59.5334 1.6160    0.0646
+     pause_rate_all   1.3440  1.6370   8.3840  21.8055 1.2252    0.0330
+   rebound_rate_PVP   0.0167  0.0066  -1.1983 -60.5263    inf       NaN
+   rebound_rate_PVN   0.0043  0.0097   1.2026 123.6842    inf       NaN
+   rebound_rate_all   0.0069  0.0091   0.4729  31.5789    inf       NaN
+   rebound_frac_PVP   0.0078  0.0057  -0.3892 -26.7769    inf       NaN
+   rebound_frac_PVN   0.0030  0.0048   0.6111  57.2556    inf       NaN
+   rebound_frac_all   0.0041  0.0049   0.3130  21.5386    inf       NaN
+         g_mean_PVP   1.3703  0.8340 -49.7428 -39.1352 0.6087    0.0011
+         g_mean_PVN   1.0560  0.6412 -48.9977 -39.2864 0.6072    0.0006
+         g_mean_all   1.1211  0.6811 -49.3832 -39.2482 0.6075    0.0006
+           g_sd_PVP   0.1712  0.2652  29.5772  54.8924 1.5486    0.0146
+           g_sd_PVN   0.1316  0.2047  67.8738  55.5559 1.5562    0.0052
+           g_sd_all   0.1398  0.2173  54.8328  55.3878 1.5542    0.0052
+          g_p99_PVP   1.7868  1.4678 -36.8777 -17.8544 0.8215    0.0031
+          g_p99_PVN   1.3757  1.1276 -36.9981 -18.0353 0.8198    0.0014
+          g_p99_all   1.4608  1.1980 -38.9564 -17.9895 0.8202    0.0014
+g_p99_over_mean_PVP   1.3040  1.7597  71.3009  34.9523 1.3495    0.0051
+g_p99_over_mean_PVN   1.3026  1.7587 189.9515  35.0157 1.3502    0.0021
+g_p99_over_mean_all   1.3029  1.7589 160.7838  35.0025 1.3500    0.0024
 
 rat: rate median 29.0, CV median 1.32
                      label type  n_cells  rate_median  rate_rat_pct  rate_p  rate_auc  cv_median  cv_rat_pct  cv_p  cv_auc
@@ -185,9 +185,9 @@ rat: rate median 29.0, CV median 1.32
      F2c_N130_PD_sustained  all      464      17.3684       22.2222  0.0000    0.3042     0.5872      2.2222   0.0  0.0458
      F2c_N130_PD_sustained  PVP       96      39.1053       71.1111  0.0002    0.6940     0.3699      2.2222   0.0  0.0222
      F2c_N130_PD_sustained  PVN      368      16.0000       17.7778  0.0000    0.2025     0.6029      4.4444   0.0  0.0520
-F2c_PD_sustained_fulldepth  all      232      17.5789       22.2222  0.0000    0.3082     0.5837      2.2222   0.0  0.0440
-F2c_PD_sustained_fulldepth  PVP       48      39.2105       71.1111  0.0010    0.6981     0.3731      2.2222   0.0  0.0222
-F2c_PD_sustained_fulldepth  PVN      184      16.2632       20.0000  0.0000    0.2065     0.5997      4.4444   0.0  0.0496
+F2c_PD_sustained_fulldepth  all      464      17.5789       22.2222  0.0000    0.3096     0.5845      2.2222   0.0  0.0436
+F2c_PD_sustained_fulldepth  PVP       96      39.2105       71.1111  0.0002    0.6972     0.3736      2.2222   0.0  0.0222
+F2c_PD_sustained_fulldepth  PVN      368      16.3158       20.0000  0.0000    0.2085     0.6020      4.4444   0.0  0.0492
 phase F2c_N130_PD_sustained PVN: 276 deg after GP-TI peak (across-seed consistency 0.99, within-seed vector length 0.079); Mallet 207 deg
 phase F2c_N130_PD_sustained PVP: 280 deg after GP-TI peak (across-seed consistency 0.99, within-seed vector length 0.059); Mallet 207 deg
 phase F2c_N57_PD_sustained PVN: 280 deg after GP-TI peak (across-seed consistency 1.00, within-seed vector length 0.082); Mallet 207 deg
@@ -196,5 +196,5 @@ phase F2c_PD_episodes PVN: 277 deg after GP-TI peak (across-seed consistency 0.9
 phase F2c_PD_episodes PVP: 278 deg after GP-TI peak (across-seed consistency 0.98, within-seed vector length 0.049); Mallet 207 deg
 phase F2c_PD_sustained PVN: 277 deg after GP-TI peak (across-seed consistency 0.99, within-seed vector length 0.084); Mallet 207 deg
 phase F2c_PD_sustained PVP: 282 deg after GP-TI peak (across-seed consistency 0.98, within-seed vector length 0.057); Mallet 207 deg
-phase F2c_PD_sustained_fulldepth PVN: 275 deg after GP-TI peak (across-seed consistency 1.00, within-seed vector length 0.146); Mallet 207 deg
+phase F2c_PD_sustained_fulldepth PVN: 275 deg after GP-TI peak (across-seed consistency 1.00, within-seed vector length 0.148); Mallet 207 deg
 phase F2c_PD_sustained_fulldepth PVP: 278 deg after GP-TI peak (across-seed consistency 1.00, within-seed vector length 0.099); Mallet 207 deg
