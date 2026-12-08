@@ -13,7 +13,8 @@ from results/pd_state_E/analyze.py, run per healthy/PD pair, see run_analysis.sh
            (pause and rebound definitions are this analysis's, not data)
   phase    STN spike phase re the GP-TI rate peak inside beta (Mallet 2008b: 207 deg)
 Paired statistics: per-seed mean over cells of each type, then z = mean(PD - H) / SE over seeds.
-Usage: python results/gpe_openloop_F2/analyze_F2.py
+Usage: python results/gpe_openloop_F2/analyze_F2.py [F2|F2c]   (F2c: recalibrated healthy, outputs in main_F2c/;
+healthy rates are then also compared with Mallet's control STN rates 13.8-14.6 Hz, and F / unretuned F2 are listed)
 """
 import os
 import sys
@@ -27,16 +28,20 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'results', 'gpe_openloop'))
 import analyze_F as A  # noqa: E402
 
-OUT = os.path.join(HERE, 'main')
-F2R = os.path.join(ROOT, 'sweeps', 'out', 'gpe_F2')
+PRE = sys.argv[1] if len(sys.argv) > 1 else 'F2'
+OUT = os.path.join(HERE, 'main' if PRE == 'F2' else f'main_{PRE}')
+F2R = os.path.join(ROOT, 'sweeps', 'out', 'gpe_F2' if PRE == 'F2' else f'gpe_{PRE}')
+F2_UNRETUNED = os.path.join(ROOT, 'sweeps', 'out', 'gpe_F2')
 SEEDS = range(1, 9)
 TAU1, TAU2 = 2.0, 8.0
 # (PD label, healthy label, description)
-PAIRS = [('F2_PD_sustained', 'F2_healthy', 'N95 sustained (main)'),
+PAIRS = [(a.replace('F2', PRE), b.replace('F2', PRE), c) for a, b, c in [
+         ('F2_PD_sustained', 'F2_healthy', 'N95 sustained (main)'),
          ('F2_PD_episodes', 'F2_healthy', 'N95 patient episodes (main)'),
          ('F2_N57_PD_sustained', 'F2_N57_healthy', 'N57 sustained (bracket)'),
          ('F2_N130_PD_sustained', 'F2_N130_healthy', 'N130 sustained (bracket)'),
-         ('F2_PD_sustained_fulldepth', 'F2_healthy', 'N95 sustained, depth 1.0 (sensitivity bound)')]
+         ('F2_PD_sustained_fulldepth', 'F2_healthy', 'N95 sustained, depth 1.0 (sensitivity bound)')]]
+HEALTHY = [x.replace('F2', PRE) for x in ('F2_healthy', 'F2_N57_healthy', 'F2_N130_healthy')]
 
 
 def kernel(dt):
@@ -128,7 +133,7 @@ def main():
     # healthy check vs F
     Fh = per_seed('F_healthy', A.FR)
     hc = []
-    for lab in ('F2_healthy', 'F2_N57_healthy', 'F2_N130_healthy'):
+    for lab in HEALTHY:
         H = per_seed(lab)
         if not len(H):
             continue
@@ -144,6 +149,27 @@ def main():
         hc = pd.DataFrame(hc)
         hc.to_csv(os.path.join(OUT, 'healthy_check.csv'), index=False, float_format='%.4g')
         pr('HEALTHY CHECK vs F (rates Hz):'); pr(hc.round(2).to_string(index=False))
+    # healthy references: F, unretuned F2, this configuration; vs Mallet 2008a control STN 13.8-14.6 Hz
+    refs = [('F_healthy', A.FR), ('F2_healthy', F2_UNRETUNED)] + ([(h, F2R) for h in HEALTHY] if PRE != 'F2' else [])
+    rows = []
+    for lab, root in refs:
+        H = per_seed(lab, root)
+        if not len(H):
+            continue
+        sil = []
+        for s in SEEDS:
+            x = A.load(root, lab, s)
+            if x is not None:
+                c = A.cells(x[0]); sil.append([(c.rate < 1).sum(), (c.rate < 5).sum(), ((c.type == 'PVN') & (c.rate < 5)).sum()])
+        sil = np.array(sil)
+        rows.append(dict(label=lab, n=len(H), **{f'rate_{t}': H[f'rate_{t}'].mean() for t in ('PVP', 'PVN', 'all')},
+                         rate_all_se=H.rate_all.std(ddof=1) / np.sqrt(len(H)), in_mallet_control_range=bool(13.8 <= H.rate_all.mean() <= 14.6),
+                         cells_below_1Hz=int(sil[:, 0].sum()), cells_below_5Hz=int(sil[:, 1].sum()), PVN_below_5Hz=int(sil[:, 2].sum()),
+                         cell_runs=int(58 * len(H))))
+    if rows:
+        rows = pd.DataFrame(rows)
+        rows.to_csv(os.path.join(OUT, 'healthy_references.csv'), index=False, float_format='%.4g')
+        pr('\nHEALTHY REFERENCES (Mallet 2008a control STN 13.8-14.6 Hz):'); pr(rows.round(2).to_string(index=False))
     # PD vs healthy
     keys = [f'{k}_{t}' for k in ('rate', 'cv', 'pause_rate', 'rebound_rate', 'rebound_frac', 'g_mean', 'g_sd', 'g_p99', 'g_p99_over_mean')
             for t in ('PVP', 'PVN', 'all')]
@@ -162,7 +188,7 @@ def main():
     # rat comparison
     rr_, rc = A.RAT.rate_hz.values, A.RAT.cv.values
     comp = []
-    for lab in ['F2_healthy', 'F2_N57_healthy', 'F2_N130_healthy'] + [p[0] for p in PAIRS]:
+    for lab in HEALTHY + [p[0] for p in PAIRS]:
         cs = [A.cells(x[0]) for x in (A.load(F2R, lab, s) for s in SEEDS) if x is not None]
         if not cs:
             continue
