@@ -1,0 +1,25 @@
+HEALTHY CHECK vs F (rates Hz):
+           label  n  F_PVP  F2_PVP  change_PVP_pct per_seed_change_PVP_min_max  F_PVN  F2_PVN  change_PVN_pct per_seed_change_PVN_min_max  F_all  F2_all  change_all_pct per_seed_change_all_min_max  over_10pct
+     F2c_healthy  8  40.58   29.95          -26.18               -28.9 / -23.0  18.93   10.18          -46.26               -48.9 / -43.9  23.41   14.27          -39.06               -41.7 / -37.3        True
+ F2c_N57_healthy  8  40.58   30.29          -25.36               -28.5 / -21.6  18.93   10.35          -45.33               -49.2 / -42.1  23.41   14.48          -38.17               -41.7 / -34.9        True
+F2c_N130_healthy  8  40.58   30.15          -25.70               -28.5 / -22.3  18.93   10.23          -45.95               -49.2 / -43.8  23.41   14.35          -38.69               -41.8 / -36.4        True
+
+HEALTHY REFERENCES (Mallet 2008a control STN 13.8-14.6 Hz):
+           label  n  rate_PVP  rate_PVN  rate_all  rate_all_se  in_mallet_control_range  cells_below_1Hz  cells_below_5Hz  PVN_below_5Hz  cell_runs
+       F_healthy  8     40.58     18.93     23.41         0.30                    False                0                0              0        464
+      F2_healthy  8     35.08     14.57     18.81         0.38                    False                0                0              0        464
+     F2c_healthy  8     29.95     10.18     14.27         0.30                     True                0                0              0        464
+ F2c_N57_healthy  8     30.29     10.35     14.48         0.35                     True                0                0              0        464
+F2c_N130_healthy  8     30.15     10.23     14.35         0.32                     True                0                0              0        464
+
+rat: rate median 29.0, CV median 1.32
+           label type  n_cells  rate_median  rate_rat_pct  rate_p  rate_auc  cv_median  cv_rat_pct  cv_p  cv_auc
+     F2c_healthy  all      464         10.8        8.8889  0.0000    0.1660     0.6265      6.6667   0.0  0.0812
+     F2c_healthy  PVP       96         29.8       51.1111  0.6502    0.5238     0.4516      2.2222   0.0  0.0222
+     F2c_healthy  PVN      368         10.0        6.6667  0.0000    0.0726     0.6611      8.8889   0.0  0.0966
+ F2c_N57_healthy  all      464         10.8        8.8889  0.0000    0.1698     0.6296      6.6667   0.0  0.0805
+ F2c_N57_healthy  PVP       96         30.4       53.3333  0.5970    0.5278     0.4531      2.2222   0.0  0.0222
+ F2c_N57_healthy  PVN      368         10.0        6.6667  0.0000    0.0764     0.6690      8.8889   0.0  0.0957
+F2c_N130_healthy  all      464         10.8        8.8889  0.0000    0.1681     0.6304      6.6667   0.0  0.0829
+F2c_N130_healthy  PVP       96         30.0       53.3333  0.6062    0.5271     0.4508      2.2222   0.0  0.0222
+F2c_N130_healthy  PVN      368         10.0        6.6667  0.0000    0.0744     0.6691      8.8889   0.0  0.0987
