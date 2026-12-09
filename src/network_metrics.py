@@ -243,7 +243,15 @@ def beta_ppc(d, n_shuffle=PPC_SHUFFLES, seed=0):
         idx = [np.clip(np.floor(spkt[(spk == g) & (spkt >= t0)] / dt).astype(int) - i0, 0, L - 1) for g in gids]
         shifts = np.concatenate([[0], rng.integers(PPC_MIN_SHIFT_MS / dt, L - PPC_MIN_SHIFT_MS / dt, n_shuffle)])
         ib = inb[i0:]
-        ep = np.cumsum(np.diff(np.concatenate([[0], ib.astype(int)])) == 1)  # episode number (valid where ib)
+        # episode number (valid where ib): a new episode starts at each in-burst onset AND at each reset of the common
+        # phase inside an in-burst run. Sustained duty (F2) has ib = 1 throughout, with back-to-back phase segments
+        # whose boundaries are marked only by phase resets; under episode duty there are no resets inside episodes,
+        # so F and F2 episode results are unchanged.
+        ph0 = phase[i0:]
+        inc = np.diff(ph0)
+        inc0 = np.angle(np.exp(1j * np.median(inc))) if len(inc) else 0.0
+        reset = np.concatenate([[False], (np.abs(np.angle(np.exp(1j * (inc - inc0)))) > 1e-3) & ib[1:] & ib[:-1]])
+        ep = np.cumsum((np.diff(np.concatenate([[0], ib.astype(int)])) == 1) | reset)
         if ib[0] and ib[-1]:  # an episode wrapping around the circular shift is one episode
             ep[ep == ep[-1]] = ep[0]
         prep.append((phase[i0:], ib, ep, L, idx, shifts))
