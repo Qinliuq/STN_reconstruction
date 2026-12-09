@@ -60,6 +60,11 @@ CONFIGS['F3_cond_nostd'] = {**CONFIGS['F3_cond'], 'gpe_std': None}       # upper
 # conductance (Chu et al. 2017, mouse), i.e. beyond the data.
 F3_CTX_SCALE = 24.0
 CONFIGS['F3'] = {**CONFIGS['F3_both'], 'ctx_drive_scale': F3_CTX_SCALE}
+# F3b: as F3_both, with the cortical input as many near-quantal trains (no count found in the literature: 100 trains per
+# cell, 0.5 nS ~ 3 quanta of 0.16 nS, Chu et al. 2017), distal; healthy set by the total arrival rate (ctx_rate_scale,
+# filled in after the scan, sweeps/gpe_F3b_scan.py)
+F3B_CTX = {'ctx_n_trains': 100, 'ctx_unitary_nS': 0.5}
+CONFIGS['F3b_base'] = {**CONFIGS['F3_both'], **F3B_CTX}
 
 
 def overrides(name):

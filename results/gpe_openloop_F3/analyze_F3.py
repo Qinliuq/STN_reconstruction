@@ -14,7 +14,8 @@ direction of PD changes and of channel-modulation effects, seed-consistency coun
           change (%). Compared with v2 Table 6 (results/rescue_v2/gap_table.csv: gap > 0 = toward healthy) on the shared
           readouts: beta (norm_beta vs v2 beta power), beta fraction, synchrony, bursts, rate-change sign.
 
-Usage: python results/gpe_openloop_F3/analyze_F3.py main|survey
+Usage: python results/gpe_openloop_F3/analyze_F3.py main|survey [F3|F3b]   (outputs main/, survey/ for F3; main_F3b/,
+survey_F3b/ for F3b. F3b: required directions are norm_beta, PPC, sync; rate, CV and bursting are reported only)
 """
 import os
 import subprocess
@@ -30,6 +31,8 @@ SEEDS = [1, 2, 3, 4, 5]
 G_REST = 12.0  # nS, resting input conductance (resting_conductance.csv)
 FEATS = [('rate', +1), ('norm_beta', +1), ('ppc', +1), ('sync', +1), ('cv', -1), ('bursts', +1)]
 CORE = ['norm_beta', 'ppc', 'sync', 'cv', 'bursts']
+MODEL = sys.argv[2] if len(sys.argv) > 2 else 'F3'
+REQUIRED = CORE if MODEL == 'F3' else ['norm_beta', 'ppc', 'sync']
 EXTRA = ['beta_frac']
 
 
@@ -114,7 +117,7 @@ def directions(T, healthy, pd_lab):
         n_exp = int((np.sign(d) == sgn).sum())
         rows.append(dict(feature=k, expected='+' if sgn > 0 else '-', healthy=H.mean(), pd=P.mean(), diff=d.mean(),
                          se=d.std(ddof=1) / np.sqrt(len(d)) if len(d) > 1 else np.nan, n=len(d), seeds_expected=n_exp,
-                         consistent=(n_exp >= 4) if k not in EXTRA else None))
+                         consistent=(n_exp >= 4) if k not in EXTRA else None, required=k in REQUIRED))
     return pd.DataFrame(rows)
 
 
@@ -123,10 +126,12 @@ def main_cmp():
     import configs
     gA = area(0.4, 7.7)
     out_rows = []
+    cw = 0.8 * configs.F3_CTX_SCALE if MODEL == 'F3' else configs.F3B_CTX['ctx_unitary_nS']
+    sub = 'main' if MODEL == 'F3' else f'main_{MODEL}'
     for name, runs, H, P, H20, ga, cw in (
-            ('F3', 'sweeps/out/gpe_F3', 'F3_healthy', 'F3_PD_sustained', 'F3_healthy20', gA, 0.8 * configs.F3_CTX_SCALE),
+            (MODEL, f'sweeps/out/gpe_{MODEL}', f'{MODEL}_healthy', f'{MODEL}_PD_sustained', f'{MODEL}_healthy20', gA, cw),
             ('F2c (seeds 1-5)', 'sweeps/out/gpe_F2c', 'F2c_healthy', 'F2c_PD_sustained', 'F2c_healthy20', area(2.0, 8.0), 0.8 * 0.82)):
-        out = os.path.join(HERE, 'main', name.split()[0])
+        out = os.path.join(HERE, sub, name.split()[0])
         T = table(runs, out, H, [P], H20, ga, cw)
         D = directions(T, H, P)
         D.insert(0, 'model', name)
@@ -138,7 +143,7 @@ def main_cmp():
         g['g_syn_over_rest'] = (g.get('g_gpe', 0) + g.get('g_ctx', 0)) / G_REST
         print(g.round(3).to_string())
         g.to_csv(os.path.join(out, 'conductance_rates.csv'), float_format='%.4g')
-    pd.concat(out_rows).to_csv(os.path.join(HERE, 'main', 'directions.csv'), index=False, float_format='%.5g')
+    pd.concat(out_rows).to_csv(os.path.join(HERE, sub, 'directions.csv'), index=False, float_format='%.5g')
 
 
 SURVEY = ['hcn0.75', 'hcn0.5', 'hcn0', 'kir0.8', 'kir0.5', 'kir0', 'cat0.9', 'cat0.8', 'kv31x1.1', 'kv31x1.3', 'kv31x1.5',
@@ -149,11 +154,12 @@ V2MAP = {'norm_beta': 'gap_beta_pow', 'beta_frac': 'gap_beta_frac', 'sync': 'gap
 def survey():
     sys.path.insert(0, os.path.join(ROOT, 'src'))
     import configs
-    runs, U = 'sweeps/out/gpe_F3_survey', 'F3_PD_untreated'
-    out = os.path.join(HERE, 'survey')
-    T = table(runs, out, U, SURVEY, None, area(0.4, 7.7), 0.8 * configs.F3_CTX_SCALE)
-    Dm = pd.read_csv(os.path.join(HERE, 'main', 'directions.csv'))
-    Dm = Dm[Dm.model == 'F3'].set_index('feature')
+    runs, U = f'sweeps/out/gpe_{MODEL}_survey', f'{MODEL}_PD_untreated'
+    out = os.path.join(HERE, 'survey' if MODEL == 'F3' else f'survey_{MODEL}')
+    cw = 0.8 * configs.F3_CTX_SCALE if MODEL == 'F3' else configs.F3B_CTX['ctx_unitary_nS']
+    T = table(runs, out, U, SURVEY, None, area(0.4, 7.7), cw)
+    Dm = pd.read_csv(os.path.join(HERE, 'main' if MODEL == 'F3' else f'main_{MODEL}', 'directions.csv'))
+    Dm = Dm[Dm.model == MODEL].set_index('feature')
     toward = {k: np.sign(Dm.loc[k, 'healthy'] - Dm.loc[k, 'pd']) for k in Dm.index}
     v2 = pd.read_csv(os.path.join(ROOT, 'results', 'rescue_v2', 'gap_table.csv')).set_index('label')
     Ut = T[T.label == U].set_index('seed')

@@ -1,6 +1,15 @@
 # F3 combined corner: data GPe→STN strength + depression + anatomical placement (2026-12-09)
 
 Run under the new working rule: one change set, 5 seeds, directions scored per seed (consistent = ≥ 4 of 5).
+> **Correction (later instruction):** bursting should not have been a direction criterion (there is no
+> activated-state burst target), CV ↓ is weak (one qualitative statement), and F3's healthy CV and bursting are
+> not interpretable while each cortical arrival is 120× quantal. The stop below is superseded by F3b
+> (`summary_F3b.md`): near-quantal cortical trains, with only normalised beta, PPC and synchrony as required directions.
+>
+> **Attribution:** F3 ran only the combined corner (data strength + depression + anatomical placement). It cannot
+> attribute the beta gain or the rate reversal to strength, depression or placement; that is left for later and is
+> not needed for the survey.
+
 **Result: stop condition met.** PD fails the expected direction on two core features other than rate (CV, bursting),
 and the CV direction reverses the F2c result. The intervention survey (`sweeps/gpe_F3_survey.py`) is specified but **not run**.
 

@@ -131,6 +131,9 @@ cfg.gpe_std = None          # short-term depression {'U': u, 'tau_rec_ms': t}; N
 cfg.gpe_kinetics = None     # Exp2SynD overrides {'tau1', 'tau2', 'e'}; None = the GPe GABA synapse (cfg.gpe_syn)
 cfg.gpe_placement = None    # None = current (PV+ dendrites, PV- soma); dict = stn_inputs.synapse_sites spec
 cfg.ctx_placement = None    # None = soma; dict = stn_inputs.synapse_sites spec
+cfg.ctx_n_trains = None     # F3b: cortical trains per cell (None = one stream per cell); needs ctx_placement
+cfg.ctx_unitary_nS = None   # F3b: cortical conductance per arrival with ctx_n_trains (replaces conductance_nS)
+cfg.ctx_rate_scale = 1.0    # F3b: factor on the total cortical arrival rate (with ctx_n_trains)
 
 # pharmacology: factor per conductance scale applied to all STN cells, e.g. {'gKir': 0.5} = 50% Kir block;
 # prefix with PVP_ / PVN_ to block in one cell type only, e.g. {'PVP_gKir': 0.5}

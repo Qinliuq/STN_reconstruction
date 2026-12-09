@@ -174,6 +174,18 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     if ctxScale != 1.0:
         params = dataclasses.replace(params, conductance_nS=params.conductance_nS * ctxScale)
     # PD-only cortico-STN conductance factor (results/pd_state_E, Chu et al. 2017: x0.34; default 1.0 = unchanged)
+    # F3b (cfg.ctx_n_trains, off by default): many cortical trains per cell at a near-quantal unitary conductance
+    # (cfg.ctx_unitary_nS replaces the per-arrival conductance and ctx_drive_scale) and a total arrival-rate factor
+    # (cfg.ctx_rate_scale on the generator rate); each arrival is assigned to one of the cell's trains at random (exact
+    # split of the Poisson stream into independent trains), each train sits at one fixed site (cfg.ctx_placement)
+    nCtxTrains = getattr(cfg, 'ctx_n_trains', None)
+    if nCtxTrains:
+        if not getattr(cfg, 'ctx_placement', None):
+            raise ValueError('cfg.ctx_n_trains needs cfg.ctx_placement')
+        if ctxScale != 1.0:
+            raise ValueError('cfg.ctx_n_trains sets the unitary conductance (cfg.ctx_unitary_nS); leave ctx_drive_scale at 1')
+        params = dataclasses.replace(params, conductance_nS=float(cfg.ctx_unitary_nS),
+                                     rate_hz=params.rate_hz * float(getattr(cfg, 'ctx_rate_scale', 1.0)))
     pdG = getattr(cfg, 'ctx_pd_gscale', 1.0)
     if cfg.ctx_state == 'parkinsonian' and pdG != 1.0:
         params = dataclasses.replace(params, conductance_nS=params.conductance_nS * pdG)
@@ -226,7 +238,11 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
             bySite = {}
             for i in range(n):
                 tt = time_ms[neuron_id == first + i]
-                sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
+                if nCtxTrains:
+                    trainSites = np.array(synapse_sites(info, ctxPlace, int(nCtxTrains), placeRng, kind='ctx'))
+                    sites = trainSites[np.random.default_rng([cfg.ctx_seed, 3, first + i]).integers(int(nCtxTrains), size=len(tt))]
+                else:
+                    sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
                 for s in np.unique(sites):
                     bySite.setdefault(s, [[] for _ in range(n)])[i] = separate_coincident(tt[sites == s]).tolist()
             for s, spk in sorted(bySite.items()):
@@ -247,6 +263,8 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     rates = np.bincount(neuron_id, minlength=nSTN) / (cfg.duration / 1000)
     print(f"Cortical input (v{cfg.input_version}, {cfg.ctx_state}): {len(time_ms)} arrivals to {nSTN} STN cells "
           f"({rates.mean():.1f} /s per cell, {nAssemblies} assemblies)")
+    if nCtxTrains:
+        print(f"  {nCtxTrains} trains per cell at {params.conductance_nS} nS: {rates.mean() / nCtxTrains:.1f} Hz per train")
     if getattr(cfg, 'ctx_topo_variant', None) is not None:
         print(f"  topography variant {cfg.ctx_topo_variant}: rate scale {scale.min():.2f}-{scale.max():.2f}, conductance scale "
               f"{'uniform' if gScale is None else f'{gScale.min():.2f}-{gScale.max():.2f}'} (arrivals {rates.min():.0f}-{rates.max():.0f} /s)")
