@@ -54,6 +54,12 @@ CONFIGS['F3_place'] = {**_F2, 'gpe_per_train': True, 'gpe_placement': F3_GPE_PLA
 CONFIGS['F3_cond'] = {**_F2, 'gpe_per_train': True, **F3_DATA_GPE}
 CONFIGS['F3_both'] = {**CONFIGS['F3_cond'], 'gpe_placement': F3_GPE_PLACEMENT, 'ctx_placement': F3_CTX_PLACEMENT}
 CONFIGS['F3_cond_nostd'] = {**CONFIGS['F3_cond'], 'gpe_std': None}       # upper bound: data total, no depression
+# F3 main (combined corner) with its healthy recalibration. Scan (sweeps/gpe_F3_scan.py, 2 seeds, 3 s; all-cell mean rate):
+# 1.5 -> 4.0, 2.5 -> 4.9, 4 -> 5.2, 6 -> 6.0, 10 -> 7.3, 16 -> 9.05 Hz (~2 Hz per doubling: distal cortical input saturates).
+# 24 (19.2 nS per arrival) is the extrapolated ~10 Hz point: ~3x the compound and ~120x the quantal cortico-STN EPSC
+# conductance (Chu et al. 2017, mouse), i.e. beyond the data.
+F3_CTX_SCALE = 24.0
+CONFIGS['F3'] = {**CONFIGS['F3_both'], 'ctx_drive_scale': F3_CTX_SCALE}
 
 
 def overrides(name):

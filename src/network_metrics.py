@@ -85,6 +85,14 @@ def spike_data(sim, cfg, gpe=None):
             cnt = np.zeros((len(stnGids), nStep), dtype=np.uint16)
             np.add.at(cnt, (ac, k), 1)
             d['gpe_arrival_counts'] = cnt
+        if getattr(gpe, 'perTrain', False) and len(getattr(gpe, 'deliveredW', [])):
+            # F3: delivered GPe peak conductance per cell and gpe_dt step after depression (nS), from t = 0;
+            # mean conductance = mean x peak-normalised kernel area / gpe_dt
+            W = np.array(gpe.deliveredW)
+            i0 = int(round(cfg.metrics_t0 / gpe.dt))
+            d['gpe_delivered_w_cell'] = W[i0:].mean(axis=0).astype(np.float64)
+            if getattr(cfg, 'save_gpe_arrivals', False):
+                d['gpe_delivered_w'] = W.T.astype(np.float32)  # (cell, step)
     try: # cortical input signals (1 ms bins; see stn_inputs.CTX_SIGNALS)
         from stn_inputs import CTX_SIGNALS
         d.update({k: np.asarray(v) for k, v in CTX_SIGNALS.items()})

@@ -407,6 +407,13 @@ class GPeFeedback:
                 wCell.append(w * 1e3)
                 siteLog.append(np.mean([s == 'soma' for s in sites]))
             CELL_SCALES['gpe_frac_somatic_trains'] = np.array(siteLog, dtype=np.float32)
+            # shadow of the Exp2SynD depression state (same update as the mod file), to log the delivered peak
+            # conductance per cell and step (sum of weight x R over the step's events, nS); read-out only
+            self.stdU, self.stdTau = U, tauRec
+            self.stdR = np.full((nT, len(gids)), R0)
+            self.stdTlast = np.zeros((nT, len(gids)))
+            self.cellW_nS = np.array(wCell, dtype=float)
+            self.deliveredW = []
         for k, gid in enumerate([] if self.perTrain else gids):
             cell = cellsByGid[gid]
             secNames = [s for s in cell.secs if s != 'soma'] if cell.tags['cellType'] == 'PVP_cell' else ['soma']
@@ -451,10 +458,16 @@ class GPeFeedback:
             self.inBurst.append(bool(self.generator.in_burst))
         if self.perTrain:
             C = self.generator.last_counts_tc
+            dw = np.zeros(C.shape[1])
             for tr, c in zip(*np.nonzero(C)):
                 nc = self.tcNetcons[c][tr]
+                R = 1.0 - (1.0 - self.stdR[tr, c]) * np.exp(-(t - self.stdTlast[tr, c]) / self.stdTau)
                 for _ in range(int(C[tr, c])):
                     nc.event(t)
+                    dw[c] += self.cellW_nS[c] * R
+                    R *= (1.0 - self.stdU)
+                self.stdR[tr, c], self.stdTlast[tr, c] = R, t
+            self.deliveredW.append(dw.astype(np.float32))
         else:
             for i in arrivals:
                 ncs = self.netcons[i]
@@ -478,6 +491,11 @@ class GPeFeedback:
         self.sim.allSimData['GPe_rate_hz'] = self.rates # one row (GPe groups) per step of cfg.gpe_dt, from t = 0
         self.sim.allSimData['GPe_arrival_t'] = self.arrivalTimes # ms
         self.sim.allSimData['GPe_arrival_stn'] = self.arrivalCells # STN index (PV+ first, then PV-)
+        if getattr(self, 'perTrain', False):
+            # F3: delivered GPe peak conductance per step and cell after depression (nS; rows = steps from t = 0)
+            W = np.array(self.deliveredW)
+            self.sim.allSimData['GPe_delivered_w_mean_nS_per_step'] = W.mean(axis=0).tolist()
+            self.sim.allSimData['GPe_delivered_w_total_nS'] = W.sum(axis=1).tolist()
 
     def plot(self, fileName):
         import matplotlib.pyplot as plt
