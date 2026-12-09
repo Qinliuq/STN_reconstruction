@@ -8,7 +8,7 @@ direction of PD changes and of channel-modulation effects, seed-consistency coun
           conductance (~12 nS, resting_conductance.csv).
           Direction check: d_s = PD_s - healthy_s; a feature is consistent if >= 4 of 5 seeds have the expected sign
           (rate +, norm_beta +, PPC +, sync +, CV -, bursts +).
-  survey  each intervention (5 s, PD) vs untreated F3 PD (5 s) of the same seed: d_s = interv_s - untreated_s; "toward
+  survey  each intervention (3 s, PD) vs untreated F3 PD (3 s) of the same seed: d_s = interv_s - untreated_s; "toward
           healthy" if sign(d_s) = sign(healthy - PD) of the main comparison (mean over seeds). Seed count toward healthy;
           verdict toward (>= 4/5), away (<= 1/5), mixed otherwise. Rate change = mean over seeds of the all-cell rate
           change (%). Compared with v2 Table 6 (results/rescue_v2/gap_table.csv: gap > 0 = toward healthy) on the shared

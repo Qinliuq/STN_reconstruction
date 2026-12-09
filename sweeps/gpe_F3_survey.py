@@ -1,5 +1,5 @@
 # F3 intervention survey (run only if the F3 PD-vs-healthy directions hold): untreated F3 PD and single / combined
-# channel modulations on all STN cells (cfg.channel_block), PD 5 s (Mallet GP-TI rate, sustained beta, scale 1.45),
+# channel modulations on all STN cells (cfg.channel_block), PD 3 s as in v2 Table 6 (Mallet GP-TI rate, sustained beta, scale 1.45),
 # seeds 1-5. Scored per seed against the untreated run of the same seed (results/gpe_openloop_F3/analyze_F3.py survey).
 import os
 import sys
@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 import configs  # noqa: E402
 
-duration = 5000
+duration = 3000
 seeds = [1, 2, 3, 4, 5]
 outdir = 'sweeps/out/gpe_F3_survey'
 PD = {**configs.overrides('F3'), 'gpe_state': 'parkinsonian', 'gpe_duty': 'sustained', 'gpe_params': {'beta_depth': configs.F2C_PD_DEPTH}}
