@@ -65,6 +65,10 @@ CONFIGS['F3'] = {**CONFIGS['F3_both'], 'ctx_drive_scale': F3_CTX_SCALE}
 # filled in after the scan, sweeps/gpe_F3b_scan.py)
 F3B_CTX = {'ctx_n_trains': 100, 'ctx_unitary_nS': 0.5}
 CONFIGS['F3b_base'] = {**CONFIGS['F3_both'], **F3B_CTX}
+# scan (2 seeds, 3 s, all-cell mean rate): x10 (8 Hz per train, 800 arrivals/s per cell) -> 2.0 Hz; x20 (16 Hz per train,
+# 1600 /s, mean cortical conductance ~6 nS) -> 12.85 Hz
+F3B_CTX_RATE_SCALE = 20.0
+CONFIGS['F3b'] = {**CONFIGS['F3b_base'], 'ctx_rate_scale': F3B_CTX_RATE_SCALE}
 
 
 def overrides(name):

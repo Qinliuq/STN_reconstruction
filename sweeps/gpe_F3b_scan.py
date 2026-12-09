@@ -10,4 +10,4 @@ duration = 3000
 seeds = [1, 2]
 outdir = 'sweeps/out/gpe_F3b_scan'
 conditions = [{'label': f'rate_{s:g}', 'group': 'healthy', 'x': s, 'cfg': {**configs.overrides('F3b_base'), 'ctx_rate_scale': float(s)}}
-              for s in (10, 20, 40, 80)]
+              for s in (10, 20)]  # 40 and 80 dropped once 20 reached the target
