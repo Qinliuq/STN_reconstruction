@@ -52,6 +52,58 @@ def input_models(cfg):
 
 
 # ------------------------------------------------ CORTEX ------------------------------------------------
+def section_info(secs):
+    """[(name, midpoint path distance from the soma centre in um, length um)] for a netpyne cell's secs dict, or for the
+    hoc SThcell template (secs=None; names converted to netpyne's 'dend0_12' form)."""
+    if secs is None:
+        h.load_file('cells/SThprotocell.hoc')
+        proto = h.SThproto()
+        c = h.SThcell(0, proto)
+        items = [('soma', c.soma)] + [(s.name().split('.')[-1].replace('[', '_').replace(']', ''), s) for s in c.dend0] + \
+                [(s.name().split('.')[-1].replace('[', '_').replace(']', ''), s) for s in c.dend1]
+    else:
+        items = [(n, s['hObj']) for n, s in secs.items()]
+    soma = dict(items)['soma']
+    return [(n, 0.0 if n == 'soma' else h.distance(soma(0.5), s(0.5)), s.L) for n, s in items]
+
+
+def synapse_sites(cell_or_info, placement, n, rng, kind='gpe', cell_type=None):
+    """Draw n synapse sites (section names, synapse at the section midpoint).
+
+    placement None: the default layout. GPe: PV+ uniformly over the dendritic sections, PV- on the soma; cortex: soma.
+    placement dict (F3, anatomical): {'classes': {name: [d_min, d_max]}, 'weights': {name or 'soma': fraction}}; a
+    class holds the dendritic sections whose midpoint path distance from the soma lies in [d_min, d_max) um; a site is
+    drawn by class weight, then a section within the class with probability proportional to its length."""
+    if isinstance(cell_or_info, list):
+        info = cell_or_info
+    else:
+        info = section_info(cell_or_info.secs)
+        cell_type = cell_or_info.tags['cellType']
+    dend = [x for x in info if x[0] != 'soma']
+    if not placement:
+        if kind == 'gpe' and cell_type == 'PVP_cell':
+            return [dend[i][0] for i in rng.integers(len(dend), size=n)]
+        return ['soma'] * n
+    names = list(placement['weights'])
+    p = np.array([placement['weights'][k] for k in names], dtype=float)
+    p = p / p.sum()
+    pools = {}
+    for k in names:
+        if k == 'soma':
+            pools[k] = [('soma', 1.0)]
+        else:
+            lo, hi = placement['classes'][k]
+            pools[k] = [(nm, L) for nm, d, L in dend if lo <= d < hi]
+            if not pools[k]:
+                raise ValueError(f'synapse placement class {k!r} [{lo}, {hi}) um holds no sections')
+    out = []
+    for ci in rng.choice(len(names), size=n, p=p):
+        pool = pools[names[ci]]
+        L = np.array([x[1] for x in pool], dtype=float)
+        out.append(pool[rng.choice(len(pool), p=L / L.sum())][0])
+    return out
+
+
 def axis_position(loc):
     # position along the STN axis (the 45-deg diagonal), 0..1, from normalized cell coordinates
     return float(np.clip((loc['xnorm'] + loc['ynorm']) / 2, 0, 1))
@@ -160,10 +212,30 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     CELL_SCALES.clear()
     if gScale is not None:
         CELL_SCALES['ctx_gscale'] = gScale.astype(np.float32)
+    # F3 (cfg.ctx_placement, off by default = one somatic synapse): each cortical arrival goes to a site drawn from the
+    # anatomical placement spec (synapse_sites), one VecStim population per site section
+    ctxPlace = getattr(cfg, 'ctx_placement', None)
+    if ctxPlace:
+        info = section_info(None)
+        placeRng = np.random.default_rng([cfg.ctx_seed, 2])
     first = 0
     for pop, locs in cellLocsPerPop.items():
         n = len(locs)
         weight = params.conductance_nS * 1e-3 if gScale is None else (params.conductance_nS * 1e-3 * gScale[first:first + n]).tolist()
+        if ctxPlace:
+            bySite = {}
+            for i in range(n):
+                tt = time_ms[neuron_id == first + i]
+                sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
+                for s in np.unique(sites):
+                    bySite.setdefault(s, [[] for _ in range(n)])[i] = separate_coincident(tt[sites == s]).tolist()
+            for s, spk in sorted(bySite.items()):
+                netParams.popParams[f'Ctx_{pop}_{s}'] = {'cellModel': 'VecStim', 'numCells': n, 'spkTimes': spk}
+                netParams.connParams[f'Ctx->{pop}_{s}'] = {'preConds': {'pop': f'Ctx_{pop}_{s}'}, 'postConds': {'pop': pop},
+                                                         'connList': [[i, i] for i in range(n)], 'synMech': 'glut',
+                                                         'weight': weight, 'delay': cfg.ctx_delay, 'sec': s, 'loc': 0.5}
+            first += n
+            continue
         spkTimes = [separate_coincident(time_ms[neuron_id == first + i]).tolist() for i in range(n)] # sorted by generate_arrivals
         netParams.popParams[f'Ctx_{pop}'] = {'cellModel': 'VecStim', 'numCells': n, 'spkTimes': spkTimes}
         netParams.connParams[f'Ctx->{pop}'] = {'preConds': {'pop': f'Ctx_{pop}'}, 'postConds': {'pop': pop},
@@ -291,7 +363,51 @@ class GPeFeedback:
             CELL_SCALES['gpe_gscale'] = cellScale.astype(np.float32)
         self.syns, self.netcons = [], []
         wCell = []
-        for k, gid in enumerate(gids):
+        # F3 (cfg.gpe_per_train, off by default): one NetCon per (GP train, STN cell) connection onto an Exp2SynD synapse
+        # (mod/Exp2SynD.mod), so each connection can depress on its own (cfg.gpe_std) and sit at its own site
+        # (cfg.gpe_placement). Strength: cfg.gpe_unitary_nS (data unitary peak conductance x the state's synapse scale;
+        # no per-type factor) or, if None, the per-arrival weight of the default path below (current totals).
+        self.perTrain = bool(getattr(cfg, 'gpe_per_train', False))
+        if self.perTrain:
+            if getattr(self.generator, 'n_trains_per_cell', None) is None:
+                raise ValueError('cfg.gpe_per_train needs the open-loop GPe with cfg.gpe_n_trains')
+            if driveS is not None or cellScale is not None:
+                raise ValueError('cfg.gpe_per_train is not defined with cfg.pd_drive or cfg.gpe_gscale')
+            nT = int(self.generator.n_trains_per_cell)
+            std = getattr(cfg, 'gpe_std', None) or {}
+            U, tauRec = float(std.get('U', 0.0)), float(std.get('tau_rec_ms', 1e9))
+            rate = float(self.generator.open_rate_hz)
+            R0 = 1.0 / (1.0 + U * rate * tauRec / 1000.0) if U > 0 else 1.0  # Poisson steady state at the train rate
+            kin = {'e': synMech['e'], 'tau1': synMech['tau1'], 'tau2': synMech['tau2'], **(getattr(cfg, 'gpe_kinetics', None) or {})}
+            unitary = getattr(cfg, 'gpe_unitary_nS', None)
+            placement = getattr(cfg, 'gpe_placement', None)
+            placeRng = np.random.default_rng(cfg.gpe_seed + 7919)
+            CELL_SCALES['gpe_std_R0'] = np.full(len(gids), R0, dtype=np.float32)
+            self.tcNetcons, siteLog = [], []
+            for k, gid in enumerate(gids):
+                cell = cellsByGid[gid]
+                if unitary is None:
+                    w = cfg.gpe_conductance_nS * synapseScale * gabaScale[cell.tags['cellType']] * 1e-3 * (1.0 if covF is None else covF[k])
+                else:
+                    w = float(unitary) * synapseScale * 1e-3
+                sites = synapse_sites(cell, placement, nT, placeRng, kind='gpe')
+                synBySec, ncs = {}, []
+                for sec in sites:
+                    if sec not in synBySec:
+                        syn = h.Exp2SynD(cell.secs[sec]['hObj'](0.5))
+                        syn.e, syn.tau1, syn.tau2 = kin['e'], kin['tau1'], kin['tau2']
+                        syn.U, syn.tau_rec, syn.R0 = U, tauRec, R0
+                        synBySec[sec] = syn
+                        self.syns.append(syn)
+                    nc = h.NetCon(None, synBySec[sec])
+                    nc.weight[0] = w
+                    ncs.append(nc)
+                self.tcNetcons.append(ncs)
+                self.netcons.append(ncs)
+                wCell.append(w * 1e3)
+                siteLog.append(np.mean([s == 'soma' for s in sites]))
+            CELL_SCALES['gpe_frac_somatic_trains'] = np.array(siteLog, dtype=np.float32)
+        for k, gid in enumerate([] if self.perTrain else gids):
             cell = cellsByGid[gid]
             secNames = [s for s in cell.secs if s != 'soma'] if cell.tags['cellType'] == 'PVP_cell' else ['soma']
             ncs = []
@@ -333,9 +449,16 @@ class GPeFeedback:
             tb = (self.generator.step_index - 1) * self.generator.dt_s
             self.betaPhase.append(float(np.mod(2 * np.pi * self.generator.beta_hz * tb + np.angle(np.exp(1j * self.generator.beta_phase).mean()), 2 * np.pi)))
             self.inBurst.append(bool(self.generator.in_burst))
-        for i in arrivals:
-            ncs = self.netcons[i]
-            ncs[self.rng.integers(len(ncs))].event(t)
+        if self.perTrain:
+            C = self.generator.last_counts_tc
+            for tr, c in zip(*np.nonzero(C)):
+                nc = self.tcNetcons[c][tr]
+                for _ in range(int(C[tr, c])):
+                    nc.event(t)
+        else:
+            for i in arrivals:
+                ncs = self.netcons[i]
+                ncs[self.rng.integers(len(ncs))].event(t)
         # emitted rate (includes the v2 beta modulation; equals rate_hz in v1)
         self.rates.append(getattr(self.generator, 'emitted_rate_hz', self.generator.rate_hz).tolist())
         self.arrivalTimes.extend([t] * len(arrivals))

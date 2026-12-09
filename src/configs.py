@@ -13,6 +13,8 @@
      unitary weight scaled so each cell's total GPe weight equals F's. The beta duty cycle (cfg.gpe_duty) and the PD
      depth (cfg.gpe_params) are set per condition. F2_N57 / F2_N130: the convergence bracket.
   F2c F2 (and brackets) with cfg.ctx_drive_scale 0.82 (healthy recalibrated to Mallet's control STN rate).
+  F3  2 x 2 of GPe->STN strength (current | data unitary + depression) x placement (current | anatomical), with an
+      upper bound (data unitary, no depression); per-connection GPe synapses (mod/Exp2SynD.mod).
 
 Usage in a sweep spec:  cfg = {**configs.overrides('E'), ...}  (sets cfg.config_name too, so outputs are labelled).
 init.py checks that cfg matches its cfg.config_name (configs.check) before running, so a label cannot drift from the
@@ -37,6 +39,21 @@ for _n in ('F2', 'F2_N57', 'F2_N130'):
 # PD beta depth of F2c at f = 0.82, sustained beta, refitted to 44.2 % coherent GP pairs with the corrected criterion
 # (results/gpe_openloop_F2/coherence_criterion.py); set per condition via cfg.gpe_params
 F2C_PD_DEPTH = 0.549
+
+# F3 (results/gpe_openloop_F3/parameters.md): 2 x 2 of GPe->STN strength (current totals | data unitary + short-term
+# depression) x synapse placement (current | anatomical). All corners use per-connection Exp2SynD synapses
+# (cfg.gpe_per_train). The healthy cortical scalar (cfg.ctx_drive_scale) is calibrated per corner and added afterwards.
+F3_GPE_PLACEMENT = {'classes': {'proximal': [0, 100], 'distal': [100, 1e9]},   # Smith et al. 1990: 31 % perikarya,
+                    'weights': {'soma': 0.31, 'proximal': 0.39, 'distal': 0.30}}  # 39 % proximal, 30 % distal dendrites
+F3_CTX_PLACEMENT = {'classes': {'distal': [100, 1e9]}, 'weights': {'distal': 1.0}}  # Bevan 1995 / Chu 2017: distal
+F3_DATA_GPE = {'gpe_unitary_nS': 6.82,                                 # Baufreton et al. 2009 minimal stimulation
+               'gpe_std': {'U': 0.037, 'tau_rec_ms': 17300.0},         # Atherton et al. 2013 (tau_rec; U fitted)
+               'gpe_kinetics': {'tau1': 0.4, 'tau2': 7.7, 'e': -84.0}}  # Atherton et al. 2013 dynamic clamp
+_F2 = {k: v for k, v in CONFIGS['F2'].items()}
+CONFIGS['F3_place'] = {**_F2, 'gpe_per_train': True, 'gpe_placement': F3_GPE_PLACEMENT, 'ctx_placement': F3_CTX_PLACEMENT}
+CONFIGS['F3_cond'] = {**_F2, 'gpe_per_train': True, **F3_DATA_GPE}
+CONFIGS['F3_both'] = {**CONFIGS['F3_cond'], 'gpe_placement': F3_GPE_PLACEMENT, 'ctx_placement': F3_CTX_PLACEMENT}
+CONFIGS['F3_cond_nostd'] = {**CONFIGS['F3_cond'], 'gpe_std': None}       # upper bound: data total, no depression
 
 
 def overrides(name):

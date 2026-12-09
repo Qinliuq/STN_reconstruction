@@ -124,6 +124,13 @@ cfg.katp_dist = None
 cfg.ctx_pd_gscale = 1.0
 # factor on the cortical conductance per arrival in every state (arrival statistics unchanged); 1.0 = off (configuration F2c)
 cfg.ctx_drive_scale = 1.0
+# configuration F3 (results/gpe_openloop_F3/parameters.md); all off by default (F2c unchanged)
+cfg.gpe_per_train = False   # one NetCon per (GP train, STN cell) onto mod/Exp2SynD (needs cfg.gpe_n_trains)
+cfg.gpe_unitary_nS = None   # per-train peak conductance of a rested connection (x the PD synapse scale); None = current totals
+cfg.gpe_std = None          # short-term depression {'U': u, 'tau_rec_ms': t}; None = none
+cfg.gpe_kinetics = None     # Exp2SynD overrides {'tau1', 'tau2', 'e'}; None = the GPe GABA synapse (cfg.gpe_syn)
+cfg.gpe_placement = None    # None = current (PV+ dendrites, PV- soma); dict = stn_inputs.synapse_sites spec
+cfg.ctx_placement = None    # None = soma; dict = stn_inputs.synapse_sites spec
 
 # pharmacology: factor per conductance scale applied to all STN cells, e.g. {'gKir': 0.5} = 50% Kir block;
 # prefix with PVP_ / PVN_ to block in one cell type only, e.g. {'PVP_gKir': 0.5}

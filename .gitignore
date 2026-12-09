@@ -29,3 +29,4 @@ sweeps/gpe_openloop*.log
 sweeps/gpe_F2*.log
 results/synapse_check/run_*/
 results/synapse_check/run_*.log
+sweeps/gpe_F3*.log

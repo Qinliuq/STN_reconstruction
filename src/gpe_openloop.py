@@ -124,7 +124,9 @@ class GPeInputGenerator(gpe_feedback_v3.GPeInputGenerator):
                 lam = np.where(self.locked_m, p0 * (1.0 + self.beta_depth_ol * np.cos(2 * np.pi * self.beta_hz * t + self.phi_ep + self.psi_m)), p0)
             else:
                 lam = np.full(self.locked_m.shape, p0)
-            counts = self.rng.poisson(lam).sum(axis=0)  # arrivals per cell (trains summed)
+            countsTC = self.rng.poisson(lam)  # arrivals per (train, cell)
+            self.last_counts_tc = countsTC   # read by stn_inputs for per-connection synapses (cfg.gpe_per_train)
+            counts = countsTC.sum(axis=0)    # arrivals per cell (trains summed)
             self.emitted_rate_hz = np.full(self.n_groups, self.open_rate_hz)
             self.rate_hz = self.emitted_rate_hz
             self.step_index += 1
