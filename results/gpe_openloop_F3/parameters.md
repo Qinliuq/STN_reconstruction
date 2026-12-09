@@ -111,6 +111,21 @@ Resting input conductance of isolated cells (`resting_conductance.py`, linearise
 
 The grid reports mean summed GPe and cortical conductance per cell relative to this.
 
-## 8. Switches (all off by default; F2c checked spike-identical)
+## 8. Smoke test (`sweeps/gpe_F3_smoke.py`, seed 1; not results)
+
+F2c healthy s1 rerun with the F3 code: **spike-identical** to the saved run (2531 spikes).
+
+Corners at F2c's cortical scalar (0.82), 1 s runs (mean rate from 0.5 s, so noisy):
+
+| corner | healthy PV+ / PV− (Hz) | PD PV+ / PV− (Hz) |
+|---|---|---|
+| F3_place | 14.7 / 6.6 | 24.8 / 10.1 |
+| F3_cond | 2.3 / 0.0 | 11.7 / 0.1 |
+| F3_both | 6.8 / 0.9 | 11.2 / 2.0 |
+| F3_cond_nostd | 0 / 0 | 0 / 0 |
+
+So every corner needs a larger cortical scalar to reach 14.3 Hz. Data strength without depression silences every cell at the current cortical drive. Run time per 1 s run is about 3.5 min with 4 in parallel, comparable to F2c.
+
+## 9. Switches (all off by default; F2c checked spike-identical)
 
 `cfg.gpe_per_train`, `cfg.gpe_unitary_nS`, `cfg.gpe_std`, `cfg.gpe_kinetics`, `cfg.gpe_placement`, `cfg.ctx_placement` (`src/cfg.py`); configurations `F3_place`, `F3_cond`, `F3_both`, `F3_cond_nostd` (`src/configs.py`).
