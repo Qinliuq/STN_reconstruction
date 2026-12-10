@@ -71,3 +71,75 @@ F3b,hcn0,raw (comparison only),raw_beta_pow,5,True,0.074923,0.080575,0.0056522,0
 F3b,hcn0,raw (comparison only),raw_pair_all,5,True,2.015e-05,2.1669e-05,1.5189e-06,6.6748e-07,2.2756,7.5378
 F3b,hcn0,raw (comparison only),raw_pair_PVP,5,True,4.7768e-05,5.1313e-05,3.5449e-06,1.8098e-06,1.9587,7.421
 F3b,hcn0,raw (comparison only),raw_pair_PVN,5,True,1.5163e-05,1.6277e-05,1.1137e-06,5.2131e-07,2.1364,7.3451
+F3b,kir0.8,primary,norm_beta,5,True,0.30456,0.30254,-0.0020228,0.0049918,-0.40523,-0.66417
+F3b,kir0.8,primary,ppc,5,False,0.27877,0.28501,0.0062376,0.0084357,0.73943,2.2376
+F3b,kir0.8,primary,beta_frac,5,True,0.60105,0.61069,0.0096399,0.0044103,2.1858,1.6038
+F3b,kir0.8,primary,sync,5,True,0.054445,0.057269,0.0028244,0.00055733,5.0677,5.1876
+F3b,kir0.8,primary,bursts,5,True,0.039538,0.038717,-0.00082144,0.001998,-0.41113,-2.0776
+F3b,kir0.8,primary,rate_PVP,5,True,14.293,14.773,0.48,0.077172,6.2199,3.3582
+F3b,kir0.8,primary,rate_PVN,5,True,6.8383,7.2574,0.41913,0.033385,12.554,6.1292
+F3b,kir0.8,primary,num,5,True,6.4575,6.7746,0.31714,0.039674,7.9937,4.9113
+F3b,kir0.8,per_type,norm_beta_PVP,5,True,0.23628,0.23626,-1.8983e-05,0.0041921,-0.0045282,-0.0080339
+F3b,kir0.8,per_type,norm_beta_PVN,5,True,0.32695,0.32379,-0.003168,0.0062531,-0.50662,-0.96894
+F3b,kir0.8,per_type,ppc_PVP,5,False,0.21865,0.22572,0.0070678,0.017605,0.40148,3.2324
+F3b,kir0.8,per_type,ppc_PVN,5,False,0.29445,0.30096,0.0065113,0.010062,0.64715,2.2113
+F3b,kir0.8,per_type,beta_frac_PVP,5,True,0.39316,0.39424,0.0010782,0.007293,0.14784,0.27424
+F3b,kir0.8,per_type,beta_frac_PVN,5,True,0.53324,0.54207,0.0088271,0.0034273,2.5756,1.6554
+F3b,kir0.8,per_type,sync_PVP,5,True,0.070791,0.072407,0.0016166,0.0029097,0.55559,2.2837
+F3b,kir0.8,per_type,sync_PVN,5,True,0.050374,0.053747,0.0033725,0.00068922,4.8932,6.6949
+F3b,kir0.8,per_type,bursts_PVP,5,True,0.083392,0.07686,-0.0065323,0.0041887,-1.5595,-7.8332
+F3b,kir0.8,per_type,bursts_PVN,5,True,0.01579,0.018536,0.002746,0.0015945,1.7222,17.391
+F3b,kir0.8,per_type,num_PVP,5,True,9.7163,10.032,0.3155,0.054878,5.7491,3.2471
+F3b,kir0.8,per_type,num_PVN,5,True,5.4564,5.7713,0.31491,0.034669,9.0833,5.7714
+F3b,kir0.8,raw (comparison only),raw_beta_pow,5,True,0.074923,0.082623,0.0077001,0.0006961,11.062,10.277
+F3b,kir0.8,raw (comparison only),raw_pair_all,5,True,2.015e-05,2.2342e-05,2.1916e-06,1.9471e-07,11.256,10.876
+F3b,kir0.8,raw (comparison only),raw_pair_PVP,5,True,4.7768e-05,5.0681e-05,2.9131e-06,9.1571e-07,3.1813,6.0984
+F3b,kir0.8,raw (comparison only),raw_pair_PVN,5,True,1.5163e-05,1.7108e-05,1.9448e-06,1.6942e-07,11.48,12.826
+F3b,kir0.5,primary,norm_beta,5,True,0.30456,0.3031,-0.0014659,0.0093301,-0.15711,-0.48131
+F3b,kir0.5,primary,ppc,5,False,0.27877,0.28535,0.0065755,0.0074519,0.8824,2.3588
+F3b,kir0.5,primary,beta_frac,5,True,0.60105,0.63054,0.029495,0.015261,1.9327,4.9072
+F3b,kir0.5,primary,sync,5,True,0.054445,0.061706,0.0072609,0.0010971,6.6181,13.336
+F3b,kir0.5,primary,bursts,5,True,0.039538,0.037478,-0.0020608,0.0015112,-1.3636,-5.2121
+F3b,kir0.5,primary,rate_PVP,5,True,14.293,15.82,1.5267,0.09153,16.679,10.681
+F3b,kir0.5,primary,rate_PVN,5,True,6.8383,7.8991,1.0609,0.056888,18.648,15.514
+F3b,kir0.5,primary,num,5,True,6.4575,7.3386,0.88117,0.10927,8.0641,13.646
+F3b,kir0.5,per_type,norm_beta_PVP,5,True,0.23628,0.23857,0.0022903,0.010002,0.22897,0.96931
+F3b,kir0.5,per_type,norm_beta_PVN,5,True,0.32695,0.32296,-0.0039953,0.011019,-0.36259,-1.222
+F3b,kir0.5,per_type,ppc_PVP,5,False,0.21865,0.22966,0.011006,0.013501,0.81521,5.0337
+F3b,kir0.5,per_type,ppc_PVN,5,False,0.29445,0.30005,0.0055921,0.0096396,0.58012,1.8991
+F3b,kir0.5,per_type,beta_frac_PVP,5,True,0.39316,0.40713,0.013973,0.013105,1.0662,3.5539
+F3b,kir0.5,per_type,beta_frac_PVN,5,True,0.53324,0.55923,0.025987,0.012529,2.0741,4.8734
+F3b,kir0.5,per_type,sync_PVP,5,True,0.070791,0.082986,0.012195,0.0028963,4.2106,17.227
+F3b,kir0.5,per_type,sync_PVN,5,True,0.050374,0.057088,0.0067138,0.0014185,4.7332,13.328
+F3b,kir0.5,per_type,bursts_PVP,5,True,0.083392,0.079069,-0.0043231,0.0070041,-0.61722,-5.184
+F3b,kir0.5,per_type,bursts_PVN,5,True,0.01579,0.0156,-0.00018994,0.0026814,-0.070834,-1.2029
+F3b,kir0.5,per_type,num_PVP,5,True,9.7163,10.792,1.0759,0.17197,6.2567,11.074
+F3b,kir0.5,per_type,num_PVN,5,True,5.4564,6.2741,0.81769,0.10555,7.7473,14.986
+F3b,kir0.5,raw (comparison only),raw_beta_pow,5,True,0.074923,0.096833,0.021909,0.0023666,9.258,29.243
+F3b,kir0.5,raw (comparison only),raw_pair_all,5,True,2.015e-05,2.6431e-05,6.2807e-06,6.9608e-07,9.023,31.169
+F3b,kir0.5,raw (comparison only),raw_pair_PVP,5,True,4.7768e-05,5.8727e-05,1.0958e-05,1.9975e-06,5.486,22.941
+F3b,kir0.5,raw (comparison only),raw_pair_PVN,5,True,1.5163e-05,2.0294e-05,5.1316e-06,4.7255e-07,10.859,33.843
+F3b,kir0,primary,norm_beta,5,True,0.30456,0.30306,-0.001504,0.0086479,-0.17391,-0.49382
+F3b,kir0,primary,ppc,5,False,0.27877,0.28307,0.0042976,0.0090639,0.47415,1.5416
+F3b,kir0,primary,beta_frac,5,True,0.60105,0.64964,0.048595,0.010917,4.4514,8.0851
+F3b,kir0,primary,sync,5,True,0.054445,0.070465,0.016019,0.00077941,20.553,29.423
+F3b,kir0,primary,bursts,5,True,0.039538,0.038355,-0.0011834,0.0011299,-1.0473,-2.993
+F3b,kir0,primary,rate_PVP,5,True,14.293,17.42,3.1267,0.15542,20.117,21.875
+F3b,kir0,primary,rate_PVN,5,True,6.8383,9.0783,2.24,0.0822,27.25,32.757
+F3b,kir0,primary,num,5,True,6.4575,8.3135,1.8561,0.068296,27.177,28.743
+F3b,kir0,per_type,norm_beta_PVP,5,True,0.23628,0.23974,0.0034549,0.0058088,0.59476,1.4622
+F3b,kir0,per_type,norm_beta_PVN,5,True,0.32695,0.32312,-0.0038317,0.0114,-0.3361,-1.1719
+F3b,kir0,per_type,ppc_PVP,5,False,0.21865,0.23088,0.012223,0.018329,0.66684,5.59
+F3b,kir0,per_type,ppc_PVN,5,False,0.29445,0.29669,0.002237,0.010145,0.22051,0.75973
+F3b,kir0,per_type,beta_frac_PVP,5,True,0.39316,0.4366,0.043442,0.014342,3.029,11.049
+F3b,kir0,per_type,beta_frac_PVN,5,True,0.53324,0.58393,0.050694,0.012781,3.9663,9.5068
+F3b,kir0,per_type,sync_PVP,5,True,0.070791,0.091275,0.020485,0.0023266,8.8044,28.937
+F3b,kir0,per_type,sync_PVN,5,True,0.050374,0.065097,0.014722,0.0017412,8.4553,29.226
+F3b,kir0,per_type,bursts_PVP,5,True,0.083392,0.079047,-0.0043447,0.0070927,-0.61256,-5.21
+F3b,kir0,per_type,bursts_PVN,5,True,0.01579,0.018095,0.0023052,0.0043581,0.52896,14.599
+F3b,kir0,per_type,num_PVP,5,True,9.7163,11.919,2.2025,0.25785,8.5418,22.668
+F3b,kir0,per_type,num_PVN,5,True,5.4564,7.2124,1.756,0.07214,24.341,32.181
+F3b,kir0,raw (comparison only),raw_beta_pow,5,True,0.074923,0.12315,0.04823,0.0030159,15.992,64.373
+F3b,kir0,raw (comparison only),raw_pair_all,5,True,2.015e-05,3.3982e-05,1.3832e-05,8.8568e-07,15.617,68.643
+F3b,kir0,raw (comparison only),raw_pair_PVP,5,True,4.7768e-05,7.2236e-05,2.4468e-05,3.6958e-06,6.6205,51.222
+F3b,kir0,raw (comparison only),raw_pair_PVN,5,True,1.5163e-05,2.6789e-05,1.1626e-05,7.0372e-07,16.521,76.677
