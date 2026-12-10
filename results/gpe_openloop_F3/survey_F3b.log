@@ -1,0 +1,82 @@
+healthy PPC pooled over 5 seeds: all 0.2788, PV+ 0.2187, PV- 0.2945 (valid cells 58); per-seed valid: 5/5
+configuration(s): ['F3b']
+config pd_state                 group      readout  n  paired  healthy       pd     diff      se        z  rel_pct
+   F3b  hcn0.75               primary    norm_beta  5    True  0.30456  0.29644 -0.00812 0.00314 -2.58540 -2.66675
+   F3b  hcn0.75               primary          ppc  5   False  0.27877  0.27874 -0.00003 0.00717 -0.00362 -0.00931
+   F3b  hcn0.75               primary    beta_frac  5    True  0.60105  0.60074 -0.00031 0.00426 -0.07302 -0.05179
+   F3b  hcn0.75               primary         sync  5    True  0.05445  0.05396 -0.00048 0.00049 -0.99439 -0.88850
+   F3b  hcn0.75               primary       bursts  5    True  0.03954  0.04434  0.00480 0.00206  2.32469 12.13720
+   F3b  hcn0.75               primary     rate_PVP  5    True 14.29333 14.38667  0.09333 0.07180  1.29987  0.65299
+   F3b  hcn0.75               primary     rate_PVN  5    True  6.83826  6.92522  0.08696 0.02764  3.14658  1.27162
+   F3b  hcn0.75               primary          num  5    True  6.45746  6.43957 -0.01789 0.03544 -0.50471 -0.27700
+   F3b  hcn0.75 raw (comparison only) raw_beta_pow  5    True  0.07492  0.07471 -0.00021 0.00062 -0.34122 -0.28100
+   F3b  hcn0.75 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002 -0.00000 0.00000 -0.47859 -0.44274
+   F3b  hcn0.75 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005 -0.00000 0.00000 -1.01416 -1.63012
+   F3b  hcn0.75 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000  0.02838  0.03537
+   F3b   hcn0.5               primary    norm_beta  5    True  0.30456  0.29522 -0.00934 0.00616 -1.51716 -3.06771
+   F3b   hcn0.5               primary          ppc  5   False  0.27877  0.27387 -0.00491 0.00689 -0.71219 -1.75956
+   F3b   hcn0.5               primary    beta_frac  5    True  0.60105  0.60392  0.00288 0.00802  0.35875  0.47841
+   F3b   hcn0.5               primary         sync  5    True  0.05445  0.05507  0.00063 0.00077  0.81642  1.15288
+   F3b   hcn0.5               primary       bursts  5    True  0.03954  0.04545  0.00591 0.00209  2.82360 14.95372
+   F3b   hcn0.5               primary     rate_PVP  5    True 14.29333 14.52000  0.22667 0.05518  4.10803  1.58582
+   F3b   hcn0.5               primary     rate_PVN  5    True  6.83826  7.08348  0.24522 0.02083 11.77045  3.58596
+   F3b   hcn0.5               primary          num  5    True  6.45746  6.54451  0.08705 0.06531  1.33291  1.34808
+   F3b   hcn0.5 raw (comparison only) raw_beta_pow  5    True  0.07492  0.07711  0.00219 0.00094  2.32037  2.92162
+   F3b   hcn0.5 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002  0.00000 0.00000  2.12641  2.92321
+   F3b   hcn0.5 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005  0.00000 0.00000  1.18560  1.81280
+   F3b   hcn0.5 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000  1.67998  3.20408
+   F3b     hcn0               primary    norm_beta  5    True  0.30456  0.28288 -0.02169 0.01014 -2.13840 -7.12067
+   F3b     hcn0               primary          ppc  5   False  0.27877  0.26277 -0.01600 0.01039 -1.53987 -5.73794
+   F3b     hcn0               primary    beta_frac  5    True  0.60105  0.60681  0.00576 0.00793  0.72665  0.95903
+   F3b     hcn0               primary         sync  5    True  0.05445  0.05340 -0.00104 0.00112 -0.93094 -1.91810
+   F3b     hcn0               primary       bursts  5    True  0.03954  0.05427  0.01473 0.00298  4.95059 37.25556
+   F3b     hcn0               primary     rate_PVP  5    True 14.29333 14.96667  0.67333 0.09393  7.16871  4.71082
+   F3b     hcn0               primary     rate_PVN  5    True  6.83826  7.40696  0.56870 0.03796 14.98015  8.31638
+   F3b     hcn0               primary          num  5    True  6.45746  6.66550  0.20804 0.12302  1.69107  3.22173
+   F3b     hcn0 raw (comparison only) raw_beta_pow  5    True  0.07492  0.08058  0.00565 0.00225  2.50854  7.54402
+   F3b     hcn0 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002  0.00000 0.00000  2.27556  7.53777
+   F3b     hcn0 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005  0.00000 0.00000  1.95868  7.42102
+   F3b     hcn0 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000  2.13641  7.34508
+config pd_state    group       readout  n  paired  healthy       pd     diff      se        z  rel_pct
+   F3b  hcn0.75 per_type norm_beta_PVP  5    True  0.23628  0.23080 -0.00548 0.00358 -1.53165 -2.31948
+   F3b  hcn0.75 per_type norm_beta_PVN  5    True  0.32695  0.31797 -0.00898 0.00488 -1.83922 -2.74621
+   F3b  hcn0.75 per_type       ppc_PVP  5   False  0.21865  0.21998  0.00132 0.01720  0.07681  0.60420
+   F3b  hcn0.75 per_type       ppc_PVN  5   False  0.29445  0.29454  0.00009 0.00854  0.01033  0.02995
+   F3b  hcn0.75 per_type beta_frac_PVP  5    True  0.39316  0.39209 -0.00106 0.00414 -0.25744 -0.27077
+   F3b  hcn0.75 per_type beta_frac_PVN  5    True  0.53324  0.52994 -0.00330 0.00482 -0.68461 -0.61847
+   F3b  hcn0.75 per_type      sync_PVP  5    True  0.07079  0.06774 -0.00305 0.00074 -4.09848 -4.30540
+   F3b  hcn0.75 per_type      sync_PVN  5    True  0.05037  0.05019 -0.00018 0.00064 -0.28919 -0.36597
+   F3b  hcn0.75 per_type    bursts_PVP  5    True  0.08339  0.09051  0.00712 0.00551  1.29134  8.53488
+   F3b  hcn0.75 per_type    bursts_PVN  5    True  0.01579  0.01934  0.00355 0.00171  2.07693 22.51119
+   F3b  hcn0.75 per_type       num_PVP  5    True  9.71632  9.66618 -0.05015 0.09940 -0.50446 -0.51609
+   F3b  hcn0.75 per_type       num_PVN  5    True  5.45642  5.45361 -0.00281 0.03038 -0.09263 -0.05156
+   F3b   hcn0.5 per_type norm_beta_PVP  5    True  0.23628  0.23370 -0.00259 0.00551 -0.46898 -1.09433
+   F3b   hcn0.5 per_type norm_beta_PVN  5    True  0.32695  0.31489 -0.01206 0.00851 -1.41835 -3.68963
+   F3b   hcn0.5 per_type       ppc_PVP  5   False  0.21865  0.21897  0.00031 0.01641  0.01915  0.14369
+   F3b   hcn0.5 per_type       ppc_PVN  5   False  0.29445  0.28870 -0.00575 0.00864 -0.66615 -1.95368
+   F3b   hcn0.5 per_type beta_frac_PVP  5    True  0.39316  0.39087 -0.00229 0.00444 -0.51603 -0.58214
+   F3b   hcn0.5 per_type beta_frac_PVN  5    True  0.53324  0.53414  0.00090 0.00729  0.12321  0.16855
+   F3b   hcn0.5 per_type      sync_PVP  5    True  0.07079  0.07518  0.00439 0.00344  1.27601  6.20362
+   F3b   hcn0.5 per_type      sync_PVN  5    True  0.05037  0.05041  0.00004 0.00031  0.12048  0.07509
+   F3b   hcn0.5 per_type    bursts_PVP  5    True  0.08339  0.09121  0.00782 0.00368  2.12325  9.37186
+   F3b   hcn0.5 per_type    bursts_PVN  5    True  0.01579  0.02113  0.00534 0.00184  2.90164 33.80567
+   F3b   hcn0.5 per_type       num_PVP  5    True  9.71632  9.80968  0.09336 0.08165  1.14340  0.96081
+   F3b   hcn0.5 per_type       num_PVN  5    True  5.45642  5.55319  0.09677 0.06718  1.44044  1.77356
+   F3b     hcn0 per_type norm_beta_PVP  5    True  0.23628  0.23104 -0.00524 0.00754 -0.69570 -2.21934
+   F3b     hcn0 per_type norm_beta_PVN  5    True  0.32695  0.29946 -0.02750 0.01232 -2.23168 -8.41034
+   F3b     hcn0 per_type       ppc_PVP  5   False  0.21865  0.21648 -0.00217 0.01762 -0.12328 -0.99346
+   F3b     hcn0 per_type       ppc_PVN  5   False  0.29445  0.27505 -0.01941 0.01166 -1.66446 -6.59116
+   F3b     hcn0 per_type beta_frac_PVP  5    True  0.39316  0.40258  0.00942 0.01198  0.78586  2.39535
+   F3b     hcn0 per_type beta_frac_PVN  5    True  0.53324  0.53773  0.00449 0.00670  0.67007  0.84161
+   F3b     hcn0 per_type      sync_PVP  5    True  0.07079  0.07093  0.00014 0.00301  0.04741  0.20183
+   F3b     hcn0 per_type      sync_PVN  5    True  0.05037  0.04912 -0.00125 0.00112 -1.11897 -2.48684
+   F3b     hcn0 per_type    bursts_PVP  5    True  0.08339  0.10030  0.01691 0.00443  3.81474 20.27241
+   F3b     hcn0 per_type    bursts_PVN  5    True  0.01579  0.03012  0.01433 0.00291  4.91693 90.76641
+   F3b     hcn0 per_type       num_PVP  5    True  9.71632 10.04118  0.32486 0.16863  1.92649  3.34342
+   F3b     hcn0 per_type       num_PVN  5    True  5.45642  5.66383  0.20741 0.11316  1.83299  3.80127
+                  gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                   
+F3b_PD_untreated         1339.99            13251.13         1343.75            13288.36
+hcn0                     1339.99            13251.13         1343.75            13288.36
+hcn0.5                   1339.99            13251.13         1343.75            13288.36
+hcn0.75                  1339.99            13251.13         1343.75            13288.36
