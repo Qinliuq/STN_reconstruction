@@ -17,5 +17,5 @@ conditions = [
     {'label': 'F3b_PD_scale1', 'group': 'attrib', 'x': 1,
      'cfg': {**PD, 'gpe_params': {'beta_depth': configs.F2C_PD_DEPTH, 'synapse_scale': 1.0}}},
     {'label': 'F3b_PD_nostd_matched', 'group': 'attrib', 'x': 2,
-     'cfg': {**PD, 'gpe_std': None, 'gpe_unitary_nS': configs.F3B_NOSTD_MATCHED_NS}},
+     'cfg': {**PD, **configs.overrides('F3b_nostd_matched')}},
 ]
