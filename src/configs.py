@@ -84,3 +84,6 @@ def check(cfg):
     bad = {k: (getattr(cfg, k, None), v) for k, v in CONFIGS[name].items() if getattr(cfg, k, None) != v}
     if bad:
         raise ValueError(f'cfg does not match configuration {name}: ' + ', '.join(f'{k}={a!r} (expected {b!r})' for k, (a, b) in bad.items()))
+# F3b attribution (sweeps/gpe_F3b_attrib.py): unitary GPe conductance without depression that gives the F3b healthy mean
+# delivered GPe conductance (8.757 nS) in PD: 8.757 / (95 x 14.1 Hz x 1.45 x 9.055 ms)
+F3B_NOSTD_MATCHED_NS = 0.498

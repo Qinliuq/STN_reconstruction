@@ -19,3 +19,12 @@ BLOCKS = {'hcn0.75': {'gHCN': 0.75}, 'hcn0.5': {'gHCN': 0.5}, 'hcn0': {'gHCN': 0
           'kir0.8_kv31x1.3': {'gKir': 0.8, 'gKv31': 1.3}}
 conditions = [{'label': 'F3b_PD_untreated', 'group': 'untreated', 'x': 0, 'cfg': PD}]
 conditions += [{'label': k, 'group': 'intervention', 'x': i + 1, 'cfg': {**PD, 'channel_block': v}} for i, (k, v) in enumerate(BLOCKS.items())]
+# chunked launches (each inside the 2 h background limit): SURVEY_ONLY=kir0.8,kir0.5,kir0 keeps only those interventions
+# (plus the untreated baseline, skipped once done)
+_only = os.environ.get('SURVEY_ONLY')
+if _only:
+    _keep = set(_only.split(','))
+    unknown = _keep - set(BLOCKS)
+    if unknown:
+        raise ValueError(f'SURVEY_ONLY: unknown interventions {sorted(unknown)}')
+    conditions = [c for c in conditions if c['group'] == 'untreated' or c['label'] in _keep]
