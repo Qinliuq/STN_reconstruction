@@ -14,7 +14,13 @@ direction of PD changes and of channel-modulation effects, seed-consistency coun
           change (%). Compared with v2 Table 6 (results/rescue_v2/gap_table.csv: gap > 0 = toward healthy) on the shared
           readouts: beta (norm_beta vs v2 beta power), beta fraction, synchrony, bursts, rate-change sign.
 
-Usage: python results/gpe_openloop_F3/analyze_F3.py main|survey [F3|F3b]   (outputs main/, survey/ for F3; main_F3b/,
+  attrib  (F3b only) rate-direction attribution, PD 3 s, seeds 1-5: untreated F3b PD, PD with GPe->STN synapse scale 1.0,
+          PD without depression at a unitary conductance matched to the F3b healthy mean GPe conductance; each vs F3b
+          healthy (3 s; PPC from healthy20). The healthy, healthy20 and untreated PD runs are symlinked into the
+          attribution run folder. Reports the direction check per condition, PD/healthy rate ratio and delivered GPe
+          conductance.
+
+Usage: python results/gpe_openloop_F3/analyze_F3.py main|survey|attrib [F3|F3b]   (outputs main/, survey/ for F3; main_F3b/,
 survey_F3b/ for F3b. F3b: required directions are norm_beta, PPC, sync; rate, CV and bursting are reported only)
 """
 import os
@@ -157,7 +163,9 @@ def survey():
     runs, U = f'sweeps/out/gpe_{MODEL}_survey', f'{MODEL}_PD_untreated'
     out = os.path.join(HERE, 'survey' if MODEL == 'F3' else f'survey_{MODEL}')
     cw = 0.8 * configs.F3_CTX_SCALE if MODEL == 'F3' else configs.F3B_CTX['ctx_unitary_nS']
-    T = table(runs, out, U, SURVEY, None, area(0.4, 7.7), cw)
+    done = [lab for lab in SURVEY if all(os.path.exists(os.path.join(run_dir(runs, lab, s), 'model_output_metrics.json'))
+                                         for s in SEEDS)]  # chunked launches: score the finished interventions
+    T = table(runs, out, U, done, None, area(0.4, 7.7), cw)
     Dm = pd.read_csv(os.path.join(HERE, 'main' if MODEL == 'F3' else f'main_{MODEL}', 'directions.csv'))
     Dm = Dm[Dm.model == MODEL].set_index('feature')
     toward = {k: np.sign(Dm.loc[k, 'healthy'] - Dm.loc[k, 'pd']) for k in Dm.index}
@@ -203,5 +211,42 @@ def survey():
     print('\nuntreated:', Ut[['rate', 'rate_PVP', 'rate_PVN', 'cv', 'bursts', 'norm_beta', 'ppc', 'sync']].mean().round(4).to_dict())
 
 
+ATTRIB = ['F3b_PD_untreated', 'F3b_PD_scale1', 'F3b_PD_nostd_matched']
+
+
+def attrib():
+    sys.path.insert(0, os.path.join(ROOT, 'src'))
+    import configs
+    runs = 'sweeps/out/gpe_F3b_attrib'
+    for src, lab in (('sweeps/out/gpe_F3b', 'F3b_healthy'), ('sweeps/out/gpe_F3b', 'F3b_healthy20'),
+                     ('sweeps/out/gpe_F3b_survey', 'F3b_PD_untreated')):
+        for s in SEEDS:
+            dst = run_dir(runs, lab, s)
+            if not os.path.lexists(dst):
+                os.symlink(os.path.relpath(run_dir(src, lab, s), os.path.dirname(dst)), dst)
+    out = os.path.join(HERE, 'attrib_F3b')
+    T = table(runs, out, 'F3b_healthy', ATTRIB, 'F3b_healthy20', area(0.4, 7.7), configs.F3B_CTX['ctx_unitary_nS'])
+    H = T[T.label == 'F3b_healthy'].set_index('seed')
+    allD, summ = [], []
+    for lab in ATTRIB:
+        D = directions(T, 'F3b_healthy', lab)
+        D.insert(0, 'condition', lab)
+        allD.append(D)
+        P = T[T.label == lab].set_index('seed')
+        ratio = (P.rate / H.rate.loc[P.index]).dropna()
+        summ.append(dict(condition=lab, n=len(P), rate_pd=P.rate.mean(), rate_healthy=H.rate.loc[P.index].mean(),
+                         rate_ratio=ratio.mean(), rate_ratio_min=ratio.min(), rate_ratio_max=ratio.max(),
+                         rate_PVP=P.rate_PVP.mean(), rate_PVN=P.rate_PVN.mean(), g_gpe_pd=P.g_gpe.mean(),
+                         g_gpe_healthy=H.g_gpe.loc[P.index].mean(), silent=int(P.silent.sum()), below1=int(P.below1.sum()),
+                         **{f'{k}_seeds': f"{int(D.set_index('feature').loc[k, 'seeds_expected'])}/{len(P)}"
+                            for k in ('rate', 'norm_beta', 'ppc', 'sync', 'cv', 'bursts')}))
+    D, S = pd.concat(allD), pd.DataFrame(summ)
+    D.to_csv(os.path.join(out, 'directions.csv'), index=False, float_format='%.5g')
+    S.to_csv(os.path.join(out, 'attribution.csv'), index=False, float_format='%.4g')
+    pd.set_option('display.width', 250)
+    print(D.round(4).to_string(index=False))
+    print(S.round(3).to_string(index=False))
+
+
 if __name__ == '__main__':
-    {'main': main_cmp, 'survey': survey}[sys.argv[1]]()
+    {'main': main_cmp, 'survey': survey, 'attrib': attrib}[sys.argv[1]]()

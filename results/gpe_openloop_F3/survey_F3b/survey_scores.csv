@@ -1,0 +1,4 @@
+intervention,n,silent,rate_change_pct,rate_PVP,rate_PVN,norm_beta_toward,norm_beta_verdict,norm_beta_diff,ppc_toward,ppc_verdict,ppc_diff,sync_toward,sync_verdict,sync_diff,cv_toward,cv_verdict,cv_diff,bursts_toward,bursts_verdict,bursts_diff,beta_frac_toward,beta_frac_verdict,beta_frac_diff,v2_rate_change_pct
+hcn0.75,5,0,1.058,14.39,6.925,4/5,toward,-0.00812,4/5,toward,-0.004424,4/5,toward,-0.0004842,1/5,away,0.005617,4/5,toward,0.004799,3/5,mixed,-0.000312,0.8
+hcn0.5,5,0,2.886,14.52,7.083,4/5,toward,-0.009344,4/5,toward,-0.009304,2/5,mixed,0.0006276,1/5,away,0.005862,5/5,toward,0.005912,3/5,mixed,0.002874,0.5
+hcn0,5,0,7.057,14.97,7.407,4/5,toward,-0.02169,5/5,toward,-0.02039,3/5,mixed,-0.001045,1/5,away,0.01834,5/5,toward,0.01473,1/5,away,0.005764,9.3

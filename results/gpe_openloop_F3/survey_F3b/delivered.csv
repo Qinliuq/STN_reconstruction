@@ -1,0 +1,7 @@
+,gpe_arr_hz_PVP,gpe_arr_hz_PVP,gpe_g_nS_per_s_PVP,gpe_g_nS_per_s_PVP,gpe_arr_hz_PVN,gpe_arr_hz_PVN,gpe_g_nS_per_s_PVN,gpe_g_nS_per_s_PVN
+,mean,std,mean,std,mean,std,mean,std
+label,,,,,,,,
+F3b_PD_untreated,1340,8.38,1.325e+04,82.87,1344,2.608,1.329e+04,25.79
+hcn0,1340,8.38,1.325e+04,82.87,1344,2.608,1.329e+04,25.79
+hcn0.5,1340,8.38,1.325e+04,82.87,1344,2.608,1.329e+04,25.79
+hcn0.75,1340,8.38,1.325e+04,82.87,1344,2.608,1.329e+04,25.79

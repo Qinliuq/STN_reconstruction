@@ -1,0 +1,10 @@
+intervention,feature,F3,v2
+hcn0.75,beta_frac,mixed (3/5),toward (gap +0.60)
+hcn0.75,sync,toward (4/5),away (gap -0.37)
+hcn0.75,bursts,toward (4/5),away (gap -0.49)
+hcn0.5,beta_frac,mixed (3/5),toward (gap +0.40)
+hcn0.5,sync,mixed (2/5),away (gap -0.82)
+hcn0.5,bursts,toward (5/5),away (gap -0.89)
+hcn0,beta_frac,away (1/5),toward (gap +1.33)
+hcn0,sync,mixed (3/5),away (gap -1.07)
+hcn0,bursts,toward (5/5),away (gap -2.42)
