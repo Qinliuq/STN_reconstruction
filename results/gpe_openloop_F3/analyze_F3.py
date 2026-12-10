@@ -185,15 +185,16 @@ def survey():
             r[f'{k}_toward'] = f'{nt}/{len(d)}'
             r[f'{k}_verdict'] = 'toward' if nt >= 4 else ('away' if nt <= len(d) - 4 else 'mixed')
             r[f'{k}_diff'] = d.mean()
+            r[f'{k}_gap'] = d.mean() / (Dm.loc[k, 'healthy'] - Dm.loc[k, 'pd'])  # fraction of the PD->healthy gap closed (v2 scale)
         if lab in v2.index:
             v = v2.loc[lab]
             for k, col in V2MAP.items():
                 f3 = r[f'{k}_verdict']
                 v2dir = 'toward' if v[col] > 0 else 'away'
                 if f3 != 'mixed' and f3 != v2dir:
-                    diffs.append(dict(intervention=lab, feature=k, F3=f3 + f' ({r[k + "_toward"]})', v2=f'{v2dir} (gap {v[col]:+.2f})'))
+                    diffs.append(dict(intervention=lab, feature=k, F3=f3 + f' ({r[k + "_toward"]}, gap {r[k + "_gap"]:+.3f})', v2=f'{v2dir} (gap {v[col]:+.2f})'))
                 elif f3 == 'mixed':
-                    diffs.append(dict(intervention=lab, feature=k, F3=f'mixed ({r[k + "_toward"]})', v2=f'{v2dir} (gap {v[col]:+.2f})'))
+                    diffs.append(dict(intervention=lab, feature=k, F3=f'mixed ({r[k + "_toward"]}, gap {r[k + "_gap"]:+.3f})', v2=f'{v2dir} (gap {v[col]:+.2f})'))
             if np.sign(r['rate_change_pct']) != np.sign(v['rate_change_pct']) and abs(r['rate_change_pct']) > 2:
                 diffs.append(dict(intervention=lab, feature='rate', F3=f"{r['rate_change_pct']:+.0f}%", v2=f"{v['rate_change_pct']:+.0f}%"))
             r['v2_rate_change_pct'] = v['rate_change_pct']
@@ -204,7 +205,7 @@ def survey():
     S.to_csv(os.path.join(out, 'survey_scores.csv'), index=False, float_format='%.4g')
     pd.DataFrame(diffs).to_csv(os.path.join(out, 'v2_differences.csv'), index=False)
     pd.set_option('display.width', 250)
-    cols = ['intervention', 'rate_change_pct', 'v2_rate_change_pct', 'silent'] + [f'{k}_toward' for k in CORE + EXTRA]
+    cols = ['intervention', 'rate_change_pct', 'v2_rate_change_pct', 'silent'] + [f'{k}_toward' for k in CORE + EXTRA] + [f'{k}_gap' for k in CORE + EXTRA]
     print(S[cols].round(1).to_string(index=False))
     print('\ndirection differs from v2 Table 6 (or F3 mixed):')
     print(pd.DataFrame(diffs).to_string(index=False))
