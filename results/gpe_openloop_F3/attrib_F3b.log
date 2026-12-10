@@ -1,0 +1,41 @@
+missing F3b_PD_nostd_matched s1
+missing F3b_PD_nostd_matched s2
+missing F3b_PD_nostd_matched s3
+missing F3b_PD_nostd_matched s4
+missing F3b_PD_nostd_matched s5
+healthy PPC pooled over 5 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/5
+healthy PPC from F3b_healthy20: per-seed valid 5/5, mean 0.0008
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/user/STN_reconstruction/results/pd_state_E/analyze.py:221: RuntimeWarning: Mean of empty slice
+  pjson[f'{lab}|{k}'] = dict(diff=np.nanmean(D, 0).tolist(), se=se.tolist(), n_eff=ne.tolist(), flag=(ne < FLAG).tolist(),
+Traceback (most recent call last):
+  File "/home/user/STN_reconstruction/results/pd_state_E/analyze.py", line 266, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/STN_reconstruction/results/pd_state_E/analyze.py", line 233, in main
+    figure(pjson, a.pd, out, configs)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/STN_reconstruction/results/pd_state_E/analyze.py", line 253, in figure
+    l, = a_.plot(POS, y, '-', label=lab)
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/matplotlib/axes/_axes.py", line 1792, in plot
+    lines = [*self._get_lines(self, *args, data=data, **kwargs)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 331, in __call__
+    yield from self._plot_args(
+               ~~~~~~~~~~~~~~~^
+        axes, this, kwargs, ambiguous_fmt_datakey=ambiguous_fmt_datakey,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        return_kwargs=return_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 509, in _plot_args
+    raise ValueError(f"x and y must have same first dimension, but "
+                     f"have shapes {x.shape} and {y.shape}")
+ValueError: x and y must have same first dimension, but have shapes (19,) and (1,)
