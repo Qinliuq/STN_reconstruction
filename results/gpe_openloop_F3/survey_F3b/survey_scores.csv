@@ -1,7 +1,10 @@
-intervention,n,silent,rate_change_pct,rate_PVP,rate_PVN,norm_beta_toward,norm_beta_verdict,norm_beta_diff,ppc_toward,ppc_verdict,ppc_diff,sync_toward,sync_verdict,sync_diff,cv_toward,cv_verdict,cv_diff,bursts_toward,bursts_verdict,bursts_diff,beta_frac_toward,beta_frac_verdict,beta_frac_diff,v2_rate_change_pct
-hcn0.75,5,0,1.058,14.39,6.925,4/5,toward,-0.00812,4/5,toward,-0.004424,4/5,toward,-0.0004842,1/5,away,0.005617,4/5,toward,0.004799,3/5,mixed,-0.000312,0.8
-hcn0.5,5,0,2.886,14.52,7.083,4/5,toward,-0.009344,4/5,toward,-0.009304,2/5,mixed,0.0006276,1/5,away,0.005862,5/5,toward,0.005912,3/5,mixed,0.002874,0.5
-hcn0,5,0,7.057,14.97,7.407,4/5,toward,-0.02169,5/5,toward,-0.02039,3/5,mixed,-0.001045,1/5,away,0.01834,5/5,toward,0.01473,1/5,away,0.005764,9.3
-kir0.8,5,0,5.147,14.77,7.257,4/5,toward,-0.002026,1/5,away,0.001838,0/5,away,0.002824,3/5,mixed,-0.00265,1/5,away,-0.0008216,0/5,away,0.009638,4.5
-kir0.5,5,0,13.83,15.82,7.899,4/5,toward,-0.001466,3/5,mixed,0.00218,0/5,away,0.007261,4/5,toward,-0.003656,1/5,away,-0.002061,1/5,away,0.02949,13.5
-kir0,5,0,28.95,17.42,9.078,4/5,toward,-0.001504,3/5,mixed,-0.0001,0/5,away,0.01602,4/5,toward,-0.009023,1/5,away,-0.001183,0/5,away,0.04859,27.2
+intervention,n,silent,rate_change_pct,rate_PVP,rate_PVN,norm_beta_toward,norm_beta_verdict,norm_beta_diff,norm_beta_gap,ppc_toward,ppc_verdict,ppc_diff,ppc_gap,sync_toward,sync_verdict,sync_diff,sync_gap,cv_toward,cv_verdict,cv_diff,cv_gap,bursts_toward,bursts_verdict,bursts_diff,bursts_gap,beta_frac_toward,beta_frac_verdict,beta_frac_diff,beta_frac_gap,v2_rate_change_pct
+hcn0.75,5,0,1.058,14.39,6.925,4/5,toward,-0.00812,0.02637,4/5,toward,-0.004424,0.01471,4/5,toward,-0.0004842,0.01037,1/5,away,0.005617,-0.08112,4/5,toward,0.004799,0.4451,3/5,mixed,-0.000312,0.0008101,0.8
+hcn0.5,5,0,2.886,14.52,7.083,4/5,toward,-0.009344,0.03035,4/5,toward,-0.009304,0.03093,2/5,mixed,0.0006276,-0.01345,1/5,away,0.005862,-0.08465,5/5,toward,0.005912,0.5483,3/5,mixed,0.002874,-0.007462,0.5
+hcn0,5,0,7.057,14.97,7.407,4/5,toward,-0.02169,0.07043,5/5,toward,-0.02039,0.0678,3/5,mixed,-0.001045,0.02238,1/5,away,0.01834,-0.2648,5/5,toward,0.01473,1.366,1/5,away,0.005764,-0.01497,9.3
+kir0.8,5,0,5.147,14.77,7.257,4/5,toward,-0.002026,0.00658,1/5,away,0.001838,-0.006111,0/5,away,0.002824,-0.06051,3/5,mixed,-0.00265,0.03826,1/5,away,-0.0008216,-0.07619,0/5,away,0.009638,-0.02502,4.5
+kir0.5,5,0,13.83,15.82,7.899,4/5,toward,-0.001466,0.004761,3/5,mixed,0.00218,-0.007248,0/5,away,0.007261,-0.1555,4/5,toward,-0.003656,0.05279,1/5,away,-0.002061,-0.1911,1/5,away,0.02949,-0.07657,13.5
+kir0,5,0,28.95,17.42,9.078,4/5,toward,-0.001504,0.004884,3/5,mixed,-0.0001,0.0003325,0/5,away,0.01602,-0.3432,4/5,toward,-0.009023,0.1303,1/5,away,-0.001183,-0.1097,0/5,away,0.04859,-0.1262,27.2
+kv31x1.1,5,0,-13.05,12.58,5.906,1/5,away,0.02378,-0.07723,0/5,away,0.02645,-0.08792,5/5,toward,-0.004392,0.09409,4/5,toward,-0.0209,0.3018,0/5,away,-0.01417,-1.314,3/5,mixed,-0.01061,0.02755,-5.9
+kv31x1.3,5,0,-32.5,9.753,4.59,1/5,away,0.0444,-0.1442,0/5,away,0.04989,-0.1659,5/5,toward,-0.01173,0.2512,4/5,toward,-0.0265,0.3826,0/5,away,-0.02643,-2.451,4/5,toward,-0.04095,0.1063,-17.7
+kv31x1.5,5,0,-48.59,7.64,3.44,0/5,away,0.09476,-0.3077,0/5,away,0.0854,-0.2839,5/5,toward,-0.01923,0.4119,5/5,toward,-0.06774,0.9781,0/5,away,-0.03954,-3.667,5/5,toward,-0.07061,0.1833,-27.7
