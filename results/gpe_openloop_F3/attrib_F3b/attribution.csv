@@ -1,0 +1,4 @@
+condition,n,rate_pd,rate_healthy,rate_ratio,rate_ratio_min,rate_ratio_max,rate_PVP,rate_PVN,g_gpe_pd,g_gpe_healthy,silent,below1,rate_seeds,norm_beta_seeds,ppc_seeds,sync_seeds,cv_seeds,bursts_seeds
+F3b_PD_untreated,5,8.381,13.05,0.6421,0.6211,0.6667,14.29,6.838,11.97,8.757,0,0,0/5,5/5,5/5,5/5,0/5,0/5
+F3b_PD_scale1,5,25.11,13.05,1.925,1.865,1.975,35.69,22.35,8.257,8.757,0,0,5/5,5/5,5/5,5/5,5/5,5/5
+F3b_PD_nostd_matched,5,21.34,13.05,1.636,1.606,1.673,31.27,18.75,8.78,8.757,0,0,5/5,5/5,5/5,5/5,5/5,5/5

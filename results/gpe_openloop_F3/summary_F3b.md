@@ -20,6 +20,8 @@ not interpretable while its cortical arrivals are ~120x quantal (`summary_F3.md`
 **Attribution caveat (carried over).** F3 and F3b ran only the combined corner (data strength + depression + placement).
 They cannot say how much of the beta gain or the rate reversal comes from strength, depression or placement. The two
 attribution conditions in section 4 test the strength/depression part of the rate reversal only; placement is untested.
+They place the reversal in the PD/healthy mean GPe conductance ratio (1.37x). Lowering it to about 1.0x, by dropping the
+x1.45 synapse scale or by static synapses at matched conductance, restores the PD rate rise (1.6-1.9x) in every seed.
 
 ## 1. Cortical convergence
 
@@ -158,7 +160,46 @@ does not survive the F3b input model. It should not be cited as a model predicti
 
 ## 4. Rate-direction attribution (PD only, 3 s, 5 seeds)
 
-ATTRIB_PLACEHOLDER
+**Conditions** (`sweeps/gpe_F3b_attrib.py`, `attrib_F3b/attribution.csv`, `attrib_F3b/directions.csv`). Each is
+compared with F3b healthy (3 s; PPC from healthy20):
+- **untreated:** F3b PD as surveyed (3 s);
+- **scale x1.0:** GPe->STN state synapse scale 1.0 instead of 1.45, with depression kept;
+- **no depression, matched:** `cfg.gpe_std` None, unitary 0.498 nS (instead of 6.82 nS), chosen analytically so the
+  mean delivered PD GPe conductance equals the F3b healthy mean (8.76 nS). Config `F3b_nostd_matched`.
+
+| condition | PD rate (PV+ / PV-) | PD / healthy rate | mean GPe g, PD (healthy 8.76 nS) | norm beta | PPC | sync | seeds in expected direction (rate, beta, PPC, sync, CV, bursts) |
+|---|---|---|---|---|---|---|---|
+| untreated | 8.4 Hz (14.3 / 6.8) | 0.64 (0.62-0.67) | 11.97 nS (1.37x) | 0.305 | 0.283 | 0.054 | 0, 5, 5, 5, 0, 0 |
+| scale x1.0 | 25.1 Hz (35.7 / 22.4) | 1.93 (1.87-1.98) | 8.26 nS (0.94x) | 0.180 | 0.168 | 0.112 | 5, 5, 5, 5, 5, 5 |
+| no depression, matched | 21.3 Hz (31.3 / 18.8) | 1.64 (1.61-1.67) | 8.78 nS (1.00x) | 0.200 | 0.191 | 0.102 | 5, 5, 5, 5, 5, 5 |
+
+The data reference is Mallet 2008a: PD rate ~32 Hz, PD/healthy ratio ~2.2. Scale x1.0 comes closest (25 Hz, 1.9x).
+No cell is silent or below 1 Hz.
+
+**What this attributes.** F3b's rate reversal comes from the mean GPe conductance in PD being 1.37x healthy, not from
+the depression dynamics themselves:
+- *Why 1.37x.* Depression makes the delivered conductance per train almost independent of GP rate: rate x R0 is 1.50
+  in healthy (33.7 Hz) and 1.41 in PD (14.1 Hz). So the GP rate drop no longer reduces inhibition. The PD synapse
+  scale x1.45 then makes PD inhibition stronger than healthy.
+- *Removing either factor restores the rise.* Dropping the x1.45 (mean GPe g 0.94x healthy) or replacing depression with
+  a static synapse at matched mean conductance (1.00x) gives a rate rise in every seed.
+- *Patterning drives the rise.* At equal mean GPe conductance, the beta-patterned PD inhibition still raises the rate
+  1.6x. Clustering inhibition into beta cycles leaves windows of release, which drive spiking.
+- *The other reported directions follow.* Both conditions also show CV down and bursting up. So the "reported only"
+  failures of section 2 belong to the same 1.37x conductance excess.
+- *Beta stays strong.* Normalised beta, PPC and synchrony all remain far above healthy in both conditions (5/5). Beta
+  is somewhat weaker than untreated (normalised beta 0.18-0.20 vs 0.30), but synchrony is about 2x higher.
+
+**What it does not settle.**
+- The matched condition was tuned to the healthy mean by construction. It shows that the reversal sits in the mean
+  conductance ratio, not that 0.498 nS is a data value.
+- Which input is off remains open: the x1.45 (Chu et al. 2015, mIPSC frequency x amplitude in slices), the Atherton
+  depression parameters (U was fitted), or the unitary 6.82 nS. Each is a candidate.
+- Placement was not varied.
+
+**Consequence for the survey.** The survey ran in the untreated F3b PD state, where rate falls in PD. Its "direction
+follows rate" rule (section 3) may be specific to that state. Re-running the survey on the scale x1.0 PD state would test
+this. Not done; it needs a decision on which PD state to adopt.
 
 ## Files
 

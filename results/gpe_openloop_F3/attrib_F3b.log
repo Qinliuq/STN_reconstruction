@@ -1,41 +1,84 @@
-missing F3b_PD_nostd_matched s1
-missing F3b_PD_nostd_matched s2
-missing F3b_PD_nostd_matched s3
-missing F3b_PD_nostd_matched s4
-missing F3b_PD_nostd_matched s5
 healthy PPC pooled over 5 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/5
 healthy PPC from F3b_healthy20: per-seed valid 5/5, mean 0.0008
-/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
-  return _methods._mean(a, axis=axis, dtype=dtype,
-/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
-  ret = ret.dtype.type(ret / rcount)
-/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
-  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-/home/user/STN_reconstruction/results/pd_state_E/analyze.py:221: RuntimeWarning: Mean of empty slice
-  pjson[f'{lab}|{k}'] = dict(diff=np.nanmean(D, 0).tolist(), se=se.tolist(), n_eff=ne.tolist(), flag=(ne < FLAG).tolist(),
-Traceback (most recent call last):
-  File "/home/user/STN_reconstruction/results/pd_state_E/analyze.py", line 266, in <module>
-    main()
-    ~~~~^^
-  File "/home/user/STN_reconstruction/results/pd_state_E/analyze.py", line 233, in main
-    figure(pjson, a.pd, out, configs)
-    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/STN_reconstruction/results/pd_state_E/analyze.py", line 253, in figure
-    l, = a_.plot(POS, y, '-', label=lab)
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/site-packages/matplotlib/axes/_axes.py", line 1792, in plot
-    lines = [*self._get_lines(self, *args, data=data, **kwargs)]
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 331, in __call__
-    yield from self._plot_args(
-               ~~~~~~~~~~~~~~~^
-        axes, this, kwargs, ambiguous_fmt_datakey=ambiguous_fmt_datakey,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        return_kwargs=return_kwargs
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/usr/local/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 509, in _plot_args
-    raise ValueError(f"x and y must have same first dimension, but "
-                     f"have shapes {x.shape} and {y.shape}")
-ValueError: x and y must have same first dimension, but have shapes (19,) and (1,)
+configuration(s): ['F3b', 'F3b_nostd_matched']
+               config             pd_state                 group      readout  n  paired  healthy       pd     diff      se         z     rel_pct reference
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary    norm_beta  5    True  0.02023  0.30456  0.28433 0.01720  16.52956  1405.42274       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary          ppc  5    True  0.00076  0.28317  0.28241 0.01020  27.69521 37288.45337 healthy20
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary    beta_frac  5    True  0.22855  0.60105  0.37249 0.00682  54.59704   162.97877       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary         sync  5    True  0.01091  0.05445  0.04353 0.00356  12.22740   398.94865       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary       bursts  5    True  0.05412  0.03954 -0.01459 0.00286  -5.09574   -26.94850       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary     rate_PVP  5    True 22.64667 14.29333 -8.35333 0.21177 -39.44623   -36.88549       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary     rate_PVN  5    True 10.55130  6.83826 -3.71304 0.18302 -20.28738   -35.19037       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated               primary          num  5    True  2.58444  6.45746  3.87302 0.18049  21.45885   149.85887       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated raw (comparison only) raw_beta_pow  5    True  0.02101  0.07492  0.05392 0.00475  11.36052   256.64865       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated raw (comparison only) raw_pair_all  5    True  0.00000  0.00002  0.00002 0.00000  12.34265   556.70053       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated raw (comparison only) raw_pair_PVP  5    True  0.00001  0.00005  0.00004 0.00001   7.96909   811.78685       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated raw (comparison only) raw_pair_PVN  5    True  0.00000  0.00002  0.00001 0.00000   8.82679   503.18066       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary    norm_beta  5    True  0.02023  0.17992  0.15969 0.00196  81.64187   789.32265       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary          ppc  5    True  0.00076  0.16745  0.16669 0.00511  32.64566 22009.89477 healthy20
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary    beta_frac  5    True  0.22855  0.72518  0.49662 0.00839  59.16593   217.28928       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary         sync  5    True  0.01091  0.11236  0.10145 0.00268  37.92247   929.68941       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary       bursts  5    True  0.05412  0.07688  0.02276 0.00608   3.74545    42.04789       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary     rate_PVP  5    True 22.64667 35.68667 13.04000 0.26986  48.32208    57.58022       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary     rate_PVN  5    True 10.55130 22.35478 11.80348 0.16371  72.09817   111.86748       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1               primary          num  5    True  2.58444 14.88715 12.30271 0.12098 101.68955   476.02965       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 raw (comparison only) raw_beta_pow  5    True  0.02101  0.37992  0.35891 0.00666  53.87504  1708.46958       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 raw (comparison only) raw_pair_all  5    True  0.00000  0.00011  0.00011 0.00000  53.58791  3435.79921       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 raw (comparison only) raw_pair_PVP  5    True  0.00001  0.00015  0.00015 0.00001  24.94671  2837.67843       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 raw (comparison only) raw_pair_PVN  5    True  0.00000  0.00010  0.00010 0.00000  34.73356  3817.40916       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary    norm_beta  5    True  0.02023  0.20014  0.17991 0.00215  83.56910   889.27539       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary          ppc  5    True  0.00076  0.19100  0.19025 0.00568  33.49346 25119.58962 healthy20
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary    beta_frac  5    True  0.22855  0.70585  0.47730 0.00740  64.52127   208.83433       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary         sync  5    True  0.01091  0.10175  0.09084 0.00207  43.94737   832.46699       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary       bursts  5    True  0.05412  0.07266  0.01853 0.00366   5.05856    34.24486       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary     rate_PVP  5    True 22.64667 31.27333  8.62667 0.21843  39.49419    38.09243       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary     rate_PVN  5    True 10.55130 18.75478  8.20348 0.15518  52.86502    77.74848       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched               primary          num  5    True  2.58444 13.34582 10.76138 0.13624  78.98714   416.39078       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched raw (comparison only) raw_beta_pow  5    True  0.02101  0.30642  0.28542 0.00729  39.17542  1358.63174       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched raw (comparison only) raw_pair_all  5    True  0.00000  0.00009  0.00008 0.00000  39.20508  2737.08005       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched raw (comparison only) raw_pair_PVP  5    True  0.00001  0.00014  0.00013 0.00001  17.31045  2537.52331       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched raw (comparison only) raw_pair_PVN  5    True  0.00000  0.00008  0.00007 0.00000  26.28116  2949.64472       NaN
+               config             pd_state    group       readout  n  paired  healthy       pd     diff      se         z     rel_pct reference
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type norm_beta_PVP  5    True  0.01094  0.23628  0.22535 0.01871  12.04663  2060.61291       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type norm_beta_PVN  5    True  0.02252  0.32695  0.30443 0.02354  12.93379  1351.88638       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type       ppc_PVP  5    True  0.00122  0.22502  0.22379 0.01831  12.22271 18269.23992 healthy20
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type       ppc_PVN  5    True  0.00064  0.29883  0.29819 0.01182  25.22679 46931.82059 healthy20
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type beta_frac_PVP  5    True  0.15134  0.39316  0.24182 0.01233  19.60989   159.78460       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type beta_frac_PVN  5    True  0.21226  0.53324  0.32098 0.01030  31.15339   151.21670       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type      sync_PVP  5    True  0.01603  0.07079  0.05476 0.00966   5.66951   341.48468       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type      sync_PVN  5    True  0.01089  0.05037  0.03948 0.00420   9.39355   362.48547       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type    bursts_PVP  5    True  0.09873  0.08339 -0.01534 0.00792  -1.93544   -15.53553       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type    bursts_PVN  5    True  0.02911  0.01579 -0.01332 0.00347  -3.84455   -45.76186       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type       num_PVP  5    True  3.17698  9.71632  6.53934 0.78605   8.31922   205.83514       NaN
+F3b+F3b_nostd_matched     F3b_PD_untreated per_type       num_PVN  5    True  2.18845  5.45642  3.26797 0.19389  16.85446   149.32764       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type norm_beta_PVP  5    True  0.01094  0.12197  0.11103 0.00508  21.85109  1015.30392       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type norm_beta_PVN  5    True  0.02252  0.19757  0.17505 0.00377  46.42270   777.35589       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type       ppc_PVP  5    True  0.00122  0.11529  0.11406 0.00717  15.90962  9311.28471 healthy20
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type       ppc_PVN  5    True  0.00064  0.18106  0.18043 0.00533  33.87594 28396.59474 healthy20
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type beta_frac_PVP  5    True  0.15134  0.44819  0.29685 0.01401  21.18345   196.14918       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type beta_frac_PVN  5    True  0.21226  0.68263  0.47037 0.01020  46.12712   221.59836       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type      sync_PVP  5    True  0.01603  0.12103  0.10499 0.00971  10.80731   654.78222       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type      sync_PVN  5    True  0.01089  0.11080  0.09991 0.00219  45.67542   917.22661       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type    bursts_PVP  5    True  0.09873  0.12017  0.02144 0.01240   1.72901    21.71834       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type    bursts_PVN  5    True  0.02911  0.05880  0.02969 0.00458   6.47944   101.98043       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type       num_PVP  5    True  3.17698 17.41238 14.23540 0.64839  21.95510   448.07968       NaN
+F3b+F3b_nostd_matched        F3b_PD_scale1 per_type       num_PVN  5    True  2.18845 13.88734 11.69889 0.21028  55.63506   534.57327       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type norm_beta_PVP  5    True  0.01094  0.14302  0.13208 0.00692  19.09862  1207.79407       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type norm_beta_PVN  5    True  0.02252  0.21852  0.19600 0.00424  46.23417   870.37185       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type       ppc_PVP  5    True  0.00122  0.13345  0.13222 0.00866  15.26233 10793.80260 healthy20
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type       ppc_PVN  5    True  0.00064  0.20602  0.20538 0.00613  33.52891 32324.66979 healthy20
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type beta_frac_PVP  5    True  0.15134  0.44229  0.29095 0.01253  23.22301   192.25024       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type beta_frac_PVN  5    True  0.21226  0.66253  0.45027 0.00786  57.28397   212.12872       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type      sync_PVP  5    True  0.01603  0.11339  0.09735 0.00588  16.55073   607.14864       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type      sync_PVN  5    True  0.01089  0.09896  0.08807 0.00083 105.50980   808.54859       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type    bursts_PVP  5    True  0.09873  0.12148  0.02275 0.00652   3.49098    23.03987       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type    bursts_PVN  5    True  0.02911  0.05136  0.02224 0.00512   4.34736    76.40598       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type       num_PVP  5    True  3.17698 16.51195 13.33497 0.60364  22.09092   419.73739       NaN
+F3b+F3b_nostd_matched F3b_PD_nostd_matched per_type       num_PVN  5    True  2.18845 12.25392 10.06546 0.22309  45.11845   459.93478       NaN
+                      gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                       
+F3b_PD_nostd_matched         1339.99              967.60         1343.75              970.32
+F3b_PD_scale1                1339.99             9138.71         1343.75             9164.38
+F3b_PD_untreated             1339.99            13251.13         1343.75            13288.36
+F3b_healthy                  3202.39            21840.28         3201.84            21836.56
+F3b_healthy20                    NaN                 NaN             NaN                 NaN
