@@ -1,0 +1,136 @@
+condition,pd_label,readout,n,healthy,pd,diff,se,z,rel_pct,ratio,ratio_se
+N95 sustained (main),F2c_PD_sustained,rate_PVP,8,29.954,39.269,9.3145,0.29873,31.18,31.096,1.3128,0.015157
+N95 sustained (main),F2c_PD_sustained,rate_PVN,8,10.176,16.836,6.66,0.07266,91.66,65.448,1.6577,0.01983
+N95 sustained (main),F2c_PD_sustained,rate_all,8,14.268,21.477,7.2092,0.10563,68.252,50.527,1.5077,0.016752
+N95 sustained (main),F2c_PD_sustained,cv_PVP,8,0.45899,0.37109,-0.087906,0.0037996,-23.135,-19.152,0.80884,0.006061
+N95 sustained (main),F2c_PD_sustained,cv_PVN,8,0.6758,0.60698,-0.06882,0.0071331,-9.648,-10.183,0.8986,0.0098854
+N95 sustained (main),F2c_PD_sustained,cv_all,8,0.63095,0.55818,-0.072769,0.0055788,-13.044,-11.533,0.88494,0.0082983
+N95 sustained (main),F2c_PD_sustained,pause_rate_PVP,8,2.0125,0.75329,-1.2592,0.10701,-11.767,-62.569,0.37593,0.04003
+N95 sustained (main),F2c_PD_sustained,pause_rate_PVN,8,1.1696,1.8453,0.67569,0.051605,13.093,57.772,1.6015,0.075113
+N95 sustained (main),F2c_PD_sustained,pause_rate_all,8,1.344,1.6193,0.27536,0.043456,6.3366,20.489,1.2135,0.040287
+N95 sustained (main),F2c_PD_sustained,rebound_rate_PVP,8,0.016667,0.0065789,-0.010088,0.0082538,-1.2222,-60.526,inf,
+N95 sustained (main),F2c_PD_sustained,rebound_rate_PVN,8,0.0043478,0.0094394,0.0050915,0.0048291,1.0543,117.11,inf,
+N95 sustained (main),F2c_PD_sustained,rebound_rate_all,8,0.0068966,0.0088475,0.001951,0.0048349,0.40352,28.289,inf,
+N95 sustained (main),F2c_PD_sustained,rebound_frac_PVP,8,0.0078125,0.0082152,0.00040268,0.007084,0.056844,5.1544,inf,
+N95 sustained (main),F2c_PD_sustained,rebound_frac_PVN,8,0.0030396,0.004783,0.0017434,0.0033142,0.52604,57.356,inf,
+N95 sustained (main),F2c_PD_sustained,rebound_frac_all,8,0.0040691,0.005393,0.0013239,0.0032677,0.40515,32.536,inf,
+N95 sustained (main),F2c_PD_sustained,g_mean_PVP,8,1.3703,0.8322,-0.53812,0.011024,-48.814,-39.269,0.60734,0.00085705
+N95 sustained (main),F2c_PD_sustained,g_mean_PVN,8,1.056,0.641,-0.41505,0.0083769,-49.546,-39.302,0.60701,0.00043153
+N95 sustained (main),F2c_PD_sustained,g_mean_all,8,1.1211,0.68056,-0.44051,0.0089058,-49.463,-39.294,0.60709,0.00045141
+N95 sustained (main),F2c_PD_sustained,g_sd_PVP,8,0.17125,0.19912,0.027869,0.0014679,18.986,16.274,1.1625,0.0077164
+N95 sustained (main),F2c_PD_sustained,g_sd_PVN,8,0.13162,0.15284,0.021225,0.00024082,88.138,16.127,1.1616,0.0029512
+N95 sustained (main),F2c_PD_sustained,g_sd_all,8,0.13982,0.16242,0.0226,0.00045611,49.548,16.164,1.1618,0.0030524
+N95 sustained (main),F2c_PD_sustained,g_p99_PVP,8,1.7868,1.3325,-0.45427,0.0092163,-49.291,-25.424,0.74572,0.0018506
+N95 sustained (main),F2c_PD_sustained,g_p99_PVN,8,1.3757,1.0241,-0.35159,0.0083615,-42.049,-25.557,0.74453,0.0012185
+N95 sustained (main),F2c_PD_sustained,g_p99_all,8,1.4608,1.0879,-0.37284,0.0084201,-44.28,-25.524,0.74483,0.0011196
+N95 sustained (main),F2c_PD_sustained,g_p99_over_mean_PVP,8,1.304,1.601,0.297,0.0033543,88.544,22.777,1.2278,0.0025831
+N95 sustained (main),F2c_PD_sustained,g_p99_over_mean_PVN,8,1.3026,1.5976,0.29506,0.0016728,176.39,22.652,1.2265,0.0014525
+N95 sustained (main),F2c_PD_sustained,g_p99_over_mean_all,8,1.3029,1.5983,0.29546,0.0015989,184.79,22.678,1.2268,0.0013374
+N95 patient episodes (main),F2c_PD_episodes,rate_PVP,8,29.954,39.164,9.2103,0.30047,30.653,30.748,1.3093,0.014983
+N95 patient episodes (main),F2c_PD_episodes,rate_PVN,8,10.176,16.791,6.6151,0.076261,86.743,65.006,1.6529,0.018038
+N95 patient episodes (main),F2c_PD_episodes,rate_all,8,14.268,21.42,7.152,0.097603,73.277,50.126,1.5034,0.015409
+N95 patient episodes (main),F2c_PD_episodes,cv_PVP,8,0.45899,0.36953,-0.089458,0.0041849,-21.377,-19.49,0.80562,0.0065224
+N95 patient episodes (main),F2c_PD_episodes,cv_PVN,8,0.6758,0.60811,-0.067694,0.0081687,-8.2871,-10.017,0.9003,0.011455
+N95 patient episodes (main),F2c_PD_episodes,cv_all,8,0.63095,0.55875,-0.072197,0.0061469,-11.745,-11.443,0.88583,0.0092939
+N95 patient episodes (main),F2c_PD_episodes,pause_rate_PVP,8,2.0125,0.77851,-1.234,0.091938,-13.422,-61.316,0.38766,0.031275
+N95 patient episodes (main),F2c_PD_episodes,pause_rate_PVN,8,1.1696,1.853,0.68341,0.05842,11.698,58.433,1.6099,0.080749
+N95 patient episodes (main),F2c_PD_episodes,pause_rate_all,8,1.344,1.6307,0.28671,0.046392,6.1801,21.333,1.2219,0.042327
+N95 patient episodes (main),F2c_PD_episodes,rebound_rate_PVP,8,0.016667,0.0098684,-0.0067982,0.0090156,-0.75405,-40.789,inf,
+N95 patient episodes (main),F2c_PD_episodes,rebound_rate_PVN,8,0.0043478,0.0077231,0.0033753,0.0035132,0.96074,77.632,inf,
+N95 patient episodes (main),F2c_PD_episodes,rebound_rate_all,8,0.0068966,0.008167,0.0012704,0.0041312,0.30752,18.421,inf,
+N95 patient episodes (main),F2c_PD_episodes,rebound_frac_PVP,8,0.0078125,0.011499,0.0036866,0.0071611,0.5148,47.188,inf,
+N95 patient episodes (main),F2c_PD_episodes,rebound_frac_PVN,8,0.0030396,0.0035023,0.00046265,0.0024562,0.18836,15.22,inf,
+N95 patient episodes (main),F2c_PD_episodes,rebound_frac_all,8,0.0040691,0.0051576,0.0010885,0.0028283,0.38487,26.751,inf,
+N95 patient episodes (main),F2c_PD_episodes,g_mean_PVP,8,1.3703,0.83267,-0.53765,0.010761,-49.961,-39.235,0.60766,0.0009493
+N95 patient episodes (main),F2c_PD_episodes,g_mean_PVN,8,1.056,0.64027,-0.41578,0.0083869,-49.575,-39.371,0.60631,0.00051277
+N95 patient episodes (main),F2c_PD_episodes,g_mean_all,8,1.1211,0.68007,-0.44099,0.0088465,-49.849,-39.337,0.60665,0.00046761
+N95 patient episodes (main),F2c_PD_episodes,g_sd_PVP,8,0.17125,0.17332,0.0020742,0.00091985,2.2549,1.2112,1.0119,0.0055292
+N95 patient episodes (main),F2c_PD_episodes,g_sd_PVN,8,0.13162,0.1332,0.0015882,0.00063042,2.5192,1.2067,1.0121,0.0048637
+N95 patient episodes (main),F2c_PD_episodes,g_sd_all,8,0.13982,0.1415,0.0016887,0.00062488,2.7025,1.2078,1.012,0.0045655
+N95 patient episodes (main),F2c_PD_episodes,g_p99_PVP,8,1.7868,1.2715,-0.51529,0.012209,-42.207,-28.839,0.71168,0.0026487
+N95 patient episodes (main),F2c_PD_episodes,g_p99_PVN,8,1.3757,0.97608,-0.39963,0.0092563,-43.174,-29.049,0.7096,0.0014789
+N95 patient episodes (main),F2c_PD_episodes,g_p99_all,8,1.4608,1.0372,-0.42356,0.0096714,-43.795,-28.996,0.71012,0.0015047
+N95 patient episodes (main),F2c_PD_episodes,g_p99_over_mean_PVP,8,1.304,1.527,0.2231,0.0051275,43.51,17.109,1.1711,0.0040765
+N95 patient episodes (main),F2c_PD_episodes,g_p99_over_mean_PVN,8,1.3026,1.5245,0.22188,0.0031457,70.534,17.034,1.1703,0.0024878
+N95 patient episodes (main),F2c_PD_episodes,g_p99_over_mean_all,8,1.3029,1.525,0.22213,0.0033795,65.729,17.05,1.1705,0.0026646
+N57 sustained (bracket),F2c_N57_PD_sustained,rate_PVP,8,30.288,39.349,9.0612,0.32395,27.971,29.917,1.3012,0.015694
+N57 sustained (bracket),F2c_N57_PD_sustained,rate_PVN,8,10.352,16.9,6.5474,0.14994,43.667,63.247,1.6382,0.030173
+N57 sustained (bracket),F2c_N57_PD_sustained,rate_all,8,14.477,21.544,7.0675,0.17567,40.233,48.82,1.4919,0.022566
+N57 sustained (bracket),F2c_N57_PD_sustained,cv_PVP,8,0.46182,0.37474,-0.087078,0.0037565,-23.181,-18.855,0.81193,0.0056925
+N57 sustained (bracket),F2c_N57_PD_sustained,cv_PVN,8,0.67317,0.61104,-0.062129,0.0065215,-9.5269,-9.2294,0.90823,0.0089194
+N57 sustained (bracket),F2c_N57_PD_sustained,cv_all,8,0.62944,0.56215,-0.067291,0.0053679,-12.536,-10.691,0.89351,0.0076733
+N57 sustained (bracket),F2c_N57_PD_sustained,pause_rate_PVP,8,2.0875,0.82566,-1.2618,0.091134,-13.846,-60.448,0.39807,0.033377
+N57 sustained (bracket),F2c_N57_PD_sustained,pause_rate_PVN,8,1.1902,1.8384,0.64817,0.051636,12.553,54.458,1.5574,0.061474
+N57 sustained (bracket),F2c_N57_PD_sustained,pause_rate_all,8,1.3759,1.6289,0.25299,0.041728,6.0629,18.388,1.1896,0.037095
+N57 sustained (bracket),F2c_N57_PD_sustained,rebound_rate_PVP,8,0.045833,0.010965,-0.034868,0.015053,-2.3163,-76.077,inf,
+N57 sustained (bracket),F2c_N57_PD_sustained,rebound_rate_PVN,8,0.0032609,0.0094394,0.0061785,0.0029267,2.1111,189.47,inf,
+N57 sustained (bracket),F2c_N57_PD_sustained,rebound_rate_all,8,0.012069,0.009755,-0.002314,0.0042739,-0.54142,-19.173,inf,
+N57 sustained (bracket),F2c_N57_PD_sustained,rebound_frac_PVP,8,0.020349,0.012298,-0.0080511,0.0096982,-0.83016,-39.564,inf,
+N57 sustained (bracket),F2c_N57_PD_sustained,rebound_frac_PVN,8,0.0021723,0.0045607,0.0023884,0.0017603,1.3569,109.95,inf,
+N57 sustained (bracket),F2c_N57_PD_sustained,rebound_frac_all,8,0.0060647,0.0060951,3.0393e-05,0.0025489,0.011924,0.50114,inf,
+N57 sustained (bracket),F2c_N57_PD_sustained,g_mean_PVP,8,1.3712,0.8325,-0.53865,0.0105,-51.301,-39.285,0.60714,0.00090213
+N57 sustained (bracket),F2c_N57_PD_sustained,g_mean_PVN,8,1.0559,0.64015,-0.41574,0.0080591,-51.586,-39.373,0.60625,0.0006067
+N57 sustained (bracket),F2c_N57_PD_sustained,g_mean_all,8,1.1211,0.67995,-0.44117,0.0085334,-51.699,-39.351,0.60648,0.00050352
+N57 sustained (bracket),F2c_N57_PD_sustained,g_sd_PVP,8,0.22139,0.23854,0.017148,0.001518,11.297,7.7458,1.0774,0.006519
+N57 sustained (bracket),F2c_N57_PD_sustained,g_sd_PVN,8,0.17045,0.18418,0.013732,0.00053644,25.599,8.0565,1.081,0.0041804
+N57 sustained (bracket),F2c_N57_PD_sustained,g_sd_all,8,0.18099,0.19543,0.014439,0.00055736,25.906,7.9779,1.08,0.0035383
+N57 sustained (bracket),F2c_N57_PD_sustained,g_p99_PVP,8,1.9188,1.4474,-0.47137,0.010657,-44.232,-24.566,0.75435,0.0026716
+N57 sustained (bracket),F2c_N57_PD_sustained,g_p99_PVN,8,1.4732,1.117,-0.35623,0.0084292,-42.262,-24.181,0.7583,0.0015069
+N57 sustained (bracket),F2c_N57_PD_sustained,g_p99_all,8,1.5654,1.1853,-0.38006,0.008751,-43.43,-24.278,0.75729,0.0016626
+N57 sustained (bracket),F2c_N57_PD_sustained,g_p99_over_mean_PVP,8,1.3995,1.7389,0.33932,0.0053538,63.38,24.245,1.2425,0.004235
+N57 sustained (bracket),F2c_N57_PD_sustained,g_p99_over_mean_PVN,8,1.3953,1.7451,0.34984,0.0028829,121.35,25.073,1.2507,0.002243
+N57 sustained (bracket),F2c_N57_PD_sustained,g_p99_over_mean_all,8,1.3961,1.7438,0.34766,0.003088,112.59,24.902,1.249,0.0023963
+N130 sustained (bracket),F2c_N130_PD_sustained,rate_PVP,8,30.15,39.147,8.9969,0.29492,30.506,29.841,1.3002,0.014563
+N130 sustained (bracket),F2c_N130_PD_sustained,rate_PVN,8,10.234,16.787,6.5535,0.10471,62.584,64.038,1.6446,0.024233
+N130 sustained (bracket),F2c_N130_PD_sustained,rate_all,8,14.354,21.413,7.059,0.13457,52.455,49.177,1.4946,0.019003
+N130 sustained (bracket),F2c_N130_PD_sustained,cv_PVP,8,0.4572,0.37054,-0.086658,0.0036306,-23.869,-18.954,0.8108,0.0059456
+N130 sustained (bracket),F2c_N130_PD_sustained,cv_PVN,8,0.67856,0.60884,-0.069716,0.0081863,-8.5162,-10.274,0.89789,0.011043
+N130 sustained (bracket),F2c_N130_PD_sustained,cv_all,8,0.63276,0.55954,-0.073221,0.0062411,-11.732,-11.572,0.8847,0.0089614
+N130 sustained (bracket),F2c_N130_PD_sustained,pause_rate_PVP,8,2.0542,0.79605,-1.2581,0.098598,-12.76,-61.247,0.39114,0.034524
+N130 sustained (bracket),F2c_N130_PD_sustained,pause_rate_PVN,8,1.1772,1.8521,0.67494,0.074751,9.0292,57.336,1.6136,0.10455
+N130 sustained (bracket),F2c_N130_PD_sustained,pause_rate_all,8,1.3586,1.6336,0.275,0.051057,5.3862,20.241,1.2119,0.046323
+N130 sustained (bracket),F2c_N130_PD_sustained,rebound_rate_PVP,8,0.025,0.0076754,-0.017325,0.010653,-1.6262,-69.298,inf,
+N130 sustained (bracket),F2c_N130_PD_sustained,rebound_rate_PVN,8,0.0054348,0.0062929,0.00085812,0.0028416,0.30198,15.789,inf,
+N130 sustained (bracket),F2c_N130_PD_sustained,rebound_rate_all,8,0.0094828,0.0065789,-0.0029038,0.0034937,-0.83116,-30.622,inf,
+N130 sustained (bracket),F2c_N130_PD_sustained,rebound_frac_PVP,8,0.010851,0.0091704,-0.0016803,0.0058498,-0.28724,-15.486,inf,
+N130 sustained (bracket),F2c_N130_PD_sustained,rebound_frac_PVN,8,0.0030247,0.0030675,4.2801e-05,0.001613,0.026534,1.415,inf,
+N130 sustained (bracket),F2c_N130_PD_sustained,rebound_frac_all,8,0.0048021,0.0043442,-0.00045795,0.002002,-0.22875,-9.5363,inf,
+N130 sustained (bracket),F2c_N130_PD_sustained,g_mean_PVP,8,1.3707,0.83284,-0.53782,0.011111,-48.404,-39.238,0.60767,0.00064897
+N130 sustained (bracket),F2c_N130_PD_sustained,g_mean_PVN,8,1.0557,0.64033,-0.4154,0.0083988,-49.46,-39.348,0.60655,0.00044153
+N130 sustained (bracket),F2c_N130_PD_sustained,g_mean_all,8,1.1209,0.68016,-0.44073,0.0089456,-49.268,-39.32,0.60683,0.00040805
+N130 sustained (bracket),F2c_N130_PD_sustained,g_sd_PVP,8,0.1466,0.18071,0.034102,0.00089589,38.065,23.261,1.233,0.0062873
+N130 sustained (bracket),F2c_N130_PD_sustained,g_sd_PVN,8,0.11244,0.13839,0.025949,0.00060967,42.562,23.077,1.231,0.0049766
+N130 sustained (bracket),F2c_N130_PD_sustained,g_sd_all,8,0.11951,0.14715,0.027636,0.00055126,50.132,23.124,1.2315,0.004003
+N130 sustained (bracket),F2c_N130_PD_sustained,g_p99_PVP,8,1.7238,1.2774,-0.44648,0.01027,-43.473,-25.9,0.74109,0.0015718
+N130 sustained (bracket),F2c_N130_PD_sustained,g_p99_PVN,8,1.3272,0.9799,-0.34732,0.0081079,-42.837,-26.169,0.73842,0.001552
+N130 sustained (bracket),F2c_N130_PD_sustained,g_p99_all,8,1.4093,1.0414,-0.36783,0.0083925,-43.829,-26.101,0.73909,0.0012041
+N130 sustained (bracket),F2c_N130_PD_sustained,g_p99_over_mean_PVP,8,1.2578,1.5338,0.27607,0.002275,121.35,21.95,1.2195,0.0018961
+N130 sustained (bracket),F2c_N130_PD_sustained,g_p99_over_mean_PVN,8,1.2572,1.5305,0.27331,0.0020783,131.51,21.74,1.2174,0.0017512
+N130 sustained (bracket),F2c_N130_PD_sustained,g_p99_over_mean_all,8,1.2573,1.5312,0.27388,0.0016266,168.38,21.784,1.2178,0.0013563
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rate_PVP,8,29.954,39.254,9.3002,0.30778,30.217,31.048,1.3124,0.015419
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rate_PVN,8,10.176,17.037,6.8611,0.066068,103.85,67.424,1.6773,0.01911
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rate_all,8,14.268,21.634,7.3657,0.098318,74.918,51.624,1.5185,0.016326
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,cv_PVP,8,0.45899,0.3759,-0.083096,0.0042228,-19.678,-18.104,0.81955,0.0065973
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,cv_PVN,8,0.6758,0.60205,-0.073751,0.0060192,-12.253,-10.913,0.89121,0.0082226
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,cv_all,8,0.63095,0.55526,-0.075685,0.004442,-17.038,-11.995,0.88024,0.0065154
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,pause_rate_PVP,8,2.0125,0.75987,-1.2526,0.10407,-12.036,-62.243,0.38107,0.03295
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,pause_rate_PVN,8,1.1696,1.8658,0.69628,0.039801,17.494,59.533,1.616,0.064577
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,pause_rate_all,8,1.344,1.637,0.29306,0.034954,8.384,21.805,1.2252,0.033034
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rebound_rate_PVP,8,0.016667,0.0065789,-0.010088,0.0084186,-1.1983,-60.526,inf,
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rebound_rate_PVN,8,0.0043478,0.0097254,0.0053776,0.0044715,1.2026,123.68,inf,
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rebound_rate_all,8,0.0068966,0.0090744,0.0021779,0.0046051,0.47292,31.579,inf,
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rebound_frac_PVP,8,0.0078125,0.0057206,-0.0020919,0.0053752,-0.38919,-26.777,inf,
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rebound_frac_PVN,8,0.0030396,0.00478,0.0017404,0.0028479,0.61111,57.256,inf,
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,rebound_frac_all,8,0.0040691,0.0049455,0.00087643,0.0027998,0.31304,21.539,inf,
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_mean_PVP,8,1.3703,0.83404,-0.53628,0.010781,-49.743,-39.135,0.60866,0.0011382
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_mean_PVN,8,1.056,0.64116,-0.41488,0.0084674,-48.998,-39.286,0.60717,0.00063683
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_mean_all,8,1.1211,0.68107,-0.44,0.0089099,-49.383,-39.248,0.60755,0.00059472
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_sd_PVP,8,0.17125,0.26525,0.094001,0.0031782,29.577,54.892,1.5486,0.0146
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_sd_PVN,8,0.13162,0.20474,0.07312,0.0010773,67.874,55.556,1.5562,0.0052154
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_sd_all,8,0.13982,0.21726,0.077441,0.0014123,54.833,55.388,1.5542,0.0052429
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_p99_PVP,8,1.7868,1.4678,-0.31902,0.0086507,-36.878,-17.854,0.82147,0.0030954
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_p99_PVN,8,1.3757,1.1276,-0.24811,0.0067061,-36.998,-18.035,0.8198,0.0013842
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_p99_all,8,1.4608,1.198,-0.26278,0.0067456,-38.956,-17.99,0.82022,0.0013648
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_p99_over_mean_PVP,8,1.304,1.7597,0.45576,0.0063921,71.301,34.952,1.3495,0.0050949
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_p99_over_mean_PVN,8,1.3026,1.7587,0.4561,0.0024012,189.95,35.016,1.3502,0.0020923
+"N95 sustained, depth 1.0 (sensitivity bound)",F2c_PD_sustained_fulldepth,g_p99_over_mean_all,8,1.3029,1.7589,0.45603,0.0028363,160.78,35.003,1.35,0.0023869

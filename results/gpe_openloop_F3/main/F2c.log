@@ -1,0 +1,34 @@
+healthy PPC pooled over 5 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/5
+healthy PPC from F2c_healthy20: per-seed valid 5/5, mean 0.0006
+configuration(s): ['F2c']
+config         pd_state                 group      readout  n  paired  healthy       pd     diff      se        z    rel_pct reference
+   F2c F2c_PD_sustained               primary    norm_beta  5    True  0.00845  0.01570  0.00725 0.00269  2.69557   85.78456       NaN
+   F2c F2c_PD_sustained               primary          ppc  5    True  0.00061  0.00681  0.00620 0.00126  4.90970 1013.22403 healthy20
+   F2c F2c_PD_sustained               primary    beta_frac  5    True  0.17866  0.23519  0.05653 0.01495  3.78080   31.63868       NaN
+   F2c F2c_PD_sustained               primary         sync  5    True  0.01310  0.01625  0.00315 0.00248  1.26965   24.00541       NaN
+   F2c F2c_PD_sustained               primary       bursts  5    True  0.01150  0.00864 -0.00285 0.00300 -0.95171  -24.82734       NaN
+   F2c F2c_PD_sustained               primary     rate_PVP  5    True 29.72000 39.16667  9.44667 0.47643 19.82809   31.78555       NaN
+   F2c F2c_PD_sustained               primary     rate_PVN  5    True 10.07652 16.73547  6.65895 0.07992 83.32251   66.08379       NaN
+   F2c F2c_PD_sustained               primary          num  5    True  1.63477  3.73342  2.09865 0.35035  5.99007  128.37530       NaN
+   F2c F2c_PD_sustained raw (comparison only) raw_beta_pow  5    True  0.01681  0.03440  0.01759 0.00220  7.98893  104.61646       NaN
+   F2c F2c_PD_sustained raw (comparison only) raw_pair_all  5    True  0.00000  0.00001  0.00000 0.00000  6.67279  221.14326       NaN
+   F2c F2c_PD_sustained raw (comparison only) raw_pair_PVP  5    True  0.00001  0.00001  0.00000 0.00000  0.76681   25.94559       NaN
+   F2c F2c_PD_sustained raw (comparison only) raw_pair_PVN  5    True  0.00000  0.00001  0.00000 0.00000 11.82585  660.42355       NaN
+config         pd_state    group       readout  n  paired  healthy      pd     diff      se        z    rel_pct reference
+   F2c F2c_PD_sustained per_type norm_beta_PVP  5    True  0.01118 0.00789 -0.00328 0.00323 -1.01729  -29.38574       NaN
+   F2c F2c_PD_sustained per_type norm_beta_PVN  5    True  0.00657 0.01863  0.01206 0.00290  4.15852  183.66292       NaN
+   F2c F2c_PD_sustained per_type       ppc_PVP  5    True -0.00024 0.00305  0.00328 0.00076  4.32333 1382.13436 healthy20
+   F2c F2c_PD_sustained per_type       ppc_PVN  5    True  0.00083 0.00779  0.00696 0.00141  4.95312  835.11720 healthy20
+   F2c F2c_PD_sustained per_type beta_frac_PVP  5    True  0.14685 0.11651 -0.03034 0.01442 -2.10332  -20.65924       NaN
+   F2c F2c_PD_sustained per_type beta_frac_PVN  5    True  0.14556 0.22343  0.07787 0.00512 15.19544   53.50119       NaN
+   F2c F2c_PD_sustained per_type      sync_PVP  5    True  0.01869 0.01539 -0.00331 0.00450 -0.73567  -17.69615       NaN
+   F2c F2c_PD_sustained per_type      sync_PVN  5    True  0.01345 0.01764  0.00419 0.00309  1.35613   31.13553       NaN
+   F2c F2c_PD_sustained per_type    bursts_PVP  5    True  0.00800 0.00190 -0.00611 0.00272 -2.24479  -76.29859       NaN
+   F2c F2c_PD_sustained per_type    bursts_PVN  5    True  0.01408 0.01275 -0.00133 0.00525 -0.25318   -9.44055       NaN
+   F2c F2c_PD_sustained per_type       num_PVP  5    True  4.26888 4.82472  0.55584 0.68154  0.81557   13.02086       NaN
+   F2c F2c_PD_sustained per_type       num_PVN  5    True  0.89724 3.18423  2.28700 0.35951  6.36148  254.89351       NaN
+                  gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                   
+F2c_PD_sustained         1340.27               66.40         1340.90               51.14
+F2c_healthy              3202.39              109.42         3201.84               84.23
+F2c_healthy20                NaN                 NaN             NaN                 NaN

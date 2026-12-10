@@ -95,6 +95,9 @@ cfg.loc_grid = 'original'
 cfg.gpe_coverage_norm = False
 cfg.gpe_drive_ref = None
 cfg.gpe_params = {} # other GPeInputGenerator arguments, e.g. {'n_gpe_groups': 12, 'target_probability': 0.35, 'stn_to_gpe_gain': 0.5}
+cfg.gpe_n_trains = None # open-loop GPe (input_version 4) only: GP-TI trains per STN cell (None = v3 connections, configuration F); total GPe weight per cell kept (configuration F2)
+cfg.save_gpe_arrivals = False # save per-cell GPe arrivals per gpe_dt step (gpe_arrival_counts in _spikes.npz; volley readout)
+cfg.gpe_duty = 'episodes' # open-loop GPe only: 'episodes' (configuration F) or 'sustained' (beta 100 % of the time, configuration F2)
 cfg.gpe_seed = 2
 
 # time-varying input rates (held-out validation hooks, src/input_modulation.py); None = off (the default model).
@@ -114,6 +117,23 @@ cfg.katp_state = None
 # half-activating [Ca]i (mM). The mod default (5e-4 = 0.5 uM) is far below this model's Cacum range
 # (~0.1-1 uM when silent, ~30-80 uM when firing), which keeps K_ATP almost fully open in any active cell
 cfg.katp_kca = 5e-4
+# per-cell K_ATP densities (results/pd_state_E): None (off) or {'median': m, 'sigma': s, 'seed': k}, a lognormal shared by
+# both types, stratified quantiles per type (tools.katp_cell_densities), x katp_state_scale; replaces katp_gbar when set
+cfg.katp_dist = None
+# PD-only factor on the cortical conductance per arrival (Chu et al. 2017; results/pd_state_E); 1.0 = unchanged
+cfg.ctx_pd_gscale = 1.0
+# factor on the cortical conductance per arrival in every state (arrival statistics unchanged); 1.0 = off (configuration F2c)
+cfg.ctx_drive_scale = 1.0
+# configuration F3 (results/gpe_openloop_F3/parameters.md); all off by default (F2c unchanged)
+cfg.gpe_per_train = False   # one NetCon per (GP train, STN cell) onto mod/Exp2SynD (needs cfg.gpe_n_trains)
+cfg.gpe_unitary_nS = None   # per-train peak conductance of a rested connection (x the PD synapse scale); None = current totals
+cfg.gpe_std = None          # short-term depression {'U': u, 'tau_rec_ms': t}; None = none
+cfg.gpe_kinetics = None     # Exp2SynD overrides {'tau1', 'tau2', 'e'}; None = the GPe GABA synapse (cfg.gpe_syn)
+cfg.gpe_placement = None    # None = current (PV+ dendrites, PV- soma); dict = stn_inputs.synapse_sites spec
+cfg.ctx_placement = None    # None = soma; dict = stn_inputs.synapse_sites spec
+cfg.ctx_n_trains = None     # F3b: cortical trains per cell (None = one stream per cell); needs ctx_placement
+cfg.ctx_unitary_nS = None   # F3b: cortical conductance per arrival with ctx_n_trains (replaces conductance_nS)
+cfg.ctx_rate_scale = 1.0    # F3b: factor on the total cortical arrival rate (with ctx_n_trains)
 
 # pharmacology: factor per conductance scale applied to all STN cells, e.g. {'gKir': 0.5} = 50% Kir block;
 # prefix with PVP_ / PVN_ to block in one cell type only, e.g. {'PVP_gKir': 0.5}
@@ -121,6 +141,10 @@ cfg.channel_block = {}
 
 # network metrics (src/network_metrics.py) saved after each run to <filename>_metrics.json; computed from t >= metrics_t0 (ms)
 cfg.metrics_t0 = 500
+
+# named configuration label (src/configs.py: 'D' = these defaults, 'E' = D + F1 + F2 + T1); checked by init.py and
+# written into <filename>_metrics.json. Set via configs.overrides(name) in sweep specs.
+cfg.config_name = 'D'
 
 cfg.savePickle = True
 # cfg.verbose = True

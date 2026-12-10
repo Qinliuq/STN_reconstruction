@@ -15,11 +15,37 @@ else:
 
 cfg, netParams = sim.readCmdLineArgs(simConfigDefault='src/cfg.py', netParamsDefault='src/netParams.py')
 
+try:
+    from configs import check as check_config
+except ImportError:
+    from src.configs import check as check_config
+check_config(cfg)  # cfg must match its named configuration (src/configs.py)
+
 sim.create(netParams, cfg)
 
 for cell in sim.net.cells:
     if cell.tags.get('cellType') in ['PVP_cell', 'PVN_cell']:
         set_conductances(cell, cfg)
+# per-cell K_ATP densities (cfg.katp_dist, off by default; results/pd_state_E)
+try:
+    from tools import katp_cell_densities, katp_state_factor
+    import stn_inputs as _si
+except ImportError:
+    from src.tools import katp_cell_densities, katp_state_factor
+    import src.stn_inputs as _si
+if getattr(cfg, 'katp_dist', None) and katp_state_factor(cfg) > 0:
+    import numpy as _np
+    _logged = []
+    for _pop, _typ in (('PVP_pop', 'PVP'), ('PVN_pop', 'PVN')):
+        _gids = list(sim.net.pops[_pop].cellGids)
+        _g = katp_cell_densities(cfg, _typ, len(_gids))
+        _cells = {c.gid: c for c in sim.net.cells}
+        for _gid, _gb in zip(_gids, _g):
+            for _sec in _cells[_gid].secs.values():
+                for _seg in _sec['hObj']:
+                    _seg.gbar_katp_stn = float(_gb)
+        _logged.append(_g)
+    _si.CELL_SCALES['katp_gbar_cell'] = _np.concatenate(_logged).astype(_np.float64)
 set_ion_styles()
 
 # apply_CSF_Beurrier()

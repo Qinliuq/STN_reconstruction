@@ -1,0 +1,15 @@
+model,feature,expected,healthy,pd,diff,se,n,seeds_expected,consistent,required
+F3b,rate,+,13.054,8.4515,-4.6023,0.097138,5,0,False,False
+F3b,norm_beta,+,0.020231,0.32815,0.30792,0.0062384,5,5,True,True
+F3b,ppc,+,-0.00031391,0.30047,0.30078,0.0022784,5,5,True,True
+F3b,sync,+,0.010912,0.057591,0.046679,0.00096322,5,5,True,True
+F3b,cv,-,0.78613,0.85538,0.069242,0.0094488,5,0,False,False
+F3b,bursts,+,0.054124,0.043341,-0.010783,0.0040045,5,0,False,False
+F3b,beta_frac,+,0.22855,0.6137,0.38514,0.014158,5,5,,False
+F2c (seeds 1-5),rate,+,14.141,21.376,7.2357,0.15443,5,5,True,False
+F2c (seeds 1-5),norm_beta,+,0.0084483,0.015696,0.0072476,0.0026886,5,5,True,True
+F2c (seeds 1-5),ppc,+,0.00061179,0.0068105,0.0061987,0.0012625,5,5,True,True
+F2c (seeds 1-5),sync,+,0.013105,0.016251,0.003146,0.0024779,5,3,False,True
+F2c (seeds 1-5),cv,-,0.638,0.55808,-0.079928,0.0059157,5,5,True,False
+F2c (seeds 1-5),bursts,+,0.011496,0.0086416,-0.002854,0.0029989,5,2,False,False
+F2c (seeds 1-5),beta_frac,+,0.17866,0.23519,0.056532,0.014951,5,5,,False
