@@ -1,0 +1,8 @@
+N,feature,expected,healthy,pd,diff,n,seeds_expected,required
+1200,rate,+,12.572,24.4,11.828,1,1,False
+1200,norm_beta,+,0.0011899,0.1732,0.17201,1,1,True
+1200,sync,+,0.00044512,0.096554,0.096109,1,1,True
+1200,cv,-,0.78269,0.71337,-0.069325,1,1,False
+1200,bursts,+,0.061389,0.0729,0.011511,1,1,False
+1200,beta_frac,+,0.21875,0.92959,0.71084,1,1,False
+1200,ppc (PD only),>0,,0.15942,,1,1,False
