@@ -69,6 +69,7 @@ def spike_data(sim, cfg, gpe=None):
     sel = np.isin(spk, stnGids)
     d = dict(spkid=spk[sel].astype(np.int32), spkt=spkt[sel], t0=cfg.metrics_t0, t1=cfg.duration,
              axis=np.array([np.clip((cellsByGid[g].tags['xnorm'] + cellsByGid[g].tags['ynorm']) / 2, 0, 1) for g in stnGids]),
+             config_name=str(getattr(cfg, 'config_name', 'D')),
              **{f'gids_{pop}': np.array(gidsByPop[pop], dtype=np.int32) for pop in STN_POPS})
     if gpe is not None:
         d['gpe_rate'] = np.array(gpe.rates).mean(1) # mean over GPe groups, one value per step of gpe_dt_ms
@@ -78,6 +79,20 @@ def spike_data(sim, cfg, gpe=None):
             d['gpe_in_burst'] = np.array(gpe.inBurst, dtype=bool)
         at, ac = np.asarray(gpe.arrivalTimes), np.asarray(gpe.arrivalCells, dtype=int)
         d['gpe_arrivals_cell'] = np.bincount(ac[at >= cfg.metrics_t0], minlength=len(stnGids)).astype(np.int32)  # delivered (log)
+        if getattr(cfg, 'save_gpe_arrivals', False):  # per-cell GPe arrivals per gpe_dt step, from t = 0 (volley readout, F2)
+            nStep = len(gpe.rates)
+            k = np.clip(np.round(at / gpe.dt).astype(int), 0, nStep - 1)
+            cnt = np.zeros((len(stnGids), nStep), dtype=np.uint16)
+            np.add.at(cnt, (ac, k), 1)
+            d['gpe_arrival_counts'] = cnt
+        if getattr(gpe, 'perTrain', False) and len(getattr(gpe, 'deliveredW', [])):
+            # F3: delivered GPe peak conductance per cell and gpe_dt step after depression (nS), from t = 0;
+            # mean conductance = mean x peak-normalised kernel area / gpe_dt
+            W = np.array(gpe.deliveredW)
+            i0 = int(round(cfg.metrics_t0 / gpe.dt))
+            d['gpe_delivered_w_cell'] = W[i0:].mean(axis=0).astype(np.float64)
+            if getattr(cfg, 'save_gpe_arrivals', False):
+                d['gpe_delivered_w'] = W.T.astype(np.float32)  # (cell, step)
     try: # cortical input signals (1 ms bins; see stn_inputs.CTX_SIGNALS)
         from stn_inputs import CTX_SIGNALS
         d.update({k: np.asarray(v) for k, v in CTX_SIGNALS.items()})
@@ -94,7 +109,7 @@ def compute_metrics(d):
     spk, spkt = d['spkid'], d['spkt']
     gidsByPop = {pop: list(d[f'gids_{pop}']) for pop in STN_POPS}
     stnGids = [g for pop in STN_POPS for g in gidsByPop[pop]]
-    m = {}
+    m = {'config_name': str(d['config_name']) if 'config_name' in d else 'D (unlabelled)'}
     for pop, gids in gidsByPop.items():
         m[f'rate_{pop}'] = float((np.isin(spk, gids) & (spkt >= t0)).sum() / len(gids) / T)
 
@@ -236,7 +251,15 @@ def beta_ppc(d, n_shuffle=PPC_SHUFFLES, seed=0):
         idx = [np.clip(np.floor(spkt[(spk == g) & (spkt >= t0)] / dt).astype(int) - i0, 0, L - 1) for g in gids]
         shifts = np.concatenate([[0], rng.integers(PPC_MIN_SHIFT_MS / dt, L - PPC_MIN_SHIFT_MS / dt, n_shuffle)])
         ib = inb[i0:]
-        ep = np.cumsum(np.diff(np.concatenate([[0], ib.astype(int)])) == 1)  # episode number (valid where ib)
+        # episode number (valid where ib): a new episode starts at each in-burst onset AND at each reset of the common
+        # phase inside an in-burst run. Sustained duty (F2) has ib = 1 throughout, with back-to-back phase segments
+        # whose boundaries are marked only by phase resets; under episode duty there are no resets inside episodes,
+        # so F and F2 episode results are unchanged.
+        ph0 = phase[i0:]
+        inc = np.diff(ph0)
+        inc0 = np.angle(np.exp(1j * np.median(inc))) if len(inc) else 0.0
+        reset = np.concatenate([[False], (np.abs(np.angle(np.exp(1j * (inc - inc0)))) > 1e-3) & ib[1:] & ib[:-1]])
+        ep = np.cumsum((np.diff(np.concatenate([[0], ib.astype(int)])) == 1) | reset)
         if ib[0] and ib[-1]:  # an episode wrapping around the circular shift is one episode
             ep[ep == ep[-1]] = ep[0]
         prep.append((phase[i0:], ib, ep, L, idx, shifts))
@@ -293,7 +316,7 @@ def write_metrics(d, filename):
     with open(f'{filename}_metrics.json', 'w') as fh:
         json.dump(m, fh, indent=1)
     np.savez(f'{filename}_psd.npz', f=f, P=P)
-    print('Metrics:', ', '.join(f'{k} {v:.4g}' for k, v in m.items() if not isinstance(v, dict)))
+    print('Metrics:', ', '.join(f'{k} {v:.4g}' if not isinstance(v, str) else f'{k} {v}' for k, v in m.items() if not isinstance(v, dict)))
     return m
 
 

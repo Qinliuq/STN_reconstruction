@@ -23,3 +23,10 @@ sweeps/emergent_peak_fu*.log
 sweeps/drive_topography_run*.log
 sweeps/edge_artefacts_run*.log
 sweeps/ctx_topography_*.log
+sweeps/pd_state_E_*.log
+results/pd_state_E/katp_lognormal/*.log
+sweeps/gpe_openloop*.log
+sweeps/gpe_F2*.log
+results/synapse_check/run_*/
+results/synapse_check/run_*.log
+sweeps/gpe_F3*.log

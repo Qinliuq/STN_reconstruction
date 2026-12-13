@@ -1,0 +1,4 @@
+label,n,F_PVP,F2_PVP,change_PVP_pct,per_seed_change_PVP_min_max,F_PVN,F2_PVN,change_PVN_pct,per_seed_change_PVN_min_max,F_all,F2_all,change_all_pct,per_seed_change_all_min_max,over_10pct
+F2c_healthy,8,40.58,29.95,-26.18,-28.9 / -23.0,18.93,10.18,-46.26,-48.9 / -43.9,23.41,14.27,-39.06,-41.7 / -37.3,True
+F2c_N57_healthy,8,40.58,30.29,-25.36,-28.5 / -21.6,18.93,10.35,-45.33,-49.2 / -42.1,23.41,14.48,-38.17,-41.7 / -34.9,True
+F2c_N130_healthy,8,40.58,30.15,-25.7,-28.5 / -22.3,18.93,10.23,-45.95,-49.2 / -43.8,23.41,14.35,-38.69,-41.8 / -36.4,True
