@@ -46,6 +46,12 @@ if getattr(cfg, 'katp_dist', None) and katp_state_factor(cfg) > 0:
                     _seg.gbar_katp_stn = float(_gb)
         _logged.append(_g)
     _si.CELL_SCALES['katp_gbar_cell'] = _np.concatenate(_logged).astype(_np.float64)
+# STN-STN in-degree per cell (logged for the scale-up, cfg.stn_stn_ref_cells)
+import numpy as _np2
+_stnGids = {c.gid for c in sim.net.cells if c.tags.get('cellType') in ('PVP_cell', 'PVN_cell')}
+_inDeg = _np2.array([sum(1 for cn in c.conns if cn.get('preGid') in _stnGids) for c in sim.net.cells if c.gid in _stnGids], dtype=_np2.float32)
+_si.CELL_SCALES['stn_in_degree'] = _inDeg
+print(f'STN cells: {len(_inDeg)}; STN-STN in-degree mean {_inDeg.mean():.2f} (sd {_inDeg.std():.2f})')
 set_ion_styles()
 
 # apply_CSF_Beurrier()

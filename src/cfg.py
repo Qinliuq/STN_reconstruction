@@ -38,6 +38,7 @@ cfg.PVN_gKv31_scale = 1.15 # same for PV- (threshold 1.05-1.1); see results/kv31
 
 # STN network size: popOrder in netParams.py (number of STN cells ~ pop_order - 2 after placement rounding)
 cfg.pop_order = 60
+cfg.stn_stn_ref_cells = None # scale-up: keep the STN-STN in-degree of this many cells (netParams.py); None = off
 cfg.pvp_placement = 'gradient' # PV+ cells concentrated around axis ~0.67 ('gradient') or spread evenly ('uniform'); tools.generate_locs
 
 # STN->STN collateral excitation (uS per connection)

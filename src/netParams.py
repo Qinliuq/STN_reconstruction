@@ -62,10 +62,16 @@ netParams.synMechParams['GABA'] = {'mod': 'Exp2Syn', 'e': -85, 'tau1': 2, 'tau2'
 
 # # STN->STN - free parameter
 netParams.probLengthConst = 300
+# scale-up (cfg.stn_stn_ref_cells, off by default): the axis geometry is fixed, so a larger N packs cells denser and the
+# distance rule would raise the STN-STN in-degree in proportion to N; the probability is multiplied by ref/N to keep the
+# in-degree of the reference size (58 cells)
+_nSTN = len(pvpLocs) + len(pvnLocs)
+_refN = getattr(cfg, 'stn_stn_ref_cells', None)
+stnStnP = 0.25 * (float(_refN) / _nSTN if _refN else 1.0)
 
-netParams.connParams['PVP->all'] = {'synMech': 'glut', 'preConds': {'pop': 'PVP_pop'}, 'postConds': {'pop': ['PVP_pop', 'PVN_pop']}, 'probability': 'exp(-dist_3D/probLengthConst) * 0.25', 'weight': cfg.stn_stn_weight, 'delay': 0.5} # 'connList': [[0,1], [0,2]]
+netParams.connParams['PVP->all'] = {'synMech': 'glut', 'preConds': {'pop': 'PVP_pop'}, 'postConds': {'pop': ['PVP_pop', 'PVN_pop']}, 'probability': f'exp(-dist_3D/probLengthConst) * {stnStnP!r}', 'weight': cfg.stn_stn_weight, 'delay': 0.5} # 'connList': [[0,1], [0,2]]
 
-netParams.connParams['PVN->all'] = {'synMech': 'glut', 'preConds': {'pop': 'PVN_pop'}, 'postConds': {'pop': ['PVP_pop', 'PVN_pop']}, 'probability': 'exp(-dist_3D/probLengthConst) * 0.25', 'weight': cfg.stn_stn_weight, 'delay': 0.5} # exp(-dist_3D/probLengthConst) * 0.25'
+netParams.connParams['PVN->all'] = {'synMech': 'glut', 'preConds': {'pop': 'PVN_pop'}, 'postConds': {'pop': ['PVP_pop', 'PVN_pop']}, 'probability': f'exp(-dist_3D/probLengthConst) * {stnStnP!r}', 'weight': cfg.stn_stn_weight, 'delay': 0.5} # exp(-dist_3D/probLengthConst) * 0.25'
 
 # ------------------------------------------------ CONNECTIONS ------------------------------------------------
 # to be defined..
