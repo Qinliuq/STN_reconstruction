@@ -2,8 +2,12 @@ kind,N,cond,seed,sim_s,wall_s,wall_per_sim_s
 "timing (1 s, 2 parallel jobs)",58,healthy,1,1,162.4,162.4
 "timing (1 s, 2 parallel jobs)",600,healthy,1,1,3042,3042
 "production (3 s, 4 parallel jobs)",1200,PD,1,3,9815,3272
+"production (3 s, 4 parallel jobs)",1200,PD,2,3,9439,3146
+"production (3 s, 4 parallel jobs)",1200,PD,3,3,9341,3114
 "production (3 s, 4 parallel jobs)",1200,healthy,1,3,9821,3274
 "production (3 s, 4 parallel jobs)",1200,healthy,2,3,9813,3271
 "production (3 s, 4 parallel jobs)",1200,healthy,3,3,9826,3275
+"production (3 s, 4 parallel jobs)",600,PD,1,3,4524,1508
 "production (3 s, 4 parallel jobs)",600,healthy,1,3,4658,1553
 "production (3 s, 4 parallel jobs)",600,healthy,2,3,4651,1550
+"production (3 s, 4 parallel jobs)",600,healthy,3,3,4567,1522
