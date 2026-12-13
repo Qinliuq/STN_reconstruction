@@ -1,1 +1,2 @@
-
+N,intervention,n,rate_change_pct,silent,norm_beta_toward,norm_beta_verdict,norm_beta_gap,sync_toward,sync_verdict,sync_gap,ppc_toward,ppc_verdict,ppc_gap,cv_toward,cv_verdict,cv_gap,bursts_toward,bursts_verdict,bursts_gap,beta_frac_toward,beta_frac_verdict,beta_frac_gap
+600,hcn0.5,2,0.9235,0,2/2,toward,0.01961,2/2,toward,0.02078,2/2,toward,0.02843,2/2,toward,0.08879,0/2,away,-0.1879,0/2,away,-0.002938
