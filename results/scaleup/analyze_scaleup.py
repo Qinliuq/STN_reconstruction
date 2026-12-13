@@ -18,7 +18,7 @@ Scoring:
   Interventions at each N where run: d_s = intervention_s - PD_s; toward healthy if sign(d_s) = sign(healthy - PD) at
     that N (mean over seeds); PPC: lower = toward healthy (no imposed-beta locking in healthy). Verdict with 3 seeds:
     toward = 3/3, away = 0/3, mixed otherwise; gap = mean d / (healthy - PD) (PPC: mean d / (0 - PD)).
-Wall time: per run, from the start (cfg_run.py written) to the end (metrics written), with the number of parallel jobs.
+Wall time: per run, NetPyNE's 'Total time' in run.log (4 parallel jobs in production, 2 in the timing runs).
 
 Usage: python results/scaleup/analyze_scaleup.py
 Outputs (results/scaleup/): per_run.csv, directions.csv, interventions.csv, timing.csv, profiles.json,
@@ -174,11 +174,14 @@ def analyse_run(path):
 
 
 def wall_time(path):
-    a = os.path.join(path, 'cfg_run.py')
-    b = os.path.join(path, 'model_output_metrics.json')
-    if os.path.exists(a) and os.path.exists(b):
-        return os.path.getmtime(b) - os.path.getmtime(a)
-    return np.nan
+    """'Total time' printed by NetPyNE in run.log (start of the run to the end of analysis); the config files of a
+    sweep are all written at launch, so file times would include the queue wait."""
+    log = os.path.join(path, 'run.log')
+    if not os.path.exists(log):
+        return np.nan
+    txt = open(log, errors='replace').read().replace('\r', '\n')
+    m = re.findall(r'Total time = ([0-9.]+) s', txt)
+    return float(m[-1]) if m else np.nan
 
 
 def collect():
@@ -250,7 +253,7 @@ def interventions(R, D):
 
 def timing():
     rows = []
-    for base, kind in ((TIMING_RUNS, 'timing (1 s, 2 parallel jobs)'), (RUNS, 'production (3 s)')):
+    for base, kind in ((TIMING_RUNS, 'timing (1 s, 2 parallel jobs)'), (RUNS, 'production (3 s, 4 parallel jobs)')):
         for path in sorted(glob.glob(os.path.join(base, 'N*_s*'))):
             mt = RUN_RE.match(os.path.basename(path))
             w = wall_time(path)
@@ -338,7 +341,7 @@ def figures(R, D, I, Tm, profs):
     # 4: wall time against N
     if len(Tm):
         fig, ax = plt.subplots(figsize=(5, 3.8))
-        for kind, mk in (('timing (1 s, 2 parallel jobs)', 'o'), ('production (3 s)', 's')):
+        for kind, mk in (('timing (1 s, 2 parallel jobs)', 'o'), ('production (3 s, 4 parallel jobs)', 's')):
             S = Tm[Tm.kind == kind]
             if len(S):
                 ax.scatter(S.N, S.wall_per_sim_s, marker=mk, label=kind, alpha=0.7)

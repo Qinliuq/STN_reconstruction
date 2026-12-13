@@ -1,1 +1,13 @@
 2 runs to do in sweeps/out/scaleup_timing (2 in parallel)
+  N58_healthy_s1: done
+  N600_healthy_s1: done
+2/2 runs succeeded
+condition           n   STN beta power    synchrony (corr     PV+ rate (Hz)     PV- rate (Hz)   spikes in burst     3-12 Hz power     PSD peak (Hz)     GPe rate (Hz)
+N58_healthy         1  0.009353±0        0.004326±0           24.33±0           11.17±0          0.0397±0         0.01939±0              10±0            33.7±0      
+N600_healthy        1    0.3073±0        0.002059±0           21.58±0           10.38±0         0.04287±0          0.1546±0              16±0            33.7±0      
+
+condition          beta peak (axis)   synchrony peak (axis)
+N58_healthy         0.95 (0.95)    0.70 (0.70)
+N600_healthy        0.25 (0.25)    0.05 (0.05)
+
+saved sweeps/out/scaleup_timing/summary.png, psd.png, summary.csv (and profile.png if available)
