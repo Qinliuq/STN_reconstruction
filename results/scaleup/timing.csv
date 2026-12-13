@@ -5,3 +5,5 @@ kind,N,cond,seed,sim_s,wall_s,wall_per_sim_s
 "production (3 s, 4 parallel jobs)",1200,healthy,1,3,9821,3274
 "production (3 s, 4 parallel jobs)",1200,healthy,2,3,9813,3271
 "production (3 s, 4 parallel jobs)",1200,healthy,3,3,9826,3275
+"production (3 s, 4 parallel jobs)",600,healthy,1,3,4658,1553
+"production (3 s, 4 parallel jobs)",600,healthy,2,3,4651,1550
