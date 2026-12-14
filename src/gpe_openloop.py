@@ -144,3 +144,40 @@ class GPeInputGenerator(gpe_feedback_v3.GPeInputGenerator):
         self.rate_hz = self.emitted_rate_hz
         self.step_index += 1
         return np.concatenate(chunks).astype(np.int32, copy=False) if chunks else np.empty(0, dtype=np.int32)
+
+
+def common_phase_schedule(n_stn, n_steps, dt_s, seed, n_trains, phase_sd_rad=0.0, locked_fraction=0.0, beta_depth=0.0,
+                          beta_hz=20.5, episode_rate_hz=0.0, episode_mean_s=0.0, episode_min_s=0.0, duty='episodes', **_):
+    """Replica of GPeInputGenerator's episode/common-phase draws (cfg.gpe_n_trains set), without generating spikes.
+
+    The episode onsets, durations and common phases phi_ep use only the generator's rng_ol stream (seed [seed, 4]),
+    after its per-train 'locked' and 'psi' draws, so they can be reproduced before the simulation (T3b cortical motor
+    beta, src/stn_inputs.py). Returns (in_burst per step, phi_ep per step, episodes [(start step, length)], beta_hz).
+    stn_inputs.GPeFeedback.save checks the episodes against the live generator."""
+    if n_trains is None:
+        raise ValueError('common_phase_schedule needs the F2 train layout (cfg.gpe_n_trains)')
+    rng = np.random.default_rng([seed, 4])
+    n_trains = int(n_trains)
+    for _k in range(n_trains):
+        rng.random(n_stn)
+    for _k in range(n_trains):
+        rng.normal(0.0, phase_sd_rad, n_stn)
+    onset_prob = 0.0
+    if duty == 'sustained' and beta_depth > 0 and locked_fraction > 0:
+        onset_prob = 1.0
+    elif episode_rate_hz > 0 and beta_depth > 0 and locked_fraction > 0:
+        onset_prob = 1.0 - np.exp(-dt_s / (1.0 / episode_rate_hz - episode_mean_s))
+    in_burst = np.zeros(n_steps, bool)
+    phi = np.zeros(n_steps)
+    episodes, left, phi_ep = [], 0, 0.0
+    for k in range(n_steps):
+        if left == 0 and onset_prob > 0 and (onset_prob >= 1.0 or rng.random() < onset_prob):
+            dur = episode_min_s + rng.exponential(episode_mean_s - episode_min_s)
+            left = max(1, int(round(dur / dt_s)))
+            phi_ep = rng.uniform(0, 2 * np.pi)
+            episodes.append((k, left))
+        if left > 0:
+            in_burst[k] = True
+            left -= 1
+        phi[k] = phi_ep
+    return in_burst, phi, episodes, beta_hz

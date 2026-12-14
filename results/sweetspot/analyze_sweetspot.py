@@ -64,7 +64,7 @@ FLAG = 8.0
 BETA = (13, 30)
 NPER = 512
 MATCH = (0.55, 0.85)
-RUN_RE = re.compile(r'N(\d+)_(healthy|PD)_([a-z]+)_(T\d)(.*)_s(\d+)$')
+RUN_RE = re.compile(r'N(\d+)_(healthy|PD)_([a-z]+)_(T\d[a-z]?)(.*)_s(\d+)$')
 DIFF_MEASURES = ['raw_beta', 'nu_m', 'raw_beta_lfp', 'nu_m_lfp', 'raw_beta_lfp2']
 MEASURES = ['raw_beta', 'nu_m', 'raw_beta_lfp', 'nu_m_lfp', 'raw_beta_lfp2', 'nu_m_ppc', 'nu_sqrtbeta', 'rate', 'rate_PVP', 'rate_PVN', 'norm_beta', 'm', 'ppc',
             'n_eff', 'pvp_frac', 'pvp_density', 'density']
@@ -192,6 +192,11 @@ def collect():
         p['nu_m_lfp'] = (np.asarray(p['nu_m']) * dens).tolist()
         p['raw_beta_lfp2'] = (np.asarray(p['raw_beta']) * dens ** 2).tolist()
         profs[(cond, state, int(seed))] = p
+    # T3b changes the PD cortex only: healthy T3b == healthy T1 (same configuration), so T3b's PD - healthy uses the
+    # healthy run of the matching T1 condition and seed (S2-LFP rerun)
+    for (c, st, sd) in list(profs):
+        if 'T3b' in c and st == 'PD' and (c, 'healthy', sd) not in profs and (c.replace('T3b', 'T1'), 'healthy', sd) in profs:
+            profs[(c, 'healthy', sd)] = profs[(c.replace('T3b', 'T1'), 'healthy', sd)]
     return pd.DataFrame(rows), profs
 
 
@@ -288,8 +293,8 @@ def approx_s1():
 
 COND_NAMES = [('N600_skew_T1', 'S1 603, skew-normal PV+'), ('N1200_skew_T1', 'S1 1206, skew-normal PV+'),
               ('N600_pvalb_T1', 'S2 measured Pvalb'), ('N600_uniform_T1', 'S3 uniform PV+'),
-              ('N600_pvalb_T3', 'S4 Pvalb + T3 motor ctx'), ('N600_uniform_T3', 'S4u uniform + T3'),
-              ('_vm2', 'S5 VM-high density')]
+              ('N600_pvalb_T1_lfp', 'S2-LFP rerun (Pvalb)'), ('N600_pvalb_T3b_lfp', 'T3b Pvalb + motor ctx beta')]
+# S4/S4u (T3) stopped and not interpreted (sweeps/out/sweetspot_T3_stopped); S5 skipped (S3: the hump follows density)
 COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2']  # reference palette, fixed order
 STYLES = ['-', '-', '--', ':', '-.', (0, (5, 1, 1, 1)), (0, (3, 1))]
 TEXT, TEXT2, GRID = '#191919', '#666666', '#e6e6e6'

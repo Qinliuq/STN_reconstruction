@@ -322,6 +322,13 @@ def write_metrics(d, filename):
 
 def save_metrics(sim, cfg, gpe=None):
     d = spike_data(sim, cfg, gpe)
+    lfp = sim.allSimData.get('LFP') if getattr(cfg, 'recordLFP', None) else None
+    if lfp is not None and len(lfp):
+        # LFP proxy (NetPyNE line-source, cfg.recordLFP contacts; mV, rows = cfg.recordStep samples): saved separately
+        np.savez_compressed(f'{cfg.filename}_lfp.npz', lfp=np.asarray(lfp, dtype=np.float32),
+                            contacts=np.asarray(cfg.recordLFP, dtype=float), dt_ms=float(cfg.recordStep),
+                            contact_axis=np.asarray(getattr(cfg, 'lfp_contact_axis', []), dtype=float),
+                            contact_row=np.asarray(getattr(cfg, 'lfp_contact_row', []), dtype=object))
     np.savez_compressed(f'{cfg.filename}_spikes.npz', **d)
     return write_metrics(d, cfg.filename)
 

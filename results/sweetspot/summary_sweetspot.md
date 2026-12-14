@@ -1,6 +1,7 @@
 # Sweet spot, reopened: does absolute beta peak where PV+ density is highest?
 
-**Status: paused at a stop condition (S1 at 603 cells, S2 and S3 complete; S4 healthy run seed 2 has 11 silent cells, see S4).** 3 seeds, 3 s, single wiring.
+**Status: S1 (603), S2, S3 and the S2/S3 ratio complete; T3b (replaces S4), the S2 LFP rerun and exact S1 at 1206
+cells running. S4 (T3) stopped and not interpreted; S5 skipped (see below).** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -12,6 +13,20 @@ stands). **Match** = an interior maximum of absolute beta, roughly at axis 0.55-
 **Orientation (labelling assumption, not a result).** Model x = 1 is labelled dorsolateral, resting on Jeon et al.
 2022's verbal placement of PV+ neurons in the dorsolateral and middle STN. Every maximum is reported twice: in model
 coordinates and relative to the PV+ density peak of the same condition.
+
+## Conclusions so far, plainly
+
+- **(a) The interior maximum is geometric.** With PV+ placed uniformly (S3), absolute beta still has a seed-consistent
+  interior maximum at 0.45-0.50. It follows cell density (peak 0.40-0.45) and neighbour count, not PV+.
+- **(b) PV+ composition tilts beta output dorsally, in proportion to the rate gradient.** Divided seed by seed by the
+  uniform control, the PD - healthy raw-beta excess rises from ventral to dorsal and tracks the PD firing-rate ratio
+  almost exactly (correlation 0.97 for measured Pvalb, 1.00 for skew-normal; dorsal/ventral 1.14 vs rate 1.14, and
+  1.25 vs 1.24). The ratio plateaus where PV+ *fraction* is highest (0.80-0.95), not at the PV+ *density* peak (0.70).
+- **(c) With the measured Pvalb placement, composition alone does not place the maximum in the 0.55-0.85 window.**
+  The tilt is +-6% around 1, too weak to move the geometric maximum (0.50) off-centre. Only the skew-normal
+  placement (a +-10% tilt) pulls it to 0.65.
+- **(d) Cortical beta topography (T3b):** *running.*
+
 
 ## Measures (`analyze_sweetspot.py`)
 
@@ -158,31 +173,63 @@ Side by side (raw beta, PD - healthy, per-cell average):
   profile, PV+ makes the dorsal side stronger but is not strong enough to move the maximum off the geometric centre.
   Only the skew-normal placement pulls it to 0.65, inside the 0.55-0.85 window.
 
-## S4 - T3 hyperdirect topography
+## S2 / S3 and S1 / S3 - composition effect with the geometry divided out (reanalysis, no new runs)
 
-**Stopped at a stop condition (silent cells).** The first finished S4 run, healthy, Pvalb, T3, seed 2, has
-**11 silent cells and 60 below 1 Hz**, all PV-, all at axis < 0.5. Mean rate rose from 12.5 Hz (T1) to 21.1 Hz.
-T3 scales the cortical rate by 0.55-1.82 (mean 1), and the STN response is strongly convex in drive:
+`ratio_analysis.py`: R_s(x) = (PD - healthy raw beta of S2 or S1, seed s) / (same for S3, seed s). Seeds are matched
+(same cortical and GPe input seeds; the networks differ only in which cells are PV+). The ratio removes the geometric
+hump and leaves the PV+ composition effect. Shown with the PD firing-rate ratio (`fig_ratio.png`, `ratios.md`).
 
-| axis bin | 0.0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| mean rate (Hz) | 1.6 | 1.9 | 2.0 | 2.3 | 3.7 | 14.7 | 33.3 | 51.9 | 58.8 | 60.2 |
-| silent | 1 | 4 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
+| ratio | max (model x) | rel. PV+ density peak | seed maxima | ratio range | dorsal/ventral | rate ratio dorsal/ventral | corr(beta ratio, rate ratio) |
+|---|---|---|---|---|---|---|---|
+| S2 / S3 (measured Pvalb) | 0.90 | +0.20 | 0.75, 0.85, 0.95 | 0.93-1.06 | 1.14 | 1.14 | 0.97 |
+| S1 / S3 (skew-normal) | 0.95 (edge) | +0.25 | 0.95, 0.90, 0.95 | 0.88-1.10 | 1.25 | 1.24 | 1.00 |
 
-The dorsal cells fire at up to 77 Hz and are not blocked (no high-drive cell is silent), so this looks like ventral
-under-drive, not depolarisation block. Per the brief, nothing has been retuned and S4 is not interpreted. The healthy
-state under T3 is far from the 12.5 Hz calibration, so a PD - healthy difference would be dominated by the rate
-redistribution itself.
+**Reading, plainly:**
 
-## S5 - cell-density gradient
+- **The composition effect has no interior peak of its own.** It is a sigmoid rise from ventral to dorsal that
+  flattens from about 0.80 onward. Its "maximum" sits on that plateau (0.90-0.95), beyond the PV+ density peak (0.70).
+  It lines up with the PV+ *fraction* peak (0.80 Pvalb, 0.90 skew-normal), because the local firing rate depends on
+  the local share of PV+ cells, not on how many cells sit there.
+- **It is the rate gradient.** The beta ratio and the rate ratio coincide (correlation 0.97-1.00, equal end ratios),
+  which is the nu-weighting the hypothesis predicts, with per-spike modulation contributing nothing extra.
+- **Absolute beta = geometric hump x composition tilt.** The measured Pvalb tilt (+-6%) leaves the hump's maximum at
+  0.50. The skew-normal tilt (+-10%, steeper) moves it to 0.65.
 
-*Not yet run.* Switch `cfg.cell_density` (12 bin weights, same N; default None = unchanged). Planned gradient: linear
-2:1 ventral:dorsal across the 12 bins. **The magnitude is an assumption.** The stereology paper (Front Neuroanat 2021,
-15:749390, doi:10.3389/fnana.2021.749390) reports "a gradual decrease of density from the ventromedial to the
-dorsolateral part" without a ratio in the text. It also notes PV density was sometimes higher dorsolaterally.
+## S4 - T3 hyperdirect topography: stopped, not interpreted
+
+T3 scaled each cell's total cortical arrival rate by the motor-territory weight (0.55-1.82). That mixed up where motor
+cortex projects with how much total cortical excitation a cell gets: associative and limbic cortex also project to the
+ventromedial STN, so total cortical drive should stay roughly uniform. T3 also silenced ventral cells (healthy seed 2:
+11 silent, 60 below 1 Hz, all at axis < 0.5; mean rate 12.5 -> 21.1 Hz). The T3 runs were stopped, moved to
+`sweeps/out/sweetspot_T3_stopped/` and are excluded from every table and figure.
+
+## T3b - motor-cortical beta topography (replaces S4)
+
+`cfg.ctx_motor_beta = {'depth_mean': 0.2}` (PD only; `stn_inputs.motor_beta_setup`). The total cortical arrival rate
+stays uniform (T1, as F3b), so no cell loses drive. In PD, the motor-territory component carries beta: cell i's
+cortical rate is multiplied by 1 + d_i cos(2 pi 20.5 Hz t + phi_ep(t)), with d_i = D T_motor(x_i) (Plantinga 2018
+intervals, as T3). D = 0.44 makes the population-mean depth 0.20, the earlier PD cortical value
+(`cortical_arrivals_v2` 'parkinsonian'). The depth runs from 0.00 at the ventral end to 0.44 at the dorsal end. f and
+phi_ep(t) are the open-loop GPe's beta frequency and common phase: the same draws, reproduced before the run by
+`gpe_openloop.common_phase_schedule` and checked against the live generator after it ("T3b phase check: OK").
+The modulation is applied by exact Poisson thinning, so the mean rate per cell is unchanged (1602 vs 1600 arrivals/s
+per cell). The healthy cortex is unchanged, so healthy T3b is the same configuration as healthy S2, and T3b's
+PD - healthy difference uses the healthy runs of the S2 LFP rerun (same seeds).
+
+*Running* (603 cells, measured Pvalb, 3 seeds, LFP recorded).
+
+## S5 - cell-density gradient: skipped
+
+S3 already shows that the interior hump follows cell density. A ventromedial-high density gradient would only move the
+hump further ventral, away from the 0.55-0.85 window. It would not create a dorsal maximum, so S5 was not run. The
+switch (`cfg.cell_density`, 12 bin weights, same N; default None = unchanged) stays in the code.
 
 ## Files
 
-- Specs: `sweeps/sweetspot_common.py`, `sweeps/sweetspot.py`. Config `F3b_T3` in `src/configs.py`; `cfg.cell_density`.
+- Specs: `sweeps/sweetspot_common.py`, `sweeps/sweetspot.py` (S1-S3), `sweeps/sweetspot_lfp.py` (T3b, S2 LFP rerun,
+  S1 at 1206). Switches: `cfg.ctx_motor_beta` (T3b), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
+  NEURON 9), `cfg.cell_density` (unused). Config `F3b_T3` kept for the record (stopped runs).
 - Analysis: `analyze_sweetspot.py`. Outputs: `per_run.csv`, `peaks.csv`, `table_sweetspot.md` (measure x condition x
   maximum), `profiles_mean.json`, `fig_sweetspot.png`, `fig_decomposition.png`, `decomposition.json`.
+- `ratio_analysis.py` -> `ratios.md`, `ratios.json`, `fig_ratio.png`; `lfp_analysis.py` -> `lfp.md`, `lfp.json`,
+  `fig_lfp.png`.

@@ -20,7 +20,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           0
 so                                           0
-Name: 94, dtype: object> | 0.65, 0.70, 0.65 | yes | yes | - |
+Name: 77, dtype: object> | 0.65, 0.70, 0.65 | yes | yes | - |
 | raw_beta | PD-healthy | S2 measured Pvalb | 0.50 | -0.20 | 1.091 | 0.865 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                         PD-healthy
 measure                         raw_beta
@@ -62,7 +62,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     0
 so                                     0
-Name: 135, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
+Name: 118, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
 | raw_beta | PD | S1 603, skew-normal PV+ | 0.65 | -0.05 | 1.098 | 0.931 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                               raw_beta
@@ -83,7 +83,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           0
 so                                           1
-Name: 58, dtype: object> | 0.65, 0.70, 0.60 | yes | yes | - |
+Name: 41, dtype: object> | 0.65, 0.70, 0.60 | yes | yes | - |
 | raw_beta | PD | S2 measured Pvalb | 0.50 | -0.20 | 1.092 | 0.863 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                         raw_beta
@@ -125,7 +125,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     0
 so                                     1
-Name: 99, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
+Name: 82, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
 | raw_beta | healthy | S1 603, skew-normal PV+ | 0.50 | -0.20 | 1.596 | 0.241 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                               raw_beta
@@ -146,7 +146,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           0
 so                                           2
-Name: 77, dtype: object> | 0.95, 0.50, 0.05 | no | no | - |
+Name: 60, dtype: object> | 0.95, 0.50, 0.05 | no | no | - |
 | raw_beta | healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.282 | 0.514 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                         raw_beta
@@ -188,28 +188,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     0
 so                                     2
-Name: 118, dtype: object> | 0.65, 0.75, 0.10 | no | no | - |
-| raw_beta | healthy | S4 Pvalb + T3 motor ctx | 0.85 | +0.15 | 2.459 | 0.969 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                               raw_beta
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                     0.85
-x_rel_pv                                  0.15
-max_over_mean                         2.458863
-end_over_max                          0.969313
-dorsal_over_ventral                 817.690878
-where                                 interior
-seed_argmax                             [0.85]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           0
-so                                           2
-Name: 41, dtype: object> | 0.85 | yes | yes | - |
+Name: 101, dtype: object> | 0.65, 0.75, 0.10 | no | no | - |
 | raw_beta_lfp | PD-healthy | S1 603, skew-normal PV+ | 0.60 | -0.10 | 1.307 | 0.381 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                               PD-healthy
 measure                           raw_beta_lfp
@@ -230,7 +209,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           1
 so                                           0
-Name: 96, dtype: object> | 0.60, 0.60, 0.60 | yes | yes | - |
+Name: 79, dtype: object> | 0.60, 0.60, 0.60 | yes | yes | - |
 | raw_beta_lfp | PD-healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.320 | 0.347 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                         PD-healthy
 measure                     raw_beta_lfp
@@ -272,7 +251,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     1
 so                                     0
-Name: 137, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
+Name: 120, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
 | raw_beta_lfp | PD | S1 603, skew-normal PV+ | 0.60 | -0.10 | 1.308 | 0.379 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                           raw_beta_lfp
@@ -293,7 +272,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           1
 so                                           1
-Name: 60, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
+Name: 43, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
 | raw_beta_lfp | PD | S2 measured Pvalb | 0.45 | -0.25 | 1.321 | 0.346 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                     raw_beta_lfp
@@ -335,7 +314,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     1
 so                                     1
-Name: 101, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
+Name: 84, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
 | raw_beta_lfp | healthy | S1 603, skew-normal PV+ | 0.50 | -0.20 | 1.828 | 0.097 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                           raw_beta_lfp
@@ -356,7 +335,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           1
 so                                           2
-Name: 79, dtype: object> | 0.55, 0.50, 0.40 | yes | no | - |
+Name: 62, dtype: object> | 0.55, 0.50, 0.40 | yes | no | - |
 | raw_beta_lfp | healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.518 | 0.204 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                     raw_beta_lfp
@@ -398,28 +377,7 @@ k                                     3
 condition                S3 uniform PV+
 mo                                    1
 so                                    2
-Name: 120, dtype: object> | 0.60, 0.65, 0.60 | yes | yes | - |
-| raw_beta_lfp | healthy | S4 Pvalb + T3 motor ctx | 0.75 | +0.05 | 2.651 | 0.467 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                           raw_beta_lfp
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                     0.75
-x_rel_pv                                  0.05
-max_over_mean                         2.651306
-end_over_max                          0.467114
-dorsal_over_ventral                 811.283029
-where                                 interior
-seed_argmax                             [0.75]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           1
-so                                           2
-Name: 43, dtype: object> | 0.75 | yes | yes | - |
+Name: 103, dtype: object> | 0.60, 0.65, 0.60 | yes | yes | - |
 | raw_beta_lfp2 | PD-healthy | S1 603, skew-normal PV+ | 0.60 | -0.10 | 1.479 | 0.154 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                               PD-healthy
 measure                          raw_beta_lfp2
@@ -440,7 +398,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           2
 so                                           0
-Name: 98, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
+Name: 81, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
 | raw_beta_lfp2 | PD-healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.521 | 0.138 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                          PD-healthy
 measure                     raw_beta_lfp2
@@ -482,7 +440,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     2
 so                                     0
-Name: 139, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
+Name: 122, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
 | raw_beta_lfp2 | PD | S1 603, skew-normal PV+ | 0.60 | -0.10 | 1.480 | 0.154 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                          raw_beta_lfp2
@@ -503,7 +461,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           2
 so                                           1
-Name: 62, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
+Name: 45, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
 | raw_beta_lfp2 | PD | S2 measured Pvalb | 0.45 | -0.25 | 1.522 | 0.137 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                                  PD
 measure                     raw_beta_lfp2
@@ -545,7 +503,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     2
 so                                     1
-Name: 103, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
+Name: 86, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
 | raw_beta_lfp2 | healthy | S1 603, skew-normal PV+ | 0.50 | -0.20 | 2.006 | 0.039 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                          raw_beta_lfp2
@@ -566,7 +524,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           2
 so                                           2
-Name: 81, dtype: object> | 0.55, 0.50, 0.40 | yes | no | - |
+Name: 64, dtype: object> | 0.55, 0.50, 0.40 | yes | no | - |
 | raw_beta_lfp2 | healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.714 | 0.081 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                             healthy
 measure                     raw_beta_lfp2
@@ -608,28 +566,7 @@ k                                     3
 condition                S3 uniform PV+
 mo                                    2
 so                                    2
-Name: 122, dtype: object> | 0.40, 0.65, 0.60 | no | no | - |
-| raw_beta_lfp2 | healthy | S4 Pvalb + T3 motor ctx | 0.70 | +0.00 | 2.845 | 0.212 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                          raw_beta_lfp2
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.7
-x_rel_pv                                   0.0
-max_over_mean                         2.844827
-end_over_max                          0.211998
-dorsal_over_ventral                 804.925395
-where                                 interior
-seed_argmax                              [0.7]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           2
-so                                           2
-Name: 45, dtype: object> | 0.70 | yes | yes | - |
+Name: 105, dtype: object> | 0.40, 0.65, 0.60 | no | no | - |
 | nu_m | PD-healthy | S1 603, skew-normal PV+ | 0.70 | +0.00 | 1.044 | 0.984 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                               PD-healthy
 measure                                   nu_m
@@ -650,7 +587,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           3
 so                                           0
-Name: 95, dtype: object> | 0.60, 0.85, 0.75 | no | yes | - |
+Name: 78, dtype: object> | 0.60, 0.85, 0.75 | no | yes | - |
 | nu_m | PD-healthy | S2 measured Pvalb | 0.55 | -0.15 | 1.040 | 0.940 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                         PD-healthy
 measure                             nu_m
@@ -692,7 +629,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     3
 so                                     0
-Name: 136, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
+Name: 119, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
 | nu_m | PD | S1 603, skew-normal PV+ | 0.65 | -0.05 | 1.049 | 0.963 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                                   nu_m
@@ -713,7 +650,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           3
 so                                           1
-Name: 59, dtype: object> | 0.65, 0.70, 0.60 | yes | yes | - |
+Name: 42, dtype: object> | 0.65, 0.70, 0.60 | yes | yes | - |
 | nu_m | PD | S2 measured Pvalb | 0.50 | -0.20 | 1.046 | 0.927 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                             nu_m
@@ -755,7 +692,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     3
 so                                     1
-Name: 100, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
+Name: 83, dtype: object> | 0.45, 0.50, 0.45 | yes | no | - |
 | nu_m | healthy | S1 603, skew-normal PV+ | 0.55 | -0.15 | 1.219 | 0.604 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                                   nu_m
@@ -776,7 +713,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           3
 so                                           2
-Name: 78, dtype: object> | 0.65, 0.50, 0.05 | no | no | - |
+Name: 61, dtype: object> | 0.65, 0.50, 0.05 | no | no | - |
 | nu_m | healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.166 | 0.739 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                             nu_m
@@ -818,28 +755,7 @@ k                                     3
 condition                S3 uniform PV+
 mo                                    3
 so                                    2
-Name: 119, dtype: object> | 0.50, 0.70, 0.65 | no | no | - |
-| nu_m | healthy | S4 Pvalb + T3 motor ctx | 0.85 | +0.15 | 1.960 | 0.987 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                                   nu_m
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                     0.85
-x_rel_pv                                  0.15
-max_over_mean                         1.959516
-end_over_max                          0.986693
-dorsal_over_ventral                  40.124775
-where                                 interior
-seed_argmax                             [0.85]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           3
-so                                           2
-Name: 42, dtype: object> | 0.85 | yes | yes | - |
+Name: 102, dtype: object> | 0.50, 0.70, 0.65 | no | no | - |
 | nu_m_lfp | PD-healthy | S1 603, skew-normal PV+ | 0.60 | -0.10 | 1.248 | 0.402 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                               PD-healthy
 measure                               nu_m_lfp
@@ -860,7 +776,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           4
 so                                           0
-Name: 97, dtype: object> | 0.55, 0.60, 0.60 | yes | yes | - |
+Name: 80, dtype: object> | 0.55, 0.60, 0.60 | yes | yes | - |
 | nu_m_lfp | PD-healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.272 | 0.376 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                         PD-healthy
 measure                         nu_m_lfp
@@ -902,7 +818,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     4
 so                                     0
-Name: 138, dtype: object> | 0.40, 0.45, 0.45 | yes | no | - |
+Name: 121, dtype: object> | 0.40, 0.45, 0.45 | yes | no | - |
 | nu_m_lfp | PD | S1 603, skew-normal PV+ | 0.60 | -0.10 | 1.259 | 0.391 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                               nu_m_lfp
@@ -923,7 +839,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           4
 so                                           1
-Name: 61, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
+Name: 44, dtype: object> | 0.60, 0.60, 0.55 | yes | yes | - |
 | nu_m_lfp | PD | S2 measured Pvalb | 0.45 | -0.25 | 1.279 | 0.370 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                                  PD
 measure                          nu_m_lfp
@@ -965,7 +881,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     4
 so                                     1
-Name: 102, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
+Name: 85, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
 | nu_m_lfp | healthy | S1 603, skew-normal PV+ | 0.55 | -0.15 | 1.442 | 0.244 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                               nu_m_lfp
@@ -986,7 +902,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           4
 so                                           2
-Name: 80, dtype: object> | 0.65, 0.50, 0.35 | no | no | - |
+Name: 63, dtype: object> | 0.65, 0.50, 0.35 | no | no | - |
 | nu_m_lfp | healthy | S2 measured Pvalb | 0.45 | -0.25 | 1.395 | 0.294 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                         nu_m_lfp
@@ -1028,28 +944,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     4
 so                                     2
-Name: 121, dtype: object> | 0.50, 0.65, 0.65 | no | no | - |
-| nu_m_lfp | healthy | S4 Pvalb + T3 motor ctx | 0.70 | +0.00 | 2.096 | 0.458 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                               nu_m_lfp
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.7
-x_rel_pv                                   0.0
-max_over_mean                         2.096001
-end_over_max                          0.458345
-dorsal_over_ventral                  39.810336
-where                                 interior
-seed_argmax                              [0.7]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           4
-so                                           2
-Name: 44, dtype: object> | 0.70 | yes | yes | - |
+Name: 104, dtype: object> | 0.50, 0.65, 0.65 | no | no | - |
 | nu_m_ppc | PD | S1 603, skew-normal PV+ | 0.70 | +0.00 | 1.053 | 0.959 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                               nu_m_ppc
@@ -1070,7 +965,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           5
 so                                           1
-Name: 63, dtype: object> | 0.65, 0.70, 0.70 | yes | yes | - |
+Name: 46, dtype: object> | 0.65, 0.70, 0.70 | yes | yes | - |
 | nu_m_ppc | PD | S2 measured Pvalb | 0.55 | -0.15 | 1.048 | 0.933 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                         nu_m_ppc
@@ -1112,7 +1007,7 @@ k                                    3
 condition               S3 uniform PV+
 mo                                   5
 so                                   1
-Name: 104, dtype: object> | 0.50, 0.50, 0.50 | yes | no | - |
+Name: 87, dtype: object> | 0.50, 0.50, 0.50 | yes | no | - |
 | rate | PD | S1 603, skew-normal PV+ | 0.75 | +0.05 | 1.099 | 0.971 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                                   rate
@@ -1133,7 +1028,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           6
 so                                           1
-Name: 65, dtype: object> | 0.75, 0.75, 0.75 | yes | yes | - |
+Name: 48, dtype: object> | 0.75, 0.75, 0.75 | yes | yes | - |
 | rate | PD | S2 measured Pvalb | 0.65 | -0.05 | 1.053 | 0.953 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                                  PD
 measure                              rate
@@ -1175,7 +1070,7 @@ k                                     3
 condition                S3 uniform PV+
 mo                                    6
 so                                    1
-Name: 106, dtype: object> | 0.45, 0.50, 0.50 | yes | no | - |
+Name: 89, dtype: object> | 0.45, 0.50, 0.50 | yes | no | - |
 | rate | healthy | S1 603, skew-normal PV+ | 0.80 | +0.10 | 1.185 | 0.980 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                                   rate
@@ -1196,7 +1091,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           6
 so                                           2
-Name: 83, dtype: object> | 0.80, 0.80, 0.80 | yes | yes | - |
+Name: 66, dtype: object> | 0.80, 0.80, 0.80 | yes | yes | - |
 | rate | healthy | S2 measured Pvalb | 0.70 | +0.00 | 1.078 | 0.960 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                             rate
@@ -1238,28 +1133,7 @@ k                                    3
 condition               S3 uniform PV+
 mo                                   6
 so                                   2
-Name: 124, dtype: object> | 0.50, 0.50, 0.50 | yes | no | - |
-| rate | healthy | S4 Pvalb + T3 motor ctx | 0.95 | +0.25 | 2.602 | 1.000 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                                   rate
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                     0.95
-x_rel_pv                                  0.25
-max_over_mean                          2.60152
-end_over_max                               1.0
-dorsal_over_ventral                  31.154006
-where                                     edge
-seed_argmax                             [0.95]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                    False
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           6
-so                                           2
-Name: 47, dtype: object> | 0.95 | yes | no | - |
+Name: 107, dtype: object> | 0.50, 0.50, 0.50 | yes | no | - |
 | rate_PVP | PD | S1 603, skew-normal PV+ | 0.30 | -0.40 | 1.024 | 0.954 | <bound method NDFrame.where of cond                                        N600_skew_T1
 state                                                 PD
 measure                                         rate_PVP
@@ -1280,7 +1154,7 @@ k                                                      0
 condition                        S1 603, skew-normal PV+
 mo                                                     7
 so                                                     1
-Name: 66, dtype: object> | 0.30, 0.55, 0.25 | no | no | 0.05, 0.10, 0.15, 0.20, 0.25, 0.30 |
+Name: 49, dtype: object> | 0.30, 0.55, 0.25 | no | no | 0.05, 0.10, 0.15, 0.20, 0.25, 0.30 |
 | rate_PVP | PD | S2 measured Pvalb | 0.55 | -0.15 | 1.023 | 0.944 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                         rate_PVP
@@ -1322,7 +1196,7 @@ k                                    3
 condition               S3 uniform PV+
 mo                                   7
 so                                   1
-Name: 107, dtype: object> | 0.40, 0.50, 0.50 | yes | no | - |
+Name: 90, dtype: object> | 0.40, 0.50, 0.50 | yes | no | - |
 | rate_PVP | healthy | S1 603, skew-normal PV+ | 0.30 | -0.40 | 1.019 | 0.966 | <bound method NDFrame.where of cond                                        N600_skew_T1
 state                                            healthy
 measure                                         rate_PVP
@@ -1343,7 +1217,7 @@ k                                                      0
 condition                        S1 603, skew-normal PV+
 mo                                                     7
 so                                                     2
-Name: 84, dtype: object> | 0.30, 0.65, 0.25 | no | no | 0.05, 0.10, 0.15, 0.20, 0.25, 0.30 |
+Name: 67, dtype: object> | 0.30, 0.65, 0.25 | no | no | 0.05, 0.10, 0.15, 0.20, 0.25, 0.30 |
 | rate_PVP | healthy | S2 measured Pvalb | 0.60 | -0.10 | 1.019 | 0.955 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                             healthy
 measure                          rate_PVP
@@ -1385,28 +1259,7 @@ k                                     3
 condition                S3 uniform PV+
 mo                                    7
 so                                    2
-Name: 125, dtype: object> | 0.50, 0.50, 0.55 | yes | no | - |
-| rate_PVP | healthy | S4 Pvalb + T3 motor ctx | 0.95 | +0.25 | 2.182 | 1.000 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                               rate_PVP
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                     0.95
-x_rel_pv                                  0.25
-max_over_mean                         2.182255
-end_over_max                               1.0
-dorsal_over_ventral                   10.81037
-where                                     edge
-seed_argmax                             [0.95]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                    False
-flagged_positions                       [0.05]
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           7
-so                                           2
-Name: 48, dtype: object> | 0.95 | yes | no | 0.05 |
+Name: 108, dtype: object> | 0.50, 0.50, 0.55 | yes | no | - |
 | rate_PVN | PD | S1 603, skew-normal PV+ | 0.50 | -0.20 | 1.030 | 0.924 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                               rate_PVN
@@ -1427,7 +1280,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           8
 so                                           1
-Name: 67, dtype: object> | 0.45, 0.55, 0.50 | yes | no | - |
+Name: 50, dtype: object> | 0.45, 0.55, 0.50 | yes | no | - |
 | rate_PVN | PD | S2 measured Pvalb | 0.50 | -0.20 | 1.032 | 0.933 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                         rate_PVN
@@ -1469,7 +1322,7 @@ k                                     3
 condition                S3 uniform PV+
 mo                                    8
 so                                    1
-Name: 108, dtype: object> | 0.45, 0.50, 0.50 | yes | no | - |
+Name: 91, dtype: object> | 0.45, 0.50, 0.50 | yes | no | - |
 | rate_PVN | healthy | S1 603, skew-normal PV+ | 0.55 | -0.15 | 1.027 | 0.932 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                               rate_PVN
@@ -1490,7 +1343,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           8
 so                                           2
-Name: 85, dtype: object> | 0.65, 0.55, 0.50 | yes | no | - |
+Name: 68, dtype: object> | 0.65, 0.55, 0.50 | yes | no | - |
 | rate_PVN | healthy | S2 measured Pvalb | 0.50 | -0.20 | 1.032 | 0.928 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                         rate_PVN
@@ -1532,28 +1385,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     8
 so                                     2
-Name: 126, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
-| rate_PVN | healthy | S4 Pvalb + T3 motor ctx | 0.95 | +0.25 | 2.754 | 1.000 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                               rate_PVN
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                     0.95
-x_rel_pv                                  0.25
-max_over_mean                         2.754275
-end_over_max                               1.0
-dorsal_over_ventral                  36.875601
-where                                     edge
-seed_argmax                             [0.95]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                    False
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           8
-so                                           2
-Name: 49, dtype: object> | 0.95 | yes | no | - |
+Name: 109, dtype: object> | 0.45, 0.45, 0.40 | yes | no | - |
 | norm_beta | PD | S1 603, skew-normal PV+ | 0.30 | -0.40 | 1.074 | 0.846 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                              norm_beta
@@ -1574,7 +1406,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           9
 so                                           1
-Name: 68, dtype: object> | 0.35, 0.20, 0.35 | yes | no | - |
+Name: 51, dtype: object> | 0.35, 0.20, 0.35 | yes | no | - |
 | norm_beta | PD | S2 measured Pvalb | 0.35 | -0.35 | 1.043 | 0.905 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                                  PD
 measure                         norm_beta
@@ -1616,7 +1448,7 @@ k                                       3
 condition                  S3 uniform PV+
 mo                                      9
 so                                      1
-Name: 109, dtype: object> | 0.45, 0.55, 0.95 | no | no | - |
+Name: 92, dtype: object> | 0.45, 0.55, 0.95 | no | no | - |
 | norm_beta | healthy | S1 603, skew-normal PV+ | 0.45 | -0.25 | 1.527 | 0.173 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                              norm_beta
@@ -1637,7 +1469,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                           9
 so                                           2
-Name: 86, dtype: object> | 0.95, 0.05, 0.05 | no | no | - |
+Name: 69, dtype: object> | 0.95, 0.05, 0.05 | no | no | - |
 | norm_beta | healthy | S2 measured Pvalb | 0.05 | -0.65 | 1.284 | 0.360 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                             healthy
 measure                         norm_beta
@@ -1679,28 +1511,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                     9
 so                                     2
-Name: 127, dtype: object> | 0.95, 0.75, 0.10 | no | no | - |
-| norm_beta | healthy | S4 Pvalb + T3 motor ctx | 0.50 | -0.20 | 2.552 | 0.117 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                              norm_beta
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.5
-x_rel_pv                                  -0.2
-max_over_mean                         2.552011
-end_over_max                          0.116797
-dorsal_over_ventral                   -0.24817
-where                                 interior
-seed_argmax                              [0.5]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                    False
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                           9
-so                                           2
-Name: 50, dtype: object> | 0.50 | yes | no | - |
+Name: 110, dtype: object> | 0.95, 0.75, 0.10 | no | no | - |
 | ppc | PD | S1 603, skew-normal PV+ | 0.25 | -0.45 | 1.065 | 0.852 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                                    ppc
@@ -1721,7 +1532,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          10
 so                                           1
-Name: 70, dtype: object> | 0.30, 0.10, 0.20 | no | no | - |
+Name: 53, dtype: object> | 0.30, 0.10, 0.20 | no | no | - |
 | ppc | PD | S2 measured Pvalb | 0.35 | -0.35 | 1.036 | 0.925 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                                  PD
 measure                               ppc
@@ -1763,7 +1574,7 @@ k                                      3
 condition                 S3 uniform PV+
 mo                                    10
 so                                     1
-Name: 111, dtype: object> | 0.50, 0.55, 0.95 | no | no | - |
+Name: 94, dtype: object> | 0.50, 0.55, 0.95 | no | no | - |
 | m | PD | S1 603, skew-normal PV+ | 0.30 | -0.40 | 1.037 | 0.919 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                                      m
@@ -1784,7 +1595,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          11
 so                                           1
-Name: 69, dtype: object> | 0.35, 0.20, 0.35 | yes | no | - |
+Name: 52, dtype: object> | 0.35, 0.20, 0.35 | yes | no | - |
 | m | PD | S2 measured Pvalb | 0.35 | -0.35 | 1.022 | 0.949 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                                  PD
 measure                                 m
@@ -1826,7 +1637,7 @@ k                                       3
 condition                  S3 uniform PV+
 mo                                     11
 so                                      1
-Name: 110, dtype: object> | 0.45, 0.55, 0.95 | no | no | - |
+Name: 93, dtype: object> | 0.45, 0.55, 0.95 | no | no | - |
 | m | healthy | S1 603, skew-normal PV+ | 0.50 | -0.20 | 1.208 | 0.462 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                                      m
@@ -1847,7 +1658,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          11
 so                                           2
-Name: 87, dtype: object> | 0.60, 0.05, 0.05 | no | no | - |
+Name: 70, dtype: object> | 0.60, 0.05, 0.05 | no | no | - |
 | m | healthy | S2 measured Pvalb | 0.50 | -0.20 | 1.113 | 0.708 | <bound method NDFrame.where of cond                        N600_pvalb_T1
 state                             healthy
 measure                                 m
@@ -1889,28 +1700,7 @@ k                                    3
 condition               S3 uniform PV+
 mo                                  11
 so                                   2
-Name: 128, dtype: object> | 0.60, 0.70, 0.70 | yes | yes | - |
-| m | healthy | S4 Pvalb + T3 motor ctx | 0.50 | -0.20 | 1.650 | 0.389 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                                      m
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.5
-x_rel_pv                                  -0.2
-max_over_mean                         1.649682
-end_over_max                           0.38892
-dorsal_over_ventral                  82.948687
-where                                 interior
-seed_argmax                              [0.5]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                    False
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                          11
-so                                           2
-Name: 51, dtype: object> | 0.50 | yes | no | - |
+Name: 111, dtype: object> | 0.60, 0.70, 0.70 | yes | yes | - |
 | pvp_density | PD | S1 603, skew-normal PV+ | 0.70 | +0.00 | 2.147 | 0.476 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                            pvp_density
@@ -1931,7 +1721,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          12
 so                                           1
-Name: 73, dtype: object> | 0.70, 0.70, 0.70 | yes | yes | - |
+Name: 56, dtype: object> | 0.70, 0.70, 0.70 | yes | yes | - |
 | pvp_density | PD | S2 measured Pvalb | 0.70 | +0.00 | 1.576 | 0.435 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                      pvp_density
@@ -1973,7 +1763,7 @@ k                                       3
 condition                  S3 uniform PV+
 mo                                     12
 so                                      1
-Name: 114, dtype: object> | 0.45, 0.45, 0.45 | yes | no | - |
+Name: 97, dtype: object> | 0.45, 0.45, 0.45 | yes | no | - |
 | pvp_density | healthy | S1 603, skew-normal PV+ | 0.70 | +0.00 | 2.147 | 0.476 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                            pvp_density
@@ -1994,7 +1784,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          12
 so                                           2
-Name: 90, dtype: object> | 0.70, 0.70, 0.70 | yes | yes | - |
+Name: 73, dtype: object> | 0.70, 0.70, 0.70 | yes | yes | - |
 | pvp_density | healthy | S2 measured Pvalb | 0.70 | +0.00 | 1.576 | 0.435 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                      pvp_density
@@ -2036,28 +1826,7 @@ k                                       3
 condition                  S3 uniform PV+
 mo                                     12
 so                                      2
-Name: 131, dtype: object> | 0.45, 0.45, 0.45 | yes | no | - |
-| pvp_density | healthy | S4 Pvalb + T3 motor ctx | 0.70 | +0.00 | 1.576 | 0.435 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                            pvp_density
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.7
-x_rel_pv                                   0.0
-max_over_mean                         1.575694
-end_over_max                          0.435389
-dorsal_over_ventral                   3.447053
-where                                 interior
-seed_argmax                              [0.7]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                          12
-so                                           2
-Name: 54, dtype: object> | 0.70 | yes | yes | - |
+Name: 114, dtype: object> | 0.45, 0.45, 0.45 | yes | no | - |
 | pvp_frac | PD | S1 603, skew-normal PV+ | 0.90 | +0.20 | 2.044 | 1.000 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                               pvp_frac
@@ -2078,7 +1847,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          13
 so                                           1
-Name: 72, dtype: object> | 0.90, 0.90, 0.90 | yes | no | - |
+Name: 55, dtype: object> | 0.90, 0.90, 0.90 | yes | no | - |
 | pvp_frac | PD | S2 measured Pvalb | 0.80 | +0.10 | 1.445 | 0.974 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                         pvp_frac
@@ -2120,7 +1889,7 @@ k                                       3
 condition                  S3 uniform PV+
 mo                                     13
 so                                      1
-Name: 113, dtype: object> | 0.05, 0.05, 0.05 | yes | no | - |
+Name: 96, dtype: object> | 0.05, 0.05, 0.05 | yes | no | - |
 | pvp_frac | healthy | S1 603, skew-normal PV+ | 0.90 | +0.20 | 2.044 | 1.000 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                               pvp_frac
@@ -2141,7 +1910,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          13
 so                                           2
-Name: 89, dtype: object> | 0.90, 0.90, 0.90 | yes | no | - |
+Name: 72, dtype: object> | 0.90, 0.90, 0.90 | yes | no | - |
 | pvp_frac | healthy | S2 measured Pvalb | 0.80 | +0.10 | 1.445 | 0.974 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                         pvp_frac
@@ -2183,28 +1952,7 @@ k                                       3
 condition                  S3 uniform PV+
 mo                                     13
 so                                      2
-Name: 130, dtype: object> | 0.05, 0.05, 0.05 | yes | no | - |
-| pvp_frac | healthy | S4 Pvalb + T3 motor ctx | 0.80 | +0.10 | 1.445 | 0.974 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                               pvp_frac
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.8
-x_rel_pv                                   0.1
-max_over_mean                         1.445456
-end_over_max                          0.973976
-dorsal_over_ventral                   3.474279
-where                                 interior
-seed_argmax                              [0.8]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                     True
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                          13
-so                                           2
-Name: 53, dtype: object> | 0.80 | yes | yes | - |
+Name: 113, dtype: object> | 0.05, 0.05, 0.05 | yes | no | - |
 | n_eff | PD | S1 603, skew-normal PV+ | 0.40 | -0.30 | 1.222 | 0.401 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                       PD
 measure                                  n_eff
@@ -2225,7 +1973,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          14
 so                                           1
-Name: 71, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
+Name: 54, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
 | n_eff | PD | S2 measured Pvalb | 0.40 | -0.30 | 1.241 | 0.396 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                                 PD
 measure                            n_eff
@@ -2267,7 +2015,7 @@ k                                    3
 condition               S3 uniform PV+
 mo                                  14
 so                                   1
-Name: 112, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
+Name: 95, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
 | n_eff | healthy | S1 603, skew-normal PV+ | 0.40 | -0.30 | 1.222 | 0.401 | <bound method NDFrame.where of cond                              N600_skew_T1
 state                                  healthy
 measure                                  n_eff
@@ -2288,7 +2036,7 @@ k                                            0
 condition              S1 603, skew-normal PV+
 mo                                          14
 so                                           2
-Name: 88, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
+Name: 71, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
 | n_eff | healthy | S2 measured Pvalb | 0.40 | -0.30 | 1.241 | 0.396 | <bound method NDFrame.where of cond                       N600_pvalb_T1
 state                            healthy
 measure                            n_eff
@@ -2330,25 +2078,4 @@ k                                    3
 condition               S3 uniform PV+
 mo                                  14
 so                                   2
-Name: 129, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |
-| n_eff | healthy | S4 Pvalb + T3 motor ctx | 0.40 | -0.30 | 1.241 | 0.396 | <bound method NDFrame.where of cond                             N600_pvalb_T3
-state                                  healthy
-measure                                  n_eff
-n_seeds                                      1
-x_pv_density_peak                          0.7
-x_max                                      0.4
-x_rel_pv                                  -0.3
-max_over_mean                          1.24123
-end_over_max                          0.396402
-dorsal_over_ventral                   0.992163
-where                                 interior
-seed_argmax                              [0.4]
-seeds_consistent                          True
-drop_to_end_sd                             NaN
-match                                    False
-flagged_positions                           []
-k                                            4
-condition              S4 Pvalb + T3 motor ctx
-mo                                          14
-so                                           2
-Name: 52, dtype: object> | 0.40 | yes | no | - |
+Name: 112, dtype: object> | 0.40, 0.40, 0.40 | yes | no | - |

@@ -20,6 +20,12 @@ try:
 except ImportError:
     from src.configs import check as check_config
 check_config(cfg)  # cfg must match its named configuration (src/configs.py)
+if getattr(cfg, 'recordLFP', None):  # NetPyNE 1.1.1 LFP under NEURON 9 (src/lfp_compat.py)
+    try:
+        import lfp_compat
+    except ImportError:
+        import src.lfp_compat as lfp_compat
+    lfp_compat.install()
 
 sim.create(netParams, cfg)
 

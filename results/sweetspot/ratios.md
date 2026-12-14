@@ -1,0 +1,8 @@
+# Seed-matched ratios of PD - healthy raw beta profiles (results/sweetspot/ratio_analysis.py)
+
+Ratio > 1 where the numerator condition emits more beta-modulated output than the denominator. S3 = uniform PV+ (geometric control). Model axis x = 1 labelled dorsolateral (an assumption).
+
+| ratio | seeds | max (model x) | rel. PV+ density peak | seed maxima | ratio min-max | dorsal/ventral | rate ratio max position (PD) | rate ratio dorsal/ventral | corr(beta ratio, rate ratio) |
+|---|---|---|---|---|---|---|---|---|---|
+| S2 / S3 | 3 | 0.90 (interior) | +0.20 (PV+ density peak 0.70; PV+ fraction peak 0.80) | 0.75, 0.85, 0.95 | 0.93-1.06 | 1.14 | 0.95 | 1.14 | 0.97 |
+| S1 / S3 | 3 | 0.95 (edge) | +0.25 (PV+ density peak 0.70; PV+ fraction peak 0.90) | 0.95, 0.90, 0.95 | 0.88-1.10 | 1.25 | 0.95 | 1.24 | 1.00 |

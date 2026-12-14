@@ -49,9 +49,9 @@ def run_dir(spec, label, seed):
 
 def write_cfg(spec, cond, seed, d):
     lines = ["exec(open('src/cfg.py').read())", f"cfg.duration = {spec['duration']}"]
+    lines += ["cfg.recordLFP = None", "cfg.analysis = {}", "cfg.savePickle = False"]  # a condition may re-enable recordLFP
     lines += [f"cfg.{k} = {v!r}" for k, v in cond['cfg'].items()]
-    lines += [f"cfg.ctx_seed = {seed}", f"cfg.gpe_seed = {100 + seed}", f"cfg.filename = {os.path.join(d, 'model_output')!r}",
-              "cfg.recordLFP = None", "cfg.analysis = {}", "cfg.savePickle = False"]
+    lines += [f"cfg.ctx_seed = {seed}", f"cfg.gpe_seed = {100 + seed}", f"cfg.filename = {os.path.join(d, 'model_output')!r}"]
     path = os.path.join(d, 'cfg_run.py')
     with open(path, 'w') as fh:
         fh.write('\n'.join(lines) + '\n')

@@ -165,6 +165,51 @@ def gpe_cell_scale(axis, isPVP, spec):
 CELL_SCALES = {} # per-cell scales of the optional receptor profiles, saved with the spikes (network_metrics.spike_data)
 
 
+MOTOR_BETA_SCHEDULE = {}  # T3b: predicted GPe episodes, checked against the live generator in GPeFeedback.save
+
+
+def motor_beta_setup(cfg, axis, nSTN):
+    """T3b (cfg.ctx_motor_beta, off by default; set in PD conditions only, results/sweetspot): beta modulation of the
+    motor-territory component of the cortical input. The mean arrival rate is unchanged (cos has mean 0); the rate of
+    cell i is multiplied by 1 + d_i cos(2 pi f t + phi_ep(t)) during GPe beta episodes, with d_i = D T_motor(x_i)
+    (Plantinga 2018 intervals, stn_drive_topography.territories) and D such that the population mean of d_i is
+    spec['depth_mean']. f and phi_ep(t) are the open-loop GPe's beta frequency and common episode phase (same draws,
+    gpe_openloop.common_phase_schedule; checked against the live generator in GPeFeedback.save). Applied by exact
+    thinning: arrivals are generated at (1 + max d) x the rate, then cell i keeps an arrival with prob mod_i(t)/(1+max d).
+    Returns (d per cell, modulation function (cell ids, times ms) -> factor, 1 + max d)."""
+    import gpe_openloop
+    import stn_drive_topography as D
+    spec = cfg.ctx_motor_beta
+    if cfg.input_version != 4:
+        raise ValueError('cfg.ctx_motor_beta needs the open-loop GPe (cfg.input_version 4)')
+    if abs(cfg.ctx_dt - cfg.gpe_dt) > 1e-12:
+        raise ValueError('cfg.ctx_motor_beta needs cfg.ctx_dt == cfg.gpe_dt')
+    tm = D.territories(np.asarray(axis, float))['motor']
+    d = spec['depth_mean'] * tm / tm.mean()
+    if d.max() > 1:
+        raise ValueError(f'T3b depth exceeds 1 (max {d.max():.2f})')
+    sp = {**gpe_openloop.STATES[cfg.gpe_state], **cfg.gpe_params}
+    nSteps = int(np.ceil(cfg.duration / 1000 / cfg.gpe_dt)) + 2
+    inB, phi, episodes, fb = gpe_openloop.common_phase_schedule(
+        nSTN, nSteps, cfg.gpe_dt, cfg.gpe_seed, getattr(cfg, 'gpe_n_trains', None),
+        duty=getattr(cfg, 'gpe_duty', 'episodes'), **sp)
+    MOTOR_BETA_SCHEDULE.clear()
+    MOTOR_BETA_SCHEDULE['episodes'] = episodes
+    # bin k of the arrival generator (left edge k * ctx_dt) uses the GPe's phase at step k (time k * gpe_dt)
+    theta = 2 * np.pi * fb * np.arange(nSteps) * cfg.gpe_dt + phi
+    osc = (inB * np.cos(theta)).astype(np.float64)
+
+    def mod(ids, t_ms):
+        k = np.minimum(np.floor(t_ms / (cfg.gpe_dt * 1000) + 1e-9).astype(int), nSteps - 1)
+        return 1.0 + d[ids] * osc[k]
+    CTX_SIGNALS['ctx_motor_beta_depth'] = d.astype(np.float32)
+    CTX_SIGNALS['ctx_motor_beta_osc'] = osc.astype(np.float32)
+    print(f"  T3b motor cortical beta: D = {spec['depth_mean'] / tm.mean():.3f} x T_motor (cell mean {d.mean():.3f}, "
+          f"range {d.min():.3f}-{d.max():.3f}), f = {fb} Hz on the GPe common phase, {len(episodes)} phase segments "
+          f"(in beta {inB.mean() * 100:.0f}% of the time)")
+    return d, mod, 1.0 + d.max()
+
+
 def add_cortical_input(netParams, cfg, cellLocsPerPop):
     # cellLocsPerPop: {pop: cellsList with 'xnorm'/'ynorm'}, in STN index order (PVP_pop, PVN_pop)
     ctxModel, _ = input_models(cfg)
@@ -207,10 +252,15 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
 
     # generate at the highest per-cell rate, then thin each cell's events to its own rate
     # (thinning keeps the arrivals Poisson and keeps the shared fraction of each cell's input)
+    # T3b (cfg.ctx_motor_beta, off by default): per-cell motor-cortex beta on the GPe common phase, by the same thinning
+    boost, pKeepMB = 1.0, (lambda ids, t: 1.0)
+    if getattr(cfg, 'ctx_motor_beta', None):
+        _, _mod, boost = motor_beta_setup(cfg, axis, nSTN)
+        pKeepMB = lambda ids, t: _mod(ids, t) / boost
     time_s, neuron_id, _ = ctxModel.generate_arrivals(n_neurons=nSTN, duration_s=cfg.duration / 1000, dt_s=cfg.ctx_dt,
-                                             params=dataclasses.replace(params, rate_hz=params.rate_hz * scale.max()),
+                                             params=dataclasses.replace(params, rate_hz=params.rate_hz * scale.max() * boost),
                                              n_assemblies=nAssemblies, seed=cfg.ctx_seed, **extra)
-    keep = np.random.default_rng([cfg.ctx_seed, 1]).random(len(time_s)) < (scale / scale.max())[neuron_id]
+    keep = np.random.default_rng([cfg.ctx_seed, 1]).random(len(time_s)) < (scale / scale.max())[neuron_id] * pKeepMB(neuron_id, time_s * 1000)
     time_ms, neuron_id = time_s[keep] * 1000, neuron_id[keep]
 
     # optional per-cell cortical conductance profile (cfg.ctx_gscale, off by default): weight x profile(axis), mean 1
@@ -506,6 +556,12 @@ class GPeFeedback:
 
     def save(self):
         # call after sim.gatherData(); stored in the saved simulation data
+        if MOTOR_BETA_SCHEDULE:  # T3b: the cortical motor beta must have used the live GPe episodes and phases
+            live = [tuple(e) for e in self.generator.episodes]
+            pred = [tuple(e) for e in MOTOR_BETA_SCHEDULE['episodes']][:len(live)]
+            ok = live == pred
+            CTX_SIGNALS['ctx_motor_beta_phase_check'] = np.array([1 if ok else 0])
+            print(f"T3b phase check: {'OK' if ok else 'MISMATCH'} ({len(live)} GPe episodes)")
         self.sim.allSimData['GPe_rate_hz'] = self.rates # one row (GPe groups) per step of cfg.gpe_dt, from t = 0
         self.sim.allSimData['GPe_arrival_t'] = self.arrivalTimes # ms
         self.sim.allSimData['GPe_arrival_stn'] = self.arrivalCells # STN index (PV+ first, then PV-)

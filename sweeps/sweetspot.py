@@ -13,6 +13,8 @@ duration = 3000
 seeds = [1, 2, 3]
 outdir = 'sweeps/out/sweetspot'
 conditions = []
-for n, pl, tp in [(600, 'skew', 'T1'), (600, 'pvalb', 'T1'), (600, 'uniform', 'T1'), (600, 'pvalb', 'T3'),
-                  (1200, 'skew', 'T1'), (600, 'uniform', 'T3')]:
+# S4/S4u (T3) were stopped on 2026-12-14 (silent ventral cells; T3 conflated motor-cortex projection with total
+# excitation) and are not interpreted; their partial runs are in sweeps/out/sweetspot_T3_stopped. Replaced by T3b and
+# the 1206-cell S1 runs in sweeps/sweetspot_lfp.py.
+for n, pl, tp in [(600, 'skew', 'T1'), (600, 'pvalb', 'T1'), (600, 'uniform', 'T1')]:
     conditions += [cond(n, 'healthy', pl, tp), cond(n, 'PD', pl, tp)]

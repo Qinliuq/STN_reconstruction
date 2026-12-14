@@ -22,11 +22,30 @@ from scaleup_common import HEALTHY, PD, sized  # noqa: E402
 _P = json.load(open(os.path.join(HERE, '..', 'params', 'drive_topography.json')))
 PLACEMENT = {'skew': {}, 'pvalb': dict(_P['placements']['pvalb']['cfg']), 'uniform': {'pvp_placement': 'uniform'}}
 TOPO = {'T1': {}, 'T3': configs.overrides('F3b_T3')}
+# T3b (replaces S4/T3): uniform total cortical arrival rate (T1, as F3b); in PD only, beta modulation of the motor-
+# territory component, depth d_i = D T_motor(x_i), population mean 0.2 (the earlier PD cortical value,
+# cortical_arrivals_v2 'parkinsonian'), on the GPe's 20.5 Hz common phase. Healthy cortex unchanged (= T1).
+T3B_PD = {'ctx_motor_beta': {'depth_mean': 0.2}}
+SIZE = (850, 850, 100)  # cfg.sizeX/Y/Z (um); axis = (xnorm + ynorm) / 2, so contacts on the diagonal sit at axis f
+
+
+def lfp_contacts(step=0.1, rows=(('mid', 0.5),)):
+    """LFP proxy contacts (NetPyNE recordLFP, line-source): one row along the model axis at `step` spacing, axis
+    0..1, on the diagonal x = y = f * size, at depth z = zfrac * sizeZ for each row (zfrac 0.5 = mid-slab)."""
+    f = [round(i * step, 6) for i in range(int(round(1 / step)) + 1)]
+    pts, ax, row = [], [], []
+    for name, zf in rows:
+        for v in f:
+            pts.append([v * SIZE[0], v * SIZE[1], zf * SIZE[2]]); ax.append(v); row.append(name)
+    return {'recordLFP': pts, 'lfp_contact_axis': ax, 'lfp_contact_row': row, 'recordStep': 0.25}
 
 
 def cond(n, state, placement='skew', topo='T1', extra=None, tag=''):
     base = HEALTHY if state == 'healthy' else PD
-    c = {**sized(base, n), **TOPO[topo], **PLACEMENT[placement], **(extra or {})}
+    if topo == 'T3b':  # healthy T3b == healthy T1 by construction
+        c = {**sized(base, n), **PLACEMENT[placement], **(T3B_PD if state == 'PD' else {}), **(extra or {})}
+    else:
+        c = {**sized(base, n), **TOPO[topo], **PLACEMENT[placement], **(extra or {})}
     label = f'N{n}_{state}_{placement}_{topo}{tag}'
     return {'label': label, 'group': 'healthy' if state == 'healthy' else 'parkinsonian', 'x': n, 'cfg': c,
             'placement': placement, 'topo': topo}
