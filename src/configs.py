@@ -88,3 +88,7 @@ def check(cfg):
 # delivered GPe conductance (8.757 nS) in PD: 8.757 / (95 x 14.1 Hz x 1.45 x 9.055 ms)
 F3B_NOSTD_MATCHED_NS = 0.498
 CONFIGS['F3b_nostd_matched'] = {**CONFIGS['F3b'], 'gpe_std': None, 'gpe_unitary_nS': F3B_NOSTD_MATCHED_NS}
+# Sweet-spot test (results/sweetspot, S4): F3b with the T3 hyperdirect topography (cfg.ctx_topo_variant 'T3': cortical
+# arrival rate scaled by max(T_motor(x), 0.3), Plantinga 2018 motor territory, mean 1 over the model cells, same in
+# healthy and PD) in place of T1 (uniform). Nothing else changed, nothing retuned.
+CONFIGS['F3b_T3'] = {**CONFIGS['F3b'], 'ctx_topo_variant': 'T3'}
