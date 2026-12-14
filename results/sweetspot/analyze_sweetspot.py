@@ -313,14 +313,18 @@ def make_figure(curves, profs):
         for sp in ('left', 'bottom'):
             ax.spines[sp].set_color(TEXT2)
         ax.tick_params(colors=TEXT2, labelsize=8)
-        ax.axvspan(*MATCH, color='#f4f4f4', zorder=0, lw=0)
+        for v in MATCH:
+            ax.axvline(v, color=TEXT2, ls=(0, (2, 2)), lw=0.8, zorder=2)
     half = max(nc, 4) // 2
     for j, (meas, title) in enumerate([('raw_beta', 'PD - healthy raw beta cross-power'),
                                        ('nu_m', 'PD - healthy absolute modulated output nu*m')]):
         ax = fig.add_subplot(gs[0, j * half:(j + 1) * half])
         style(ax)
         # PV+ density of the two non-flat placements, scaled to the panel (no axis): background only
-        lo, hi = 0.75, 1.25
+        rng = [np.nanmax(np.abs(curves[(c, 'PD-healthy', meas)][0] / np.nanmean(curves[(c, 'PD-healthy', meas)][0]) - 1))
+               for c in conds]
+        span = max(0.15, 1.15 * max(rng))
+        lo, hi = 1 - span, 1 + span
         for c, lab in (('N600_skew_T1', 'skew-normal'), ('N600_pvalb_T1', 'Pvalb')):
             if c in pvd:
                 d = pvd[c] / pvd[c].max()
@@ -337,12 +341,12 @@ def make_figure(curves, profs):
             ax.plot(POS[i], m[i] / mu, 'o', ms=6, color=COLORS[k], mec='white', mew=1.5, zorder=4)
         ax.set_ylim(lo, hi)
         ax.set_xlim(0, 1)
-        ax.set_title(title + '\n(each profile / its own mean; dot = maximum; shaded band = target 0.55-0.85)',
+        ax.set_title(title + '\n(each profile / its own mean; dot = maximum; dashed lines = target 0.55-0.85)',
                      fontsize=9, color=TEXT, loc='left')
         ax.set_xlabel('model axis (x = 1 labelled dorsolateral: assumption, Jeon 2022)', fontsize=8, color=TEXT2)
         ax.set_ylabel('value / profile mean', fontsize=8, color=TEXT2)
         if j == 0:
-            ax.legend(fontsize=7, frameon=False, loc='lower left', ncol=2)
+            ax.legend(fontsize=7, frameon=False, loc='upper left', ncol=1)
     for row, meas in ((1, 'raw_beta'), (2, 'nu_m')):
         for i, c in enumerate(conds):
             k, name = cond_name(c)
