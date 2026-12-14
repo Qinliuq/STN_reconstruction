@@ -146,7 +146,8 @@ def apply_CSF_Bevan():
     # cli0_cl_ion = 4
     # clo0_cl_ion = 132.5
 
-def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient', pvp_profile=None, grid='original'):
+def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient', pvp_profile=None, grid='original',
+                  bin_weights=None):
     # pvp_placement: 'gradient' = PV+ cells concentrated around axis ~0.67 (skew-normal over the 12 grids);
     # 'uniform' = PV+ cells spread in proportion to the cells per grid (same total cells per grid, only the
     # PV+ / PV- mix along the axis changes); 'profile' = PV+ share of each grid proportional to a measured local PV+
@@ -183,6 +184,16 @@ def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient', 
 
     temp = num/(n_grids-2)
     points_per_grid = [temp*.3,temp*.7,temp,temp,temp,temp,temp,temp,temp,temp,temp*.7,temp*.3] #a temporary hack!!
+    if bin_weights is not None:
+        # cfg.cell_density (results/sweetspot S5; None = the profile above, unchanged): cells per grid proportional to
+        # bin_weights (12 values), same total as above (sum = num), largest-remainder rounding to integers
+        w = np.asarray(bin_weights, float)
+        if w.shape != (n_grids,) or (w <= 0).any():
+            raise ValueError('bin_weights needs 12 positive values')
+        share = w / w.sum() * sum(points_per_grid)
+        n_int = np.floor(share).astype(int)
+        n_int[np.argsort(-(share - n_int), kind='stable')[:int(round(sum(points_per_grid))) - n_int.sum()]] += 1
+        points_per_grid = [float(v) for v in n_int]
 
     if pvp_placement == 'gradient':
         # Allocate the number of data points to each grid based on the skewed distribution

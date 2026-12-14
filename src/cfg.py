@@ -40,6 +40,9 @@ cfg.PVN_gKv31_scale = 1.15 # same for PV- (threshold 1.05-1.1); see results/kv31
 cfg.pop_order = 60
 cfg.stn_stn_ref_cells = None # scale-up: keep the STN-STN in-degree of this many cells (netParams.py); None = off
 cfg.pvp_placement = 'gradient' # PV+ cells concentrated around axis ~0.67 ('gradient') or spread evenly ('uniform'); tools.generate_locs
+# cells per position bin (12 bins along the axis): None = the original 0.3/0.7/1/.../1/0.7/0.3 profile; or a list of 12
+# positive weights (same total N; results/sweetspot S5, ventromedial-high density gradient)
+cfg.cell_density = None
 
 # STN->STN collateral excitation (uS per connection)
 cfg.stn_stn_weight = 0.0002 # 0.001 gave a loop-driven 6-8 Hz bursting state that masked the input differences
