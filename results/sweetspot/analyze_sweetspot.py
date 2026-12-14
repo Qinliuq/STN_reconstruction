@@ -275,6 +275,119 @@ def approx_s1():
     return pd.DataFrame(out)
 
 
+COND_NAMES = [('N600_skew_T1', 'S1 603, skew-normal PV+'), ('N1200_skew_T1', 'S1 1206, skew-normal PV+'),
+              ('N600_pvalb_T1', 'S2 measured Pvalb'), ('N600_uniform_T1', 'S3 uniform PV+'),
+              ('N600_pvalb_T3', 'S4 Pvalb + T3 motor ctx'), ('N600_uniform_T3', 'S4u uniform + T3'),
+              ('_vm2', 'S5 VM-high density')]
+COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2']  # reference palette, fixed order
+STYLES = ['-', '-', '--', ':', '-.', (0, (5, 1, 1, 1)), (0, (3, 1))]
+TEXT, TEXT2, GRID = '#191919', '#666666', '#e6e6e6'
+
+
+def cond_name(cond):
+    for k, (key, name) in enumerate(COND_NAMES):
+        if (key.startswith('_') and cond.endswith(key)) or cond == key:
+            return k, name
+    return None, cond
+
+
+def make_figure(curves, profs):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    conds = sorted({c for (c, s, m) in curves if s == 'PD-healthy'}, key=lambda c: (cond_name(c)[0] is None, cond_name(c)[0]))
+    conds = [c for c in conds if cond_name(c)[0] is not None]
+    nc = len(conds)
+    fig = plt.figure(figsize=(3.0 * max(nc, 4), 8.6), dpi=150)
+    gs = fig.add_gridspec(3, max(nc, 4), height_ratios=[1.25, 1, 1], hspace=0.55, wspace=0.3)
+    pvd = {}
+    for c in conds:
+        g = [profs[k] for k in profs if k[0] == c and k[1] == 'PD']
+        pvd[c] = np.mean([np.asarray(x['pvp_density']) for x in g], 0)
+
+    def style(ax):
+        ax.grid(axis='y', color=GRID, lw=0.6)
+        ax.set_axisbelow(True)
+        for sp in ('top', 'right'):
+            ax.spines[sp].set_visible(False)
+        for sp in ('left', 'bottom'):
+            ax.spines[sp].set_color(TEXT2)
+        ax.tick_params(colors=TEXT2, labelsize=8)
+        ax.axvspan(*MATCH, color='#f4f4f4', zorder=0, lw=0)
+    half = max(nc, 4) // 2
+    for j, (meas, title) in enumerate([('raw_beta', 'PD - healthy raw beta cross-power'),
+                                       ('nu_m', 'PD - healthy absolute modulated output nu*m')]):
+        ax = fig.add_subplot(gs[0, j * half:(j + 1) * half])
+        style(ax)
+        # PV+ density of the two non-flat placements, scaled to the panel (no axis): background only
+        lo, hi = 0.75, 1.25
+        for c, lab in (('N600_skew_T1', 'skew-normal'), ('N600_pvalb_T1', 'Pvalb')):
+            if c in pvd:
+                d = pvd[c] / pvd[c].max()
+                ax.fill_between(POS, lo, lo + d * (hi - lo) * 0.9, color='#bdbdbd' if lab == 'Pvalb' else '#dcdcdc',
+                                alpha=0.55, lw=0, zorder=1)
+                ax.annotate(f'PV+ density, {lab}', (POS[int(np.argmax(d))], lo + 0.9 * (hi - lo) * 0.98), ha='center',
+                            fontsize=7, color=TEXT2)
+        for c in conds:
+            k, name = cond_name(c)
+            m, sd, n = curves[(c, 'PD-healthy', meas)]
+            mu = np.nanmean(m)
+            ax.plot(POS, m / mu, color=COLORS[k], ls=STYLES[k], lw=2, zorder=3, label=name)
+            i = int(np.nanargmax(m))
+            ax.plot(POS[i], m[i] / mu, 'o', ms=6, color=COLORS[k], mec='white', mew=1.5, zorder=4)
+        ax.set_ylim(lo, hi)
+        ax.set_xlim(0, 1)
+        ax.set_title(title + '\n(each profile / its own mean; dot = maximum; shaded band = target 0.55-0.85)',
+                     fontsize=9, color=TEXT, loc='left')
+        ax.set_xlabel('model axis (x = 1 labelled dorsolateral: assumption, Jeon 2022)', fontsize=8, color=TEXT2)
+        ax.set_ylabel('value / profile mean', fontsize=8, color=TEXT2)
+        if j == 0:
+            ax.legend(fontsize=7, frameon=False, loc='lower left', ncol=2)
+    for row, meas in ((1, 'raw_beta'), (2, 'nu_m')):
+        for i, c in enumerate(conds):
+            k, name = cond_name(c)
+            ax = fig.add_subplot(gs[row, i])
+            style(ax)
+            m, sd, n = curves[(c, 'PD-healthy', meas)]
+            top = np.nanmax(m + sd) * 1.08
+            ax.fill_between(POS, 0, pvd[c] / pvd[c].max() * top * 0.95, color='#d9d9d9', lw=0, zorder=1)
+            ax.fill_between(POS, m - sd, m + sd, color=COLORS[k], alpha=0.18, lw=0, zorder=2)
+            ax.plot(POS, m, color=COLORS[k], ls=STYLES[k], lw=2, zorder=3)
+            ia = int(np.nanargmax(m))
+            ax.plot(POS[ia], m[ia], 'o', ms=6, color=COLORS[k], mec='white', mew=1.5, zorder=4)
+            ax.set_ylim(0, top)
+            ax.set_xlim(0, 1)
+            if row == 1:
+                ax.set_title(name, fontsize=8, color=TEXT)
+            if i == 0:
+                ax.set_ylabel(('raw beta, Hz$^2$' if meas == 'raw_beta' else 'nu*m') + '\n(PD - healthy)', fontsize=8,
+                              color=TEXT2)
+            ax.text(0.02, 0.97, f'max {POS[ia]:.2f}', transform=ax.transAxes, fontsize=7, color=TEXT, va='top')
+    fig.text(0.01, 0.005, 'Grey fill in the small multiples: PV+ density of that condition (kernel 0.12), scaled to the '
+             'panel; band: +-1 sd over 3 seeds. F3b, GPe->STN PD scale x1.0, nothing retuned.', fontsize=7, color=TEXT2)
+    fig.savefig(os.path.join(HERE, 'fig_sweetspot.png'), bbox_inches='tight')
+    plt.close(fig)
+
+
+def write_table(tab):
+    show = ['raw_beta', 'nu_m', 'nu_m_ppc', 'rate', 'rate_PVP', 'rate_PVN', 'norm_beta', 'ppc', 'm', 'pvp_density',
+            'pvp_frac', 'n_eff']
+    t = tab[tab.measure.isin(show)].copy()
+    t['k'] = t.cond.map(lambda c: cond_name(c)[0] if cond_name(c)[0] is not None else 99)
+    t['condition'] = t.cond.map(lambda c: cond_name(c)[1])
+    t['mo'] = t.measure.map(show.index)
+    t['so'] = t.state.map({'PD-healthy': 0, 'PD': 1, 'healthy': 2})
+    t = t.sort_values(['mo', 'so', 'k'])
+    L = ['| measure | state | condition | max (model x) | max - PV+ density peak | max/mean | dorsal end/max | '
+         'interior/edge | seed maxima | seeds consistent | match 0.55-0.85 | n_eff<8 at |', '|' + '---|' * 12]
+    for _, r in t.iterrows():
+        L.append(f"| {r.measure} | {r.state} | {r.condition} | {r.x_max:.2f} | {r.x_rel_pv:+.2f} | {r.max_over_mean:.3f} | "
+                 f"{r.end_over_max:.3f} | {r.where} | {', '.join(f'{v:.2f}' for v in r.seed_argmax)} | "
+                 f"{'yes' if r.seeds_consistent else 'no'} | {'yes' if r.match else 'no'} | "
+                 f"{', '.join(f'{v:.2f}' for v in r.flagged_positions) or '-'} |")
+    open(os.path.join(HERE, 'table_sweetspot.md'), 'w').write('\n'.join(L) + '\n')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--approx', action='store_true')
@@ -292,6 +405,8 @@ if __name__ == '__main__':
     tab.to_csv(os.path.join(HERE, 'peaks.csv'), index=False)
     json.dump({f'{c}|{s}|{m}': dict(mean=v[0].tolist(), sd=v[1].tolist(), n=v[2]) for (c, s, m), v in curves.items()},
               open(os.path.join(HERE, 'profiles_mean.json'), 'w'))
+    make_figure(curves, profs)
+    write_table(tab)
     print(df[['cond', 'state', 'seed', 'config_name', 'n_cells', 'n_PVP', 'silent', 'below1', 'rate', 'rate_PVP', 'rate_PVN',
               'norm_beta_all', 'raw_beta_all', 'nu_m_PVP', 'nu_m_PVN']].round(4).to_string())
     print(tab[['cond', 'state', 'measure', 'n_seeds', 'x_max', 'x_rel_pv', 'max_over_mean', 'dorsal_over_ventral',
