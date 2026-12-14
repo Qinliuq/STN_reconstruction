@@ -1,0 +1,10 @@
+[
+ {
+  "cond": "N600_skew_T1",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.75,
+  "x_max_m": 0.35,
+  "x_max_nu_m": 0.65
+ }
+]

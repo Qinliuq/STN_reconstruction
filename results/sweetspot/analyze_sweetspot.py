@@ -17,6 +17,10 @@ Measures (per position x, weights w_i = exp(-(a_i - x)^2 / 2 sigma^2)):
               the local mean of m_i m_j is norm_beta: m ~ sqrt(norm_beta). If B <= 0 (no network-shared beta; can
               happen in healthy runs) m = 0 by definition (flag m_set_zero in per_run.csv).
   nu_m        absolute modulated output: per-cell nu_i x m_i, kernel-averaged (Hz x sqrt(normalised beta power)).
+  raw_beta_lfp, nu_m_lfp
+              LFP-like sum: the per-cell profile x density (cells per unit axis length at x, kernel estimate), i.e.
+              the total from the cells near x rather than the average per cell. raw_beta_lfp2 = raw_beta x density^2:
+              sensitivity variant, since the power of a summed signal grows with the number of cell PAIRS.
   nu_m_ppc    PD only: nu_i x 2 sqrt(max(PPC_i, 0)) (PPC_1 to the imposed GPe beta phase; for nu(phi) = nu (1 + m cos phi),
               the spike vector strength is m/2 and PPC ~ (m/2)^2). Cross-check of nu_m.
   rate        kernel-weighted mean rate, all cells and per type (rate_PVP, rate_PVN; type n_eff reported).
@@ -61,8 +65,8 @@ BETA = (13, 30)
 NPER = 512
 MATCH = (0.55, 0.85)
 RUN_RE = re.compile(r'N(\d+)_(healthy|PD)_([a-z]+)_(T\d)(.*)_s(\d+)$')
-DIFF_MEASURES = ['raw_beta', 'nu_m']
-MEASURES = ['raw_beta', 'nu_m', 'nu_m_ppc', 'nu_sqrtbeta', 'rate', 'rate_PVP', 'rate_PVN', 'norm_beta', 'm', 'ppc',
+DIFF_MEASURES = ['raw_beta', 'nu_m', 'raw_beta_lfp', 'nu_m_lfp', 'raw_beta_lfp2']
+MEASURES = ['raw_beta', 'nu_m', 'raw_beta_lfp', 'nu_m_lfp', 'raw_beta_lfp2', 'nu_m_ppc', 'nu_sqrtbeta', 'rate', 'rate_PVP', 'rate_PVN', 'norm_beta', 'm', 'ppc',
             'n_eff', 'pvp_frac', 'pvp_density', 'density']
 
 
@@ -180,7 +184,14 @@ def collect():
         cond = f'N{n}_{pl}_{topo}{tag}'
         rows.append(dict(cond=cond, N=int(n), state=state, placement=pl, topo=topo, tag=tag, seed=int(seed),
                          config_name=cc['config_name'], **cc['out']))
-        profs[(cond, state, int(seed))] = cc['prof']
+        p = cc['prof']
+        # LFP-like sums (derived here, not cached): per-cell profile x cells per unit axis length (kernel density);
+        # raw_beta_lfp2 = x density^2 (summed-signal power of pairwise cross terms grows with the number of PAIRS)
+        dens = np.asarray(p['density'])
+        p['raw_beta_lfp'] = (np.asarray(p['raw_beta']) * dens).tolist()
+        p['nu_m_lfp'] = (np.asarray(p['nu_m']) * dens).tolist()
+        p['raw_beta_lfp2'] = (np.asarray(p['raw_beta']) * dens ** 2).tolist()
+        profs[(cond, state, int(seed))] = p
     return pd.DataFrame(rows), profs
 
 
@@ -373,8 +384,67 @@ def make_figure(curves, profs):
     plt.close(fig)
 
 
+def make_decomposition(profs):
+    """Per condition: the first seed whose PD - healthy nu*m maximum is interior; its PD rate, per-spike m and nu*m on
+    one axis, each / its own profile mean. Shows whether the offset of the nu*m maximum from the PV+ density peak comes
+    from rate (rising toward PV+) and m (falling toward PV+) pulling in opposite directions."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    conds = sorted({k[0] for k in profs}, key=lambda c: (cond_name(c)[0] is None, cond_name(c)[0] or 0))
+    picks = []
+    for c in conds:
+        for s_ in sorted({k[2] for k in profs if k[0] == c}):
+            a, b = profs.get((c, 'PD', s_)), profs.get((c, 'healthy', s_))
+            if a is None or b is None:
+                continue
+            i = int(np.argmax(np.asarray(a['nu_m']) - np.asarray(b['nu_m'])))
+            if 0 < i < len(POS) - 1:
+                picks.append((c, s_, a))
+                break
+    if not picks:
+        return []
+    fig, axes = plt.subplots(1, len(picks), figsize=(4.2 * len(picks), 3.6), dpi=150, squeeze=False)
+    series = [('rate', 'rate nu', '#257de0', '-'), ('m', 'per-spike m', '#f47230', '--'), ('nu_m', 'nu*m', '#00b894', '-')]
+    out = []
+    for ax, (c, s_, a) in zip(axes[0], picks):
+        vals = {k: np.asarray(a[k]) / np.nanmean(a[k]) for k, *_ in series}
+        lo = min(v.min() for v in vals.values())
+        hi = max(v.max() for v in vals.values())
+        pad = 0.08 * (hi - lo)
+        lo, hi = lo - pad, hi + pad
+        pv = np.asarray(a['pvp_density'])
+        ax.fill_between(POS, lo, lo + pv / pv.max() * (hi - lo) * 0.92, color='#e3e3e3', lw=0, zorder=1)
+        xpv = POS[int(np.argmax(pv))]
+        ax.axvline(xpv, color=TEXT2, ls=(0, (2, 2)), lw=0.8, zorder=2)
+        ax.text(xpv, hi, ' PV+ density peak', fontsize=7, color=TEXT2, va='top')
+        rec = dict(cond=c, seed=s_, x_pv=float(xpv))
+        for k, lab, col, ls in series:
+            v = vals[k]
+            i = int(np.argmax(v))
+            ax.plot(POS, v, color=col, ls=ls, lw=2, zorder=3, label=f'{lab} (max {POS[i]:.2f})')
+            ax.plot(POS[i], v[i], 'o', ms=6, color=col, mec='white', mew=1.5, zorder=4)
+            rec[f'x_max_{k}'] = float(POS[i])
+        out.append(rec)
+        ax.set_ylim(lo, hi)
+        ax.set_xlim(0, 1)
+        ax.set_title(f'{cond_name(c)[1]}, PD seed {s_}', fontsize=8, color=TEXT, loc='left')
+        ax.set_xlabel('model axis (x = 1 labelled dorsolateral)', fontsize=8, color=TEXT2)
+        ax.grid(axis='y', color=GRID, lw=0.6)
+        for sp in ('top', 'right'):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(colors=TEXT2, labelsize=8)
+        ax.legend(fontsize=7, frameon=False, loc='lower right')
+    axes[0][0].set_ylabel('value / profile mean (PD)', fontsize=8, color=TEXT2)
+    fig.text(0.01, -0.08, 'First seed per condition whose PD - healthy nu*m maximum is interior. Grey: PV+ density '
+             '(scaled to panel). m = per-cell beta loading (~ sqrt of per-spike normalised beta).', fontsize=7, color=TEXT2)
+    fig.savefig(os.path.join(HERE, 'fig_decomposition.png'), bbox_inches='tight')
+    plt.close(fig)
+    return out
+
+
 def write_table(tab):
-    show = ['raw_beta', 'nu_m', 'nu_m_ppc', 'rate', 'rate_PVP', 'rate_PVN', 'norm_beta', 'ppc', 'm', 'pvp_density',
+    show = ['raw_beta', 'raw_beta_lfp', 'raw_beta_lfp2', 'nu_m', 'nu_m_lfp', 'nu_m_ppc', 'rate', 'rate_PVP', 'rate_PVN', 'norm_beta', 'ppc', 'm', 'pvp_density',
             'pvp_frac', 'n_eff']
     t = tab[tab.measure.isin(show)].copy()
     t['k'] = t.cond.map(lambda c: cond_name(c)[0] if cond_name(c)[0] is not None else 99)
@@ -410,6 +480,9 @@ if __name__ == '__main__':
     json.dump({f'{c}|{s}|{m}': dict(mean=v[0].tolist(), sd=v[1].tolist(), n=v[2]) for (c, s, m), v in curves.items()},
               open(os.path.join(HERE, 'profiles_mean.json'), 'w'))
     make_figure(curves, profs)
+    dec = make_decomposition(profs)
+    json.dump(dec, open(os.path.join(HERE, 'decomposition.json'), 'w'), indent=1)
+    print('decomposition:', dec)
     write_table(tab)
     print(df[['cond', 'state', 'seed', 'config_name', 'n_cells', 'n_PVP', 'silent', 'below1', 'rate', 'rate_PVP', 'rate_PVN',
               'norm_beta_all', 'raw_beta_all', 'nu_m_PVP', 'nu_m_PVN']].round(4).to_string())
