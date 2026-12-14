@@ -23,5 +23,5 @@ LFP = lfp_contacts(rows=(('mid', 0.5), ('above', 2.0)))
 conditions = [cond(600, 'PD', 'pvalb', 'T3b', extra=LFP, tag='_lfp'),
               cond(600, 'PD', 'pvalb', 'T1', extra=LFP, tag='_lfp'),
               cond(600, 'healthy', 'pvalb', 'T1', extra=LFP, tag='_lfp')]
-# Memory: a 603-cell run with LFP holds ~3.5 GB, so run with --jobs 3 (4 jobs exceeded the 16 GB container limit).
+# Memory: a 603-cell run with LFP holds ~3.5 GB, so run with --jobs 2 (4 jobs exceeded the 16 GB container limit).
 # S1 at 1206 cells is in sweeps/sweetspot_s1206.py (run after this, --jobs 2).
