@@ -1,7 +1,7 @@
 # Sweet spot, reopened: does absolute beta peak where PV+ density is highest?
 
-**Status: S1 (603), S2, S3 and the S2/S3 ratio complete; T3b (replaces S4), the S2 LFP rerun and exact S1 at 1206
-cells running. S4 (T3) stopped and not interpreted; S5 skipped (see below).** 3 seeds, 3 s, single wiring.
+**Status: S1 (603), S2, S3, the S2/S3 ratio, T3b (replaces S4) and the S2 LFP rerun complete; exact S1 at 1206 cells
+running. S4 (T3) stopped and not interpreted; S5 skipped (see below).** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -25,7 +25,21 @@ coordinates and relative to the PV+ density peak of the same condition.
 - **(c) With the measured Pvalb placement, composition alone does not place the maximum in the 0.55-0.85 window.**
   The tilt is +-6% around 1, too weak to move the geometric maximum (0.50) off-centre. Only the skew-normal
   placement (a +-10% tilt) pulls it to 0.65.
-- **(d) Cortical beta topography (T3b):** *running.*
+- **(d) Motor-territory cortical beta on the GPe's common phase (T3b) does not create a dorsal sweet spot; it carves a
+  null in the middle.** Cortical excitation that peaks when GPe inhibition peaks pushes STN the opposite way. Dorsal
+  cells (strong cortical beta) lock about 140 deg away from ventral cells (GPe-dominated). Locking collapses where the
+  two drives balance, at 0.55 in every seed. Spike raw beta (PD - healthy) has an interior *minimum* there (10-12% of
+  its maximum) and maxima at both ends. Population raw beta falls tenfold (9-10 vs 96-104 Hz^2). T3b / S2 is below 1
+  everywhere (0.08-0.90). The monopolar LFP proxy shows the opposite: it *rises* about 2.7x and peaks at 0.80, because
+  the LFP follows the beta-modulated synaptic current, not output synchrony. This hangs on one assumption, the
+  cortical phase relative to GPe ("same common phase" taken literally as 0 deg). The 180 deg alternative is switchable
+  (`ctx_motor_beta['phase_deg']`) but has not been run.
+- **(e) Bipolar LFP (proxy): beta is largest where the field changes, not where it is largest.** Bipolar referencing
+  cancels 80-88% of the monopolar beta (99% between interior pairs in S2). The bipolar maximum sits at the boundary
+  pairs (0.95, then 0.15), where the field falls off at the edge of the cell population. The dorsal boundary wins
+  because the PV+ tilt makes the dorsal field stronger. Inside the nucleus the bipolar maximum is not at the
+  monopolar or spike maximum. In T3b it sits at 0.55-0.65, on the phase-reversal zone, and the bipolar signal
+  vanishes at 0.75, right at the monopolar peak. Details in the LFP section below.
 
 
 ## Measures (`analyze_sweetspot.py`)
@@ -216,7 +230,72 @@ The modulation is applied by exact Poisson thinning, so the mean rate per cell i
 per cell). The healthy cortex is unchanged, so healthy T3b is the same configuration as healthy S2, and T3b's
 PD - healthy difference uses the healthy runs of the S2 LFP rerun (same seeds).
 
-*Running* (603 cells, measured Pvalb, 3 seeds, LFP recorded).
+**Result** (603 cells, measured Pvalb, 3 seeds; no silent cells or cells below 1 Hz in any run; phase check OK in all
+three). PD - healthy uses the healthy S2-LFP runs of the same seed.
+
+| measure (PD - healthy unless stated) | S2-LFP (T1) | T3b |
+|---|---|---|
+| spike raw beta: maximum (seeds) | 0.50 interior (0.50, 0.55, 0.50) | 0.95 edge (0.95, 0.95, 0.05): U-shaped |
+| spike raw beta: interior minimum | - | 0.55 in every seed, 10-12% of the maximum |
+| population raw beta, PD (Hz^2) | 96-104 | 9.0-10.5 |
+| PD mean rate (Hz) | 24.5-24.8 | 23.2-23.4 |
+| PPC to the GPe phase, PD | 0.16-0.18 | 0.10-0.11 |
+| spike locking angle to the GPe phase, PD, seed 1 | -115 deg at every position | -118 deg ventral (0-0.4), +100 deg dorsal (0.6-1); \|R\| 0.39 -> 0.13 at 0.5-0.6 |
+| T3b / S2 raw-beta ratio (seed-matched) | - | 0.08 (at 0.55) to 0.90 (at the ends); below 1 everywhere |
+| monopolar LFP beta maximum, row above slab | 0.70 | 0.80 |
+
+Reading. The mean cortical depth (0.2) is the earlier PD value, but it is concentrated dorsally (up to 0.44). There it
+is strong enough to take over the cells' beta phase from the GPe. Because the cortical excitation peaks at the GPe
+inhibition peak (0 deg), the cortical and GPe drives oppose each other. They cancel where their effective depths
+match, at 0.55, and the dorsal and ventral halves end up near antiphase. So the population output loses about 90% of
+its beta while each end stays as locked as before. ν·m is not meaningful here (dorsal cells correlate negatively with
+the population mean, so m < 0). The T3b / S2 ratio has no interior maximum: it has an interior *minimum*. T3b
+therefore does not move the spike-beta maximum into 0.55-0.85. Whether a 180 deg cortical phase (cortex in phase with
+STN, i.e. at the GPe trough) would add to the GPe beta dorsally instead of cancelling it is the open question. That
+needs one more run set; the switch is in place and has not been run.
+
+## LFP proxy - where the bipolar beta sits (`lfp_analysis.py`, `lfp.md`, `fig_lfp.png`)
+
+**LFP PROXY.** NetPyNE `recordLFP` (line-source approximation; `src/lfp_compat.py` makes NetPyNE 1.1.1 run under
+NEURON 9, with the same formula). recordLFP was fast enough (about 7% slower), so the cruder summed-current fallback
+was not needed. Positions are a 2-D abstraction (axis = (x + y)/2) and dendritic orientation is not anatomical. Two
+rows of 11 contacts each lie along the diagonal at axis 0, 0.1, ..., 1. The 'mid' row is in the slab (z = 50 um) and
+is noisy where a single cell sits close to a contact. The 'above' row is 200 um above the slab's base, smoother, and
+closer to a macroelectrode. Beta = 15-30 Hz Welch power from 500 ms. Bipolar = adjacent difference, assigned to the
+midpoint (Horn et al. 2017). The end contacts (0 and 1) lie at the corners, just outside the cell population.
+
+| condition | signal (PD - healthy) | row | maximum (seeds) | max excluding the end pairs (its height / max) |
+|---|---|---|---|---|
+| S2 | spike raw beta | - | 0.50 (0.50, 0.55, 0.50) | - |
+| S2 | monopolar | above | 0.70 (0.70, 0.70, 0.70) | - |
+| S2 | bipolar | above | **0.95 edge** (0.15, 0.95, 0.95) | 0.15 (0.92); interior pairs 0.35-0.75 at 3-9% of max |
+| T3b | spike raw beta | - | 0.95 edge; interior minimum 0.55 | - |
+| T3b | monopolar | above | 0.80 (0.80, 0.80, 0.80) | - |
+| T3b | bipolar | above | **0.95 edge** (0.95, 0.95, 0.95) | 0.55 (0.62); zero at 0.75 |
+| T3b | bipolar | mid | 0.95 edge | 0.65 (0.46) |
+
+| condition | row | bipolar/monopolar beta (PD) | cancellation 1 - P_bip/(P_k + P_k+1), mean over pairs | interior pairs |
+|---|---|---|---|---|
+| S2 | mid / above | 0.22 / 0.09 | 0.81 / 0.88 | 0.91-0.96 / 0.95-0.99 |
+| T3b | mid / above | 0.24 / 0.16 | 0.80 / 0.87 | 0.82-0.99 / 0.83-1.00 |
+
+Plainly:
+- **Where the bipolar maximum sits.** It sits at the dorsal boundary pair (0.9-1.0, plotted at 0.95) in both conditions,
+  with the ventral boundary pair (0.15) close behind in S2 (0.92 of the maximum). Inside the nucleus, bipolar beta is
+  small in S2 and peaks at 0.55-0.65 in T3b.
+- **Does it differ from the spike-beta maximum?** Yes, in both conditions. In S2 the spike maximum is at 0.50 and the
+  monopolar at 0.70, but bipolar beta there is near its minimum (3-9% of its maximum). In T3b the spike profile is
+  U-shaped with a minimum at 0.55. The monopolar maximum is at 0.80, and bipolar beta is zero at 0.75.
+- **How much bipolar referencing cancels.** 80-88% of the monopolar beta on average over pairs, and 95-99% between
+  interior pairs in S2, where the beta field has the same phase and almost the same amplitude at neighbouring contacts.
+  The boundary pairs keep the most (cancellation 0.3-0.5 mid row, 0.35-0.8 above).
+- **Why.** A bipolar pair measures the *difference* between neighbouring contacts. It is largest where the beta field's
+  amplitude falls off steeply (the edge of the cell population) or where its phase reverses (T3b, 0.55-0.65). It is
+  smallest where the field is strongest and flat (the monopolar peak). In this proxy, the bipolar "sweet spot" marks
+  the gradient of the beta field, not its source. With measured Pvalb, the dorsal boundary wins only because the PV+
+  tilt makes the field there slightly stronger. The match criterion (an interior maximum at 0.55-0.85) is met by
+  neither bipolar profile. A boundary maximum is what the proxy predicts. That it resembles the clinical dorsolateral
+  border sweet spot is suggestive at most, given the 2-D geometry.
 
 ## S5 - cell-density gradient: skipped
 
@@ -226,8 +305,9 @@ switch (`cfg.cell_density`, 12 bin weights, same N; default None = unchanged) st
 
 ## Files
 
-- Specs: `sweeps/sweetspot_common.py`, `sweeps/sweetspot.py` (S1-S3), `sweeps/sweetspot_lfp.py` (T3b, S2 LFP rerun,
-  S1 at 1206). Switches: `cfg.ctx_motor_beta` (T3b), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
+- Specs: `sweeps/sweetspot_common.py`, `sweeps/sweetspot.py` (S1-S3), `sweeps/sweetspot_lfp.py` (T3b, S2 LFP rerun),
+  `sweeps/sweetspot_s1206.py` (S1 at 1206), chained by `sweeps/sweetspot_chain.sh` (LFP runs at 2 jobs: about 4.8 GB each;
+  three at once stalled into NEURON's nrn_timeout, and a same-seed rerun was clean). Switches: `cfg.ctx_motor_beta` (T3b), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
   NEURON 9), `cfg.cell_density` (unused). Config `F3b_T3` kept for the record (stopped runs).
 - Analysis: `analyze_sweetspot.py`. Outputs: `per_run.csv`, `peaks.csv`, `table_sweetspot.md` (measure x condition x
   maximum), `profiles_mean.json`, `fig_sweetspot.png`, `fig_decomposition.png`, `decomposition.json`.

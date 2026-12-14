@@ -22,5 +22,21 @@
   "x_max_rate": 0.45,
   "x_max_m": 0.45,
   "x_max_nu_m": 0.45
+ },
+ {
+  "cond": "N600_pvalb_T1_lfp",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.65,
+  "x_max_m": 0.35,
+  "x_max_nu_m": 0.5
+ },
+ {
+  "cond": "N600_pvalb_T3b_lfp",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.8,
+  "x_max_m": 0.15,
+  "x_max_nu_m": 0.2
  }
 ]

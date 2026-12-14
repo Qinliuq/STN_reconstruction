@@ -75,7 +75,10 @@ def peak(P, xs):
     i = int(np.argmax(m))
     xm = float(xs[i])
     edge = i in (0, len(xs) - 1)
+    j = 1 + int(np.argmax(m[1:-1]))  # maximum excluding the two end positions (boundary contacts / pairs)
     return dict(x_max=xm, x_rel_pv=round(xm - X_PV, 3), where='edge' if edge else 'interior',
+                x_max_interior=float(xs[j]), seed_argmax_interior=[float(xs[1 + int(np.argmax(p[1:-1]))]) for p in P],
+                interior_over_max=float(m[j] / m[i]),
                 seed_argmax=[float(xs[int(np.argmax(p))]) for p in P],
                 max_over_mean=float(m[i] / m.mean()), dorsal_over_ventral=float(m[-1] / m[0]) if m[0] else np.nan)
 
@@ -128,8 +131,9 @@ def write_md(S):
          'LFP PROXY: NetPyNE line-source LFP of a 2-D model; dendrites not anatomically oriented. Contacts at 0.1 '
          'spacing; bipolar = adjacent difference at the midpoint. PV+ density peak 0.70 (measured Pvalb). '
          'Spike raw beta = 13-30 Hz pairwise cross-power, kernel sigma 0.12, same runs.', '',
-         '| condition | signal | row | max (model x) | rel. PV+ peak | seed maxima | max/mean | dorsal/ventral |',
-         '|---|---|---|---|---|---|---|---|']
+         '| condition | signal | row | max (model x) | rel. PV+ peak | seed maxima | max/mean | dorsal/ventral | '
+         'max excl. end positions (seeds) | its height / overall max |',
+         '|---|---|---|---|---|---|---|---|---|---|']
     for name, s in S.items():
         rows = [('spike raw beta, PD - healthy', '-', s.get('spike_raw_beta_PD_minus_healthy'))]
         for row in ('mid', 'above'):
@@ -140,7 +144,8 @@ def write_md(S):
             if p:
                 L.append(f"| {name} | {sig} | {row} | {p['x_max']:.2f} ({p['where']}) | {p['x_rel_pv']:+.2f} | "
                          f"{', '.join(f'{x:.2f}' for x in p['seed_argmax'])} | {p['max_over_mean']:.2f} | "
-                         f"{p['dorsal_over_ventral']:.2f} |")
+                         f"{p['dorsal_over_ventral']:.2f} | {p['x_max_interior']:.2f} "
+                         f"({', '.join(f'{x:.2f}' for x in p['seed_argmax_interior'])}) | {p['interior_over_max']:.2f} |")
     L += ['', '| condition | row | bipolar/monopolar beta (PD, mean) | cancellation 1 - P_bip/(P_k + P_k+1), PD mean |',
           '|---|---|---|---|']
     for name, s in S.items():

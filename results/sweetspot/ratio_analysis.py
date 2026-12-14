@@ -103,7 +103,7 @@ def make_fig(curves):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    pal = ['#257de0', '#f47230', '#00b894']
+    pal = ['#257de0', '#f47230', '#00b894', '#8e44ad']
     fig, ax = plt.subplots(figsize=(7, 4.2))
     top = 0
     for k, (name, (m, sd, mr, pv, x_pv)) in enumerate(curves.items()):
