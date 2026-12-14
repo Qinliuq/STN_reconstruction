@@ -1,7 +1,7 @@
 # Sweet spot, reopened: does absolute beta peak where PV+ density is highest?
 
-**Status: S1 (603), S2, S3, the S2/S3 ratio, T3b (replaces S4) and the S2 LFP rerun complete; exact S1 at 1206 cells
-running. S4 (T3) stopped and not interpreted; S5 skipped (see below).** 3 seeds, 3 s, single wiring.
+**Status: complete. S1 (603 and 1206 cells, exact), S2, S3, the S2/S3 ratio, T3b (replaces S4) and the S2 LFP rerun.
+S4 (T3) stopped and not interpreted; S5 skipped (see below).** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -24,7 +24,8 @@ coordinates and relative to the PV+ density peak of the same condition.
   1.25 vs 1.24). The ratio plateaus where PV+ *fraction* is highest (0.80-0.95), not at the PV+ *density* peak (0.70).
 - **(c) With the measured Pvalb placement, composition alone does not place the maximum in the 0.55-0.85 window.**
   The tilt is +-6% around 1, too weak to move the geometric maximum (0.50) off-centre. Only the skew-normal
-  placement (a +-10% tilt) pulls it to 0.65.
+  placement (a +-10% tilt) pulls it into the window: to 0.65 at 603 cells, and to 0.70 at 1206 cells. At 1206 cells
+  the total-density hump itself sits at 0.55 rather than 0.40, so geometry and tilt both help there.
 - **(d) Motor-territory cortical beta on the GPe's common phase (T3b) does not create a dorsal sweet spot; it carves a
   null in the middle.** Cortical excitation that peaks when GPe inhibition peaks pushes STN the opposite way. Dorsal
   cells (strong cortical beta) lock about 140 deg away from ventral cells (GPe-dominated). Locking collapses where the
@@ -103,21 +104,41 @@ taper (0.3/0.7/1/.../0.7/0.3) pulls the density peak inward.
 
 ### Prediction check (endpoint ratios, dorsal 0.95 / ventral 0.05)
 
-| measure | predicted (from 1206-cell endpoints) | 1206 cells, stored profiles (approx.) | 603 cells, exact |
-|---|---|---|---|
-| rate | 1.29 | 1.26 | 1.21 |
-| nu*m | 1.14 | 1.15 (nu x sqrt beta) | 1.10 |
-| raw beta | 1.31 | 1.31 (nu^2 x beta) | 1.22 |
-| per-spike m | 0.89 | 0.91 (sqrt beta) | 0.93 |
+| measure | predicted (from 1206-cell endpoints) | 1206 cells, stored profiles (approx.) | 1206 cells, exact | 603 cells, exact |
+|---|---|---|---|---|
+| rate (PD) | 1.29 | 1.26 | 1.26 | 1.21 |
+| nu*m (PD) | 1.14 | 1.15 (nu x sqrt beta) | 1.12 | 1.10 |
+| raw beta (PD - healthy) | 1.31 | 1.31 (nu^2 x beta) | 1.25 | 1.22 |
+| per-spike m (PD) | 0.89 | 0.91 (sqrt beta) | 0.91 | 0.93 |
 
 The prediction holds in direction and roughly in size. **But the endpoint ratio hides the shape.** Every absolute
 measure is non-monotonic, with its maximum in the interior (0.65-0.70) and the dorsal end below it.
 
 ### 1206 cells
 
-*Exact reanalysis pending (reruns queued after S4).* The preview from the committed profiles (`s1_approx_from_profiles.csv`,
-nu x sqrt(beta) and nu^2 x beta, which ignore the PV+/PV- rate mix inside a window) gives the same picture: PD - healthy
-maximum at 0.70 (= the PV+ density peak), seeds 0.65/0.65/0.75, dorsal end at 0.92-0.95 of the maximum.
+**Exact, from spikes** (`sweeps/sweetspot_s1206.py`, the scale-up specs re-simulated; 1206 cells in every run).
+No silent cells, no cells below 1 Hz, no depolarisation block. Mean rate is 12.5-12.7 Hz healthy and 24.4-24.7 Hz PD;
+population raw beta in PD is 99-102 Hz^2. Geometry: PV+ density peaks at 0.70 (as at 603) and PV+ fraction at 0.95.
+**Total cell density peaks at 0.55** (0.40 at 603). The two sizes place cells with different bin counts, so the
+geometric hump of (a) sits further dorsal here. No n_eff < 8 flags except the PV+-only profiles at x <= 0.25.
+
+| measure | state | max (model x) | rel. PV+ peak | max/mean | dorsal end/max | seed maxima | interior? | match |
+|---|---|---|---|---|---|---|---|---|
+| **raw beta** | PD - healthy | **0.70** | 0.00 | 1.12 | 0.91 | 0.65, 0.65, 0.75 | interior, consistent | **yes** |
+| nu*m | PD - healthy | 0.70 | 0.00 | 1.06 | 0.96 | 0.65, 0.65, 0.75 | interior, consistent | yes |
+| nu x 2 sqrt(PPC) | PD | 0.65 | -0.05 | 1.06 | 0.96 | 0.65, 0.65, 0.70 | interior, consistent | yes |
+| raw beta, LFP-like (x density) | PD - healthy | 0.60 | -0.10 | 1.33 | 0.38 | 0.60, 0.60, 0.65 | interior, consistent | yes |
+| raw beta x density^2 | PD - healthy | 0.60 | -0.10 | 1.53 | 0.15 | 0.60, 0.60, 0.60 | interior, consistent | yes |
+| rate | PD | 0.75 | +0.05 | 1.11 | 0.99 | 0.80, 0.75, 0.75 | interior, consistent | - |
+| per-spike normalised beta / m / PPC | PD | 0.30 | -0.40 | 1.05-1.10 | 0.80-0.89 | 0.30 x3 (PPC 0.25, 0.30, 0.30) | interior, consistent | no |
+
+**Reading (1206 cells).** The preview from the stored profiles is confirmed exactly: PD - healthy raw beta peaks at 0.70,
+at the PV+ density peak, in 3/3 seeds. The dorsal end is 9% below the maximum. Compared with 603 cells, the maximum
+moves 0.05 dorsal and is slightly sharper (max/mean 1.12 vs 1.10). The decomposition is unchanged: rate peaks at 0.75
+and per-spike modulation at 0.30, and the absolute maximum sits between them. The skew-normal placement meets the match
+criterion at both sizes. The deciding control is still S2: with the measured Pvalb placement at 603 cells, it does not.
+There is no 1206-cell uniform or Pvalb control, so how much of the 0.05 shift is the denser geometry (density hump at
+0.55) and how much is the steeper rate tilt (dorsal/ventral 1.26 vs 1.21) is not separated.
 
 ## S2 - measured Pvalb placement (the deciding control)
 
@@ -309,7 +330,8 @@ switch (`cfg.cell_density`, 12 bin weights, same N; default None = unchanged) st
   `sweeps/sweetspot_s1206.py` (S1 at 1206), chained by `sweeps/sweetspot_chain.sh` (LFP runs at 2 jobs: about 4.8 GB each;
   three at once stalled into NEURON's nrn_timeout, and a same-seed rerun was clean). Switches: `cfg.ctx_motor_beta` (T3b), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
   NEURON 9), `cfg.cell_density` (unused). Config `F3b_T3` kept for the record (stopped runs).
-- Analysis: `analyze_sweetspot.py`. Outputs: `per_run.csv`, `peaks.csv`, `table_sweetspot.md` (measure x condition x
+- Analysis: `analyze_sweetspot.py` (table writer fixed: the interior/edge column previously printed a pandas method
+  instead of the value; earlier committed `table_sweetspot.md` versions were affected in that one column only). Outputs: `per_run.csv`, `peaks.csv`, `table_sweetspot.md` (measure x condition x
   maximum), `profiles_mean.json`, `fig_sweetspot.png`, `fig_decomposition.png`, `decomposition.json`.
 - `ratio_analysis.py` -> `ratios.md`, `ratios.json`, `fig_ratio.png`; `lfp_analysis.py` -> `lfp.md`, `lfp.json`,
   `fig_lfp.png`.

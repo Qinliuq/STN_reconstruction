@@ -336,9 +336,12 @@ def make_figure(curves, profs):
                                        ('nu_m', 'PD - healthy absolute modulated output nu*m')]):
         ax = fig.add_subplot(gs[0, j * half:(j + 1) * half])
         style(ax)
+        # T3b has its own small multiples: its U-shaped raw beta would squash the overlay, and its nu*m is not
+        # meaningful (dorsal cells lock near antiphase to the population, so m < 0 there)
+        ov = [c for c in conds if 'T3b' not in c]
         # PV+ density of the two non-flat placements, scaled to the panel (no axis): background only
         rng = [np.nanmax(np.abs(curves[(c, 'PD-healthy', meas)][0] / np.nanmean(curves[(c, 'PD-healthy', meas)][0]) - 1))
-               for c in conds]
+               for c in ov]
         span = max(0.15, 1.15 * max(rng))
         lo, hi = 1 - span, 1 + span
         for c, lab in (('N600_skew_T1', 'skew-normal'), ('N600_pvalb_T1', 'Pvalb')):
@@ -346,9 +349,7 @@ def make_figure(curves, profs):
                 d = pvd[c] / pvd[c].max()
                 ax.fill_between(POS, lo, lo + d * (hi - lo) * 0.9, color='#bdbdbd' if lab == 'Pvalb' else '#dcdcdc',
                                 alpha=0.55, lw=0, zorder=1)
-                ax.annotate(f'PV+ density, {lab}', (POS[int(np.argmax(d))], lo + 0.9 * (hi - lo) * 0.98), ha='center',
-                            fontsize=7, color=TEXT2)
-        for c in conds:
+        for c in ov:
             k, name = cond_name(c)
             m, sd, n = curves[(c, 'PD-healthy', meas)]
             mu = np.nanmean(m)
@@ -357,7 +358,8 @@ def make_figure(curves, profs):
             ax.plot(POS[i], m[i] / mu, 'o', ms=6, color=COLORS[k], mec='white', mew=1.5, zorder=4)
         ax.set_ylim(lo, hi)
         ax.set_xlim(0, 1)
-        ax.set_title(title + '\n(each profile / its own mean; dot = maximum; dashed lines = target 0.55-0.85)',
+        ax.set_title(title + '\neach profile / its own mean; dot = maximum; dashed = target 0.55-0.85\n'
+                     'grey: PV+ density (light skew-normal, dark Pvalb); T3b shown only below',
                      fontsize=9, color=TEXT, loc='left')
         ax.set_xlabel('model axis (x = 1 labelled dorsolateral: assumption, Jeon 2022)', fontsize=8, color=TEXT2)
         ax.set_ylabel('value / profile mean', fontsize=8, color=TEXT2)
@@ -383,6 +385,9 @@ def make_figure(curves, profs):
                 ax.set_ylabel(('raw beta, Hz$^2$' if meas == 'raw_beta' else 'nu*m') + '\n(PD - healthy)', fontsize=8,
                               color=TEXT2)
             ax.text(0.02, 0.97, f'max {POS[ia]:.2f}', transform=ax.transAxes, fontsize=7, color=TEXT, va='top')
+            if meas == 'nu_m' and 'T3b' in c:
+                ax.text(0.98, 0.97, 'not meaningful:\nm < 0 where cells lock\nantiphase to the population',
+                        transform=ax.transAxes, fontsize=6.5, color=TEXT2, va='top', ha='right')
     fig.text(0.01, 0.005, 'Grey fill in the small multiples: PV+ density of that condition (kernel 0.12), scaled to the '
              'panel; band: +-1 sd over 3 seeds. F3b, GPe->STN PD scale x1.0, nothing retuned.', fontsize=7, color=TEXT2)
     fig.savefig(os.path.join(HERE, 'fig_sweetspot.png'), bbox_inches='tight')
@@ -461,7 +466,7 @@ def write_table(tab):
          'interior/edge | seed maxima | seeds consistent | match 0.55-0.85 | n_eff<8 at |', '|' + '---|' * 12]
     for _, r in t.iterrows():
         L.append(f"| {r.measure} | {r.state} | {r.condition} | {r.x_max:.2f} | {r.x_rel_pv:+.2f} | {r.max_over_mean:.3f} | "
-                 f"{r.end_over_max:.3f} | {r.where} | {', '.join(f'{v:.2f}' for v in r.seed_argmax)} | "
+                 f"{r.end_over_max:.3f} | {r['where']} | {', '.join(f'{v:.2f}' for v in r.seed_argmax)} | "
                  f"{'yes' if r.seeds_consistent else 'no'} | {'yes' if r.match else 'no'} | "
                  f"{', '.join(f'{v:.2f}' for v in r.flagged_positions) or '-'} |")
     open(os.path.join(HERE, 'table_sweetspot.md'), 'w').write('\n'.join(L) + '\n')
