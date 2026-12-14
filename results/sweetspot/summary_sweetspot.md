@@ -1,6 +1,6 @@
 # Sweet spot, reopened: does absolute beta peak where PV+ density is highest?
 
-**Status: in progress (S1 at 603 cells and S2 complete; S3, S4 and S1 at 1206 cells running).** 3 seeds, 3 s, single wiring.
+**Status: paused at a stop condition (S1 at 603 cells, S2 and S3 complete; S4 healthy run seed 2 has 11 silent cells, see S4).** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -126,11 +126,53 @@ of 3.4 (skew-normal 13.4).
 
 ## S3 - uniform PV+
 
-*Queued.*
+`pvp_placement='uniform'`, 20% PV+, 600 cells, F3b, T1, 3 seeds. No silent cells, none below 1 Hz, no crashes.
+With uniform placement, PV+ density simply follows total cell density, which peaks at **0.45** (that is the "PV+ peak"
+used for the relative column). PV+ fraction is flat (max/mean 1.04).
+
+| measure | state | max (model x) | rel. PV+ peak | max/mean | dorsal end/max | dorsal/ventral | seed maxima | match |
+|---|---|---|---|---|---|---|---|---|
+| **raw beta** | PD - healthy | **0.50** | +0.05 | 1.08 | 0.97 | **0.97** | 0.45, 0.50, 0.45 | no |
+| nu*m | PD - healthy | 0.45 | 0.00 | 1.04 | 0.98 | 0.98 | 0.45, 0.50, 0.45 | no |
+| raw beta, LFP-like (x density) | PD - healthy | 0.45 | 0.00 | 1.31 | 0.34 | 0.95 | 0.45, 0.50, 0.45 | no |
+| rate | PD | 0.50 | +0.05 | 1.03 | 0.92 | 0.98 | 0.45, 0.50, 0.50 | - |
+| per-spike m | PD | 0.50 | +0.05 | 1.01 | 0.99 | 1.01 | 0.45, 0.55, 0.95 (inconsistent) | - |
+
+Side by side (raw beta, PD - healthy, per-cell average):
+
+| placement | max (model x) | rel. PV+ density peak | dorsal/ventral | rate dorsal/ventral (PD) |
+|---|---|---|---|---|
+| S1 skew-normal | 0.65 | -0.05 | 1.22 | 1.21 |
+| S2 measured Pvalb | 0.50 | -0.20 | 1.11 | 1.11 |
+| S3 uniform | 0.50 | +0.05 | 0.97 | 0.98 |
+
+**Reading S3, plainly:**
+
+- **A mid-axis maximum does not need PV+ at all.** With PV+ spread uniformly, absolute beta still has a shallow,
+  seed-consistent interior maximum at 0.45-0.50. It is geometric: cells near the middle of the axis have more
+  neighbours (and fire ~3% faster) than cells at the tapered ends, and total density peaks at 0.40-0.45.
+- **What PV+ adds is the dorsal/ventral asymmetry, not the hump.** Dorsal/ventral raw beta goes 0.97 (uniform) ->
+  1.11 (Pvalb) -> 1.22 (skew-normal), tracking the rate asymmetry almost one to one (0.98 -> 1.11 -> 1.21). This is the
+  ν-weighting the hypothesis predicts.
+- **The S2 maximum (0.50) is at the same place as the uniform-control maximum (0.50).** Under the measured Pvalb
+  profile, PV+ makes the dorsal side stronger but is not strong enough to move the maximum off the geometric centre.
+  Only the skew-normal placement pulls it to 0.65, inside the 0.55-0.85 window.
 
 ## S4 - T3 hyperdirect topography
 
-*Queued.*
+**Stopped at a stop condition (silent cells).** The first finished S4 run, healthy, Pvalb, T3, seed 2, has
+**11 silent cells and 60 below 1 Hz**, all PV-, all at axis < 0.5. Mean rate rose from 12.5 Hz (T1) to 21.1 Hz.
+T3 scales the cortical rate by 0.55-1.82 (mean 1), and the STN response is strongly convex in drive:
+
+| axis bin | 0.0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mean rate (Hz) | 1.6 | 1.9 | 2.0 | 2.3 | 3.7 | 14.7 | 33.3 | 51.9 | 58.8 | 60.2 |
+| silent | 1 | 4 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
+
+The dorsal cells fire at up to 77 Hz and are not blocked (no high-drive cell is silent), so this looks like ventral
+under-drive, not depolarisation block. Per the brief, nothing has been retuned and S4 is not interpreted. The healthy
+state under T3 is far from the 12.5 Hz calibration, so a PD - healthy difference would be dominated by the rate
+redistribution itself.
 
 ## S5 - cell-density gradient
 
