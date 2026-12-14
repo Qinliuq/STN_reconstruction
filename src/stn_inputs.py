@@ -196,7 +196,9 @@ def motor_beta_setup(cfg, axis, nSTN):
     MOTOR_BETA_SCHEDULE.clear()
     MOTOR_BETA_SCHEDULE['episodes'] = episodes
     # bin k of the arrival generator (left edge k * ctx_dt) uses the GPe's phase at step k (time k * gpe_dt)
-    theta = 2 * np.pi * fb * np.arange(nSteps) * cfg.gpe_dt + phi
+    # spec['phase_deg'] (default 0): cortical phase relative to the GPe rate oscillation. At 0 the cortical excitation
+    # peaks when the GPe inhibition peaks (the literal 'same common phase'); 180 puts it at the GPe trough.
+    theta = 2 * np.pi * fb * np.arange(nSteps) * cfg.gpe_dt + phi + np.deg2rad(spec.get('phase_deg', 0.0))
     osc = (inB * np.cos(theta)).astype(np.float64)
 
     def mod(ids, t_ms):
@@ -205,7 +207,7 @@ def motor_beta_setup(cfg, axis, nSTN):
     CTX_SIGNALS['ctx_motor_beta_depth'] = d.astype(np.float32)
     CTX_SIGNALS['ctx_motor_beta_osc'] = osc.astype(np.float32)
     print(f"  T3b motor cortical beta: D = {spec['depth_mean'] / tm.mean():.3f} x T_motor (cell mean {d.mean():.3f}, "
-          f"range {d.min():.3f}-{d.max():.3f}), f = {fb} Hz on the GPe common phase, {len(episodes)} phase segments "
+          f"range {d.min():.3f}-{d.max():.3f}), f = {fb} Hz on the GPe common phase + {spec.get('phase_deg', 0.0):g} deg, {len(episodes)} phase segments "
           f"(in beta {inB.mean() * 100:.0f}% of the time)")
     return d, mod, 1.0 + d.max()
 
