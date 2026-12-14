@@ -6,15 +6,16 @@ kernel and positions as every earlier profile (network_metrics.PROFILE_*). n_eff
 entering a measure (all cells, or one type); any position with n_eff < 8 is flagged.
 
 Measures (per position x, weights w_i = exp(-(a_i - x)^2 / 2 sigma^2)):
-  raw_beta    weighted mean pairwise beta (13-30 Hz) cross-power of the RAW 1 ms count trains X_i (not rate-normalised;
-              units spikes^2/ms^2/Hz x Hz summed over the band, Welch nperseg 512). Exact all-pairs estimator: power of the
+  raw_beta    weighted mean pairwise beta (13-30 Hz) cross-power of the RAW 1 ms trains X_i in Hz (not rate-normalised;
+              Welch nperseg 512, summed over the band bins; Hz^2). Exact all-pairs estimator: power of the
               weighted sum minus the weighted auto terms, divided by the pair weight (as norm_beta). For two cells with
               rates nu_i, nu_j and normalised cross-power c_ij, raw = nu_i nu_j c_ij, so raw ~ nu^2 x norm_beta locally.
   norm_beta   the same on rate-normalised trains Y_i = X_i / mean(X_i) (per-spike; identical to the scale-up profile).
   m           per-cell beta modulation loading: c_i = beta cross-power of Y_i with the leave-one-out mean of all other
               cells' Y; m_i = c_i / sqrt(B), B = all-pairs mean norm_beta of the run. Under one common beta source with
               cell loadings m_i (c_ij = m_i m_j) this gives c_i = m_i mean(m) and B = mean(m)^2, so m_i is the loading and
-              the local mean of m_i m_j is norm_beta: m ~ sqrt(norm_beta). Undefined (NaN) if B <= 0.
+              the local mean of m_i m_j is norm_beta: m ~ sqrt(norm_beta). If B <= 0 (no network-shared beta; can
+              happen in healthy runs) m = 0 by definition (flag m_set_zero in per_run.csv).
   nu_m        absolute modulated output: per-cell nu_i x m_i, kernel-averaged (Hz x sqrt(normalised beta power)).
   nu_m_ppc    PD only: nu_i x 2 sqrt(max(PPC_i, 0)) (PPC_1 to the imposed GPe beta phase; for nu(phi) = nu (1 + m cos phi),
               the spike vector strength is m/2 and PPC ~ (m/2)^2). Cross-check of nu_m.
@@ -106,6 +107,7 @@ def analyse_run(path):
     def bandp(x):
         f, P = welch(x - x.mean(-1, keepdims=True), fs=1000, nperseg=nper, axis=-1)
         return P[..., (f >= BETA[0]) & (f <= BETA[1])].sum(-1)
+    X *= 1000.0  # spikes per 1 ms bin -> Hz, so raw_beta is in Hz^2
     autoX, autoY = bandp(X), bandp(Y)
 
     def pair_mean(Z, auto, w):
@@ -123,11 +125,12 @@ def analyse_run(path):
         f, C = csd(Y[I] - Y[I].mean(1, keepdims=True), (S - S.mean())[None, :], fs=1000, nperseg=nper, axis=-1)
         cr = C[:, (f >= BETA[0]) & (f <= BETA[1])].real.sum(1)
         c[I] = (cr - autoY[I]) / (len(ia) - 1)
-    m = c / np.sqrt(B) if B > 0 else np.full(nC, np.nan)
+    # B <= 0 (no beta shared across the network, healthy runs): no common beta source, m = 0 by definition
+    m = c / np.sqrt(B) if B > 0 else np.zeros(nC)
     m[~act] = 0.0
     out = dict(n_cells=nC, n_PVP=int(nP), silent=int((rate == 0).sum()), below1=int((rate < 1).sum()),
                rate=float(rate.mean()), rate_PVP=float(rate[isP].mean()), rate_PVN=float(rate[~isP].mean()),
-               norm_beta_all=B, raw_beta_all=pair_mean(X, autoX, act.astype(float)),
+               norm_beta_all=B, m_set_zero=bool(B <= 0), raw_beta_all=pair_mean(X, autoX, act.astype(float)),
                m_PVP=float(np.nanmean(m[isP])), m_PVN=float(np.nanmean(m[~isP])),
                nu_m_PVP=float(np.nanmean((rate * m)[isP])), nu_m_PVN=float(np.nanmean((rate * m)[~isP])))
     W = kern(axis, POS)
