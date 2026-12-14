@@ -4,7 +4,7 @@
 #            on the GPe common phase (cfg.ctx_motor_beta). Healthy T3b == healthy T1 by construction, so the T3b
 #            PD - healthy difference uses the healthy runs of the S2 LFP rerun below (same configuration).
 #   S2-LFP   S2 (measured Pvalb, T1) rerun, PD + healthy, with the LFP proxy recorded.
-#   S1-1206  exact S1 at 1206 cells (skew placement, T1; no LFP), replaces the profile approximation.
+#   S1-1206  moved to sweeps/sweetspot_s1206.py.
 # LFP proxy: NetPyNE recordLFP (line-source; src/lfp_compat.py for NEURON 9), 11 contacts on the model axis at 0.1
 # spacing (diagonal x = y = f * 850 um) in two rows: 'mid' (z = 50 um, mid-slab: the specified row) and 'above'
 # (z = 200 um, 100 um above the cell slab: sensitivity to single-cell proximity). recordStep 0.25 ms.
@@ -22,5 +22,6 @@ outdir = 'sweeps/out/sweetspot'
 LFP = lfp_contacts(rows=(('mid', 0.5), ('above', 2.0)))
 conditions = [cond(600, 'PD', 'pvalb', 'T3b', extra=LFP, tag='_lfp'),
               cond(600, 'PD', 'pvalb', 'T1', extra=LFP, tag='_lfp'),
-              cond(600, 'healthy', 'pvalb', 'T1', extra=LFP, tag='_lfp'),
-              cond(1200, 'healthy', 'skew', 'T1'), cond(1200, 'PD', 'skew', 'T1')]
+              cond(600, 'healthy', 'pvalb', 'T1', extra=LFP, tag='_lfp')]
+# Memory: a 603-cell run with LFP holds ~3.5 GB, so run with --jobs 3 (4 jobs exceeded the 16 GB container limit).
+# S1 at 1206 cells is in sweeps/sweetspot_s1206.py (run after this, --jobs 2).
