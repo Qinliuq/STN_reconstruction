@@ -1,6 +1,6 @@
 # Sweet spot, reopened: does absolute beta peak where PV+ density is highest?
 
-**Status: in progress (S1 at 603 cells complete; S1 at 1206 cells, S2-S4 running).** 3 seeds, 3 s, single wiring.
+**Status: in progress (S1 at 603 cells and S2 complete; S3, S4 and S1 at 1206 cells running).** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -90,9 +90,39 @@ measure is non-monotonic, with its maximum in the interior (0.65-0.70) and the d
 nu x sqrt(beta) and nu^2 x beta, which ignore the PV+/PV- rate mix inside a window) gives the same picture: PD - healthy
 maximum at 0.70 (= the PV+ density peak), seeds 0.65/0.65/0.75, dorsal end at 0.92-0.95 of the maximum.
 
-## S2 - measured Pvalb placement
+## S2 - measured Pvalb placement (the deciding control)
 
-*Running.*
+`pvp_placement='profile'` with the digitised Jeon 2022 Fig. 7H Pvalb fraction (the profile of condition 2b), 20% PV+,
+600 cells (rounding in `generate_locs`), F3b, T1. PV+ density still peaks at **0.70**. The placement is broader than the
+skew-normal: PV+ density max/mean is 1.58 (skew-normal 2.15), and PV+ fraction peaks at 0.80 with a dorsal/ventral ratio
+of 3.4 (skew-normal 13.4).
+
+| measure | state | max (model x) | rel. PV+ peak | max/mean | dorsal end/max | seed maxima | match |
+|---|---|---|---|---|---|---|---|
+| **raw beta** | PD - healthy | **0.50** | **-0.20** | 1.09 | 0.87 (drop = 2.7 sd) | 0.50, 0.55, 0.50 | **no** (interior, consistent, below 0.55) |
+| nu*m | PD - healthy | 0.55 | -0.15 | 1.04 | 0.94 (3.5 sd) | 0.50, 0.60, 0.50 | no (2 of 3 seeds below 0.55) |
+| nu*m | PD | 0.50 | -0.20 | 1.05 | 0.93 | 0.50, 0.55, 0.50 | no |
+| nu x 2 sqrt(PPC) | PD | 0.55 | -0.15 | 1.05 | 0.93 | 0.55, 0.55, 0.50 | no (1 seed at 0.50) |
+| raw beta, LFP-like (x density) | PD - healthy | 0.45 | -0.25 | 1.32 | 0.35 | 0.45, 0.50, 0.45 | no |
+| nu*m, LFP-like (x density) | PD - healthy | 0.45 | -0.25 | 1.27 | 0.38 | 0.40, 0.45, 0.45 | no |
+| raw beta x density^2 | PD - healthy | 0.45 | -0.25 | 1.52 | 0.14 | 0.45 x3 | no |
+| rate | PD | 0.65 | -0.05 | 1.05 | 0.95 | 0.65 x3 | - |
+| per-spike m | PD | 0.35 | -0.35 | 1.02 | 0.95 | 0.35, 0.05, 0.35 | no |
+
+**Reading S2, plainly:**
+
+- **The absolute-beta gradient does not disappear under the measured Pvalb placement.** Absolute beta still rises from
+  the ventral end to an interior maximum and falls toward the dorsal end, consistently across seeds (dorsal end 13%
+  below the maximum, 2.7 seed sd). So the interior maximum is *not* a skew-normal artefact.
+- **But its position is partly a skew-normal artefact.** The maximum moves from 0.65 to **0.50**, 0.20 ventral of the
+  PV+ density peak, and leaves the 0.55-0.85 window. **By the stated criterion, S2 is not a match.** It sits at the
+  middle of the axis, not in the dorsolateral/middle band.
+- **Why it moves** (`fig_decomposition.png`, PD seed 1): the rate gradient is weaker and broader (rate maximum 0.65;
+  dorsal/ventral 1.11 vs 1.21), while per-spike m still peaks ventrally (0.35). With less rate to pull it dorsally, the
+  product nu*m peaks at 0.50.
+- **The LFP-like sums put the maximum at 0.45**, further ventral, again because total cell density peaks at 0.40.
+- S3 (uniform PV+) tests whether this middle maximum needs PV+ at all or comes from geometry: per-spike m peaks
+  ventrally, and the cell-density taper differs at the two ends.
 
 ## S3 - uniform PV+
 
