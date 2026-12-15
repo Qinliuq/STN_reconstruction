@@ -1,7 +1,8 @@
 # Sweet spot, reopened: does absolute beta peak where PV+ density is highest?
 
-**Status: complete. S1 (603 and 1206 cells, exact), S2, S3, the S2/S3 ratio, T3b (replaces S4) and the S2 LFP rerun.
-S4 (T3) stopped and not interpreted; S5 skipped (see below).** 3 seeds, 3 s, single wiring.
+**Status: complete. S1 (603 and 1206 cells, exact), S2, S3, the S2/S3 ratio, T3b (replaces S4) at 180 deg (main,
+physiological phase) and 0 deg (control), the composition x input-topography 2x2 with LFP, and the S2 LFP rerun.
+S4 (T3) stopped and not interpreted; S5 skipped (see below). Measured Pvalb at 1206 cells: running.** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -27,22 +28,30 @@ coordinates and relative to the PV+ density peak of the same condition.
   The tilt is +-6% around 1, too weak to move the geometric maximum (0.50) off-centre. Only the skew-normal
   placement (a +-10% tilt) pulls it into the window: to 0.65 at 603 cells, and to 0.70 at 1206 cells. At 1206 cells
   the total-density hump itself sits at 0.55 rather than 0.40, so geometry and tilt both help there.
-- **(d) Motor-territory cortical beta on the GPe's common phase (T3b) does not create a dorsal sweet spot; it carves a
-  null in the middle.** Cortical excitation that peaks when GPe inhibition peaks pushes STN the opposite way. Dorsal
-  cells (strong cortical beta) lock about 140 deg away from ventral cells (GPe-dominated). Locking collapses where the
-  two drives balance, at 0.55 in every seed. Spike raw beta (PD - healthy) has an interior *minimum* there (10-12% of
-  its maximum) and maxima at both ends. Population raw beta falls tenfold (9-10 vs 96-104 Hz^2). T3b / S2 is below 1
-  everywhere (0.08-0.90). The monopolar LFP proxy shows the opposite: it *rises* about 2.7x and peaks at 0.80, because
-  the LFP follows the beta-modulated synaptic current, not output synchrony. This hangs on one assumption, the
-  cortical phase relative to GPe ("same common phase" taken literally as 0 deg). The 180 deg alternative is switchable
-  (`ctx_motor_beta['phase_deg']`) but has not been run.
+- **(d) Motor-territory cortical beta at the physiological phase (T3b, 180 deg) tilts beta output steeply dorsal, but
+  puts the maximum at the dorsal boundary, not inside the nucleus.** With cortex in phase with STN firing (GPe
+  trough; Mallet 2008/2012), cortical and GPe beta add. Spike raw beta (PD - healthy) then rises monotonically from
+  ventral to dorsal (dorsal/ventral 5.8) and peaks at 0.95 in every seed. Population raw beta triples (286-301 vs
+  96-104 Hz^2), PPC doubles (0.32-0.34 vs 0.16-0.18), and the PD rate rises by 5 Hz (29.3-29.6 vs 24.5-24.8 Hz;
+  reported, not retuned). The profile follows the cortical depth gradient T_motor(x), so it fails the match criterion
+  (an interior maximum at 0.55-0.85) by having no interior maximum at all. The anti-physiological 0 deg control
+  cancels instead (interior minimum at 0.55, population beta down tenfold); it is kept only as a control.
+- **(f) Composition x input topography (2x2 at 180 deg): the input topography decides the shape; composition adds only
+  a small dorsal tilt.** Pvalb and uniform PV+ give the same profile shapes under T1 (maximum 0.50 vs 0.45-0.50) and
+  under T3b-180 (0.95 vs 0.95). Pvalb / uniform is 0.92-1.06 under T1 and 0.95-1.05 under T3b-180, both tracking the
+  rate ratio (correlation 0.97 and 0.99). T3b-180 / T1 is 1.1 ventrally and 5.9 dorsally for either composition.
 - **(e) Bipolar LFP (proxy): beta is largest where the field changes, not where it is largest.** Bipolar referencing
-  cancels 80-88% of the monopolar beta (99% between interior pairs in S2). The bipolar maximum sits at the boundary
-  pairs (0.95, then 0.15), where the field falls off at the edge of the cell population. The dorsal boundary wins
-  because the PV+ tilt makes the dorsal field stronger. Inside the nucleus the bipolar maximum is not at the
-  monopolar or spike maximum. In T3b it sits at 0.55-0.65, on the phase-reversal zone, and the bipolar signal
-  vanishes at 0.75, right at the monopolar peak. Details in the LFP section below.
-
+  cancels 79-89% of the monopolar beta power on average over pairs (88-96% between interior pairs). In every condition the
+  bipolar maximum is at a boundary pair. At 180 deg it is the dorsal end in every seed, for both compositions; with
+  T1 it is the dorsal end (Pvalb, 2 of 3 seeds) or both ends (uniform). Over interior pairs only (0.15-0.85), the bipolar
+  maximum under T3b is at 0.65 on the mid row and 0.55-0.85 on the row above, at either phase and either composition
+  (with T1 it is at 0.15-0.25, on the ventral taper), with a deep dip at 0.75 (3-18% of the interior
+  maximum). The monopolar maximum sits at 0.70-0.80 in every condition. So the monopolar and interior bipolar
+  positions look set mostly by the field geometry, not by where the spikes carry most beta. Details in the LFP
+  section below.
+- **(g) Geometry caveat.** The total cell-density peak (0.40 at 603 cells, 0.55 at 1206) is sampling noise on a flat
+  plateau (within 1% from 0.40 to 0.60), not discretisation. Maximum shifts of about +-0.1 between sizes are within
+  that noise. See the caveat under S1.
 
 ## Measures (`analyze_sweetspot.py`)
 
@@ -256,7 +265,7 @@ ventromedial STN, so total cortical drive should stay roughly uniform. T3 also s
 11 silent, 60 below 1 Hz, all at axis < 0.5; mean rate 12.5 -> 21.1 Hz). The T3 runs were stopped, moved to
 `sweeps/out/sweetspot_T3_stopped/` and are excluded from every table and figure.
 
-## T3b - motor-cortical beta topography (replaces S4)
+## T3b - motor-cortical beta topography (replaces S4); 180 deg main, 0 deg control
 
 `cfg.ctx_motor_beta = {'depth_mean': 0.2}` (PD only; `stn_inputs.motor_beta_setup`). The total cortical arrival rate
 stays uniform (T1, as F3b), so no cell loses drive. In PD, the motor-territory component carries beta: cell i's
@@ -269,8 +278,67 @@ The modulation is applied by exact Poisson thinning, so the mean rate per cell i
 per cell). The healthy cortex is unchanged, so healthy T3b is the same configuration as healthy S2, and T3b's
 PD - healthy difference uses the healthy runs of the S2 LFP rerun (same seeds).
 
-**Result** (603 cells, measured Pvalb, 3 seeds; no silent cells or cells below 1 Hz in any run; phase check OK in all
-three). PD - healthy uses the healthy S2-LFP runs of the same seed.
+**Phase.** `ctx_motor_beta['phase_deg']` shifts the cortical modulation relative to the GPe common phase.
+**180 deg is the main condition**: GP-TI neurons fire antiphase to STN, and STN fires near the cortical beta peak
+(Mallet et al. 2008, 2012), so cortical excitation should peak at the GPe trough. **0 deg** (cortical excitation at
+the GPe inhibition peak) is anti-physiological and kept as a control. The healthy cortex has no beta at either phase,
+so all T3b PD - healthy differences reuse the healthy T1 runs of the same placement and seed (Pvalb: the S2-LFP
+healthy runs; uniform: the new S3-LFP healthy runs).
+
+### 180 deg (main) - 603 cells, 3 seeds, LFP recorded
+
+No silent cells or cells below 1 Hz in any run; "T3b phase check: OK (+ 180 deg)" in all six T3b-180 runs.
+
+| measure (PD - healthy unless stated) | S2-LFP (Pvalb, T1) | **T3b 180, Pvalb** | S3-LFP (uniform, T1) | **T3b 180, uniform** |
+|---|---|---|---|---|
+| spike raw beta: maximum (seeds) | 0.50 interior (0.50, 0.55, 0.50) | **0.95 edge (0.95, 0.95, 0.95)** | 0.50 interior (0.45, 0.50, 0.45) | **0.95 edge (0.95, 0.95, 0.95)** |
+| maximum relative to the PV+ density peak | -0.20 | +0.25 | +0.05 | +0.50 |
+| maximum excluding the end positions (height / max) | 0.50 (1.00) | 0.90 (0.99): monotone, no interior peak | 0.50 (1.00) | 0.90 (0.99) |
+| dorsal / ventral; minimum | 1.11; 0.05 at 0.78 of max | 5.84; 0.05 at 0.17 of max | 0.97; 0.95 at 0.83 | 5.25; 0.05 at 0.19 |
+| population raw beta, PD (Hz^2) | 96-104 | 286-301 | 96-103 | 280-297 |
+| PD mean rate (Hz) | 24.5-24.8 | 29.3-29.6 | 24.3-24.7 | 29.2-29.6 |
+| PPC to the GPe phase, PD | 0.16-0.18 | 0.32-0.34 | 0.16-0.18 | 0.32-0.34 |
+| LFP-like (population-weighted) maximum | 0.45 | 0.70 | 0.45 | 0.70 |
+| match 0.55-0.85 (interior max, all seeds) | no | no | no | no |
+
+Seed-matched ratios (`ratios.md`):
+
+| ratio | maximum (seeds) | range | dorsal/ventral | rate-ratio dorsal/ventral | corr(beta ratio, rate ratio) |
+|---|---|---|---|---|---|
+| T3b 180 / S2-LFP (Pvalb) | 0.95 (0.95, 0.95, 0.95) | 1.12-5.87 | 5.26 | 1.35 | 1.00 |
+| T3b 180 / S3-LFP (uniform) | 0.95 (0.95, 0.95, 0.95) | 1.09-5.90 | 5.43 | 1.39 | 1.00 |
+| Pvalb / uniform at T3b 180 | 0.90 (0.85, 0.80, 0.95) | 0.95-1.05 | 1.11 | 1.11 | 0.99 |
+| Pvalb / uniform at T1 (LFP reruns) | 0.90 (0.95, 0.85, 0.95) | 0.92-1.06 | 1.15 | 1.14 | 0.97 |
+| T3b 0 control / S2-LFP (Pvalb) | 0.05 (0.95, 0.05, 0.05) | 0.08-0.90 | 0.94 | 0.96 | 0.84 |
+
+Reading. At 180 deg, the dorsal cells get cortical and GPe beta in phase, so their beta grows with T_motor(x). Beta
+output then rises over the whole axis and peaks at the dorsal end. It is a gradient, not a hump. The T3b/T1 ratio
+(1.1 ventral to 5.9 dorsal) is far larger than the composition ratio (+-5%), so the input topography sets the
+shape. PV+ composition adds the same small dorsal tilt under both inputs (dorsal/ventral 1.11-1.15), in step with
+the rate ratio. With this input, no interior maximum appears in 0.55-0.85 for either composition. The 2x2 is
+complete at the physiological phase.
+
+### 0 deg vs 180 deg (measured Pvalb, PD - healthy)
+
+| signal | 0 deg control | 180 deg main |
+|---|---|---|
+| spike raw beta: maximum (seeds) | 0.95 edge (0.95, 0.95, 0.05): U-shaped, interior minimum 0.55 at 0.11 of max | 0.95 edge (0.95, 0.95, 0.95): monotone, minimum 0.05 at 0.17 of max |
+| population raw beta, PD (Hz^2) | 9.0-10.5 | 286-301 |
+| PD rate (Hz); PPC | 23.2-23.4; 0.10-0.11 | 29.3-29.6; 0.32-0.34 |
+| monopolar LFP maximum, mid / above row | 0.70 / 0.80 | 0.70 / 0.80 (every seed) |
+| monopolar LFP beta power at its peak, above row (x S2-LFP) | 5.4x | 9.6x |
+| bipolar LFP maximum | dorsal end pair, every seed (mid and above) | dorsal end pair, every seed (mid and above) |
+| bipolar maximum over interior pairs, mid / above | 0.65 / 0.55 | 0.65 / 0.85 (seeds above: 0.85, 0.55, 0.85; 0.55 at 0.98 of max) |
+| bipolar dip | 0.75 (0.05-0.06 of the interior max) | 0.75 (0.03-0.07) |
+| cancellation, interior mean mid / above | 0.88 / 0.91 | 0.89 / 0.90 |
+
+The two phases differ completely at the spike level (cancel vs add) but hardly at all in the LFP *positions*. The
+monopolar and bipolar maxima, and the 0.75 dip, are the same at both phases; only the amplitude changes (9.6x vs
+5.4x S2). That is the strongest sign so far that, in this proxy, the LFP positions are set by geometry and summation.
+
+### 0 deg control - the earlier result
+
+| measure (PD - healthy unless stated) | S2-LFP (T1) | T3b 0 deg (control) |
 
 | measure (PD - healthy unless stated) | S2-LFP (T1) | T3b |
 |---|---|---|
@@ -283,15 +351,14 @@ three). PD - healthy uses the healthy S2-LFP runs of the same seed.
 | T3b / S2 raw-beta ratio (seed-matched) | - | 0.08 (at 0.55) to 0.90 (at the ends); below 1 everywhere |
 | monopolar LFP beta maximum, row above slab | 0.70 | 0.80 |
 
-Reading. The mean cortical depth (0.2) is the earlier PD value, but it is concentrated dorsally (up to 0.44). There it
+Reading (0 deg control). The mean cortical depth (0.2) is the earlier PD value, but it is concentrated dorsally (up to 0.44). There it
 is strong enough to take over the cells' beta phase from the GPe. Because the cortical excitation peaks at the GPe
 inhibition peak (0 deg), the cortical and GPe drives oppose each other. They cancel where their effective depths
 match, at 0.55, and the dorsal and ventral halves end up near antiphase. So the population output loses about 90% of
 its beta while each end stays as locked as before. ν·m is not meaningful here (dorsal cells correlate negatively with
-the population mean, so m < 0). The T3b / S2 ratio has no interior maximum: it has an interior *minimum*. T3b
-therefore does not move the spike-beta maximum into 0.55-0.85. Whether a 180 deg cortical phase (cortex in phase with
-STN, i.e. at the GPe trough) would add to the GPe beta dorsally instead of cancelling it is the open question. That
-needs one more run set; the switch is in place and has not been run.
+the population mean, so m < 0). The T3b / S2 ratio has no interior maximum: it has an interior *minimum*. The 0 deg
+control therefore does not move the spike-beta maximum into 0.55-0.85 either. At 180 deg (above) the drives add
+instead, as expected.
 
 ## LFP proxy - where the bipolar beta sits (`lfp_analysis.py`, `lfp.md`, `fig_lfp.png`)
 
@@ -312,6 +379,49 @@ midpoint (Horn et al. 2017). The end contacts (0 and 1) lie at the corners, just
 | T3b | monopolar | above | 0.80 (0.80, 0.80, 0.80) | - |
 | T3b | bipolar | above | **0.95 edge** (0.95, 0.95, 0.95) | 0.55 (0.62); zero at 0.75 |
 | T3b | bipolar | mid | 0.95 edge | 0.65 (0.46) |
+
+The table above is the 0 deg control ("T3b"). All five LFP conditions, PD - healthy (`lfp.md`):
+
+| condition | spike raw beta max | monopolar max mid / above | bipolar max: where (per seed), mid / above | interior-only bipolar max mid / above (seeds) | end pair / interior max (ventral, dorsal), above |
+|---|---|---|---|---|---|
+| S2-LFP (Pvalb, T1) | 0.50 | 0.70 / 0.70 | dorsal end (interior, dorsal, dorsal) / same | 0.15 (0.15 x3) / 0.15 (0.15 x3) | 0.85, 1.09 |
+| S3-LFP (uniform, T1) | 0.50 | 0.70 / 0.70 | both ends (both x3) / both ends (both x3) | 0.25 (0.25, 0.85, 0.25) / 0.15 (0.15 x3) | 1.12, 1.25 |
+| **T3b 180, Pvalb (main)** | 0.95 edge | 0.70 / 0.80 | dorsal end (dorsal x3) / dorsal end (dorsal x3) | 0.65 (0.65, 0.65, 0.55) / 0.85 (0.85, 0.55, 0.85) | 0.11, 2.02 |
+| **T3b 180, uniform** | 0.95 edge | 0.70 / 0.80 | dorsal end (dorsal x3) / dorsal end (dorsal x3) | 0.65 (0.65 x3) / 0.55 (0.55 x3) | 0.14, 2.10 |
+| T3b 0, Pvalb (control) | 0.95 edge (U) | 0.70 / 0.80 | dorsal end (dorsal x3) / dorsal end (dorsal x3) | 0.65 (0.85, 0.65, 0.65) / 0.55 (0.55 x3) | 0.20, 1.62 |
+
+Boundary maxima: **one end (dorsal)** in every T3b run at both phases and in 2 of 3 S2 seeds (the third S2 seed's
+maximum is the interior pair at 0.15); **both ends** in every uniform-T1 run. No run has its bipolar maximum on the
+ventral end alone.
+
+Interior-only bipolar profile (pairs 0.15-0.85, each row normalised to its own interior maximum, mean over seeds):
+
+| condition | row | 0.15 | 0.25 | 0.35 | 0.45 | 0.55 | 0.65 | 0.75 | 0.85 |
+|---|---|---|---|---|---|---|---|---|---|
+| T3b 180, Pvalb | mid | 0.29 | 0.12 | 0.29 | 0.61 | 0.95 | **1.00** | 0.07 | **1.00** |
+| T3b 180, Pvalb | above | 0.17 | 0.17 | 0.39 | 0.71 | 0.98 | 0.79 | 0.03 | **1.00** |
+| T3b 180, uniform | mid | 0.06 | 0.16 | 0.21 | 0.37 | 0.60 | **1.00** | 0.18 | 0.60 |
+| T3b 180, uniform | above | 0.16 | 0.17 | 0.39 | 0.73 | **1.00** | 0.68 | 0.03 | 0.89 |
+| T3b 0, Pvalb (control) | above | 0.20 | 0.14 | 0.39 | 0.74 | **1.00** | 0.83 | 0.05 | 0.83 |
+| S2-LFP (Pvalb, T1) | above | **1.00** | 0.46 | 0.07 | 0.03 | 0.05 | 0.05 | 0.10 | 0.68 |
+
+(All rows, both contact rows: `lfp.md`.) The T3b-180 Pvalb mid row has a near-tie between 0.65 and 0.85.
+
+Cancelled fraction per contact pair, 1 - P_bip / (P_k + P_k+1), PD, mean over seeds (edge pairs in italics; every
+run separately in `lfp.md`, "Every run"):
+
+| condition | row | 0.05 | 0.15 | 0.25 | 0.35 | 0.45 | 0.55 | 0.65 | 0.75 | 0.85 | 0.95 | interior mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S2-LFP (Pvalb, T1) | mid | *0.28* | 0.75 | 0.92 | 0.94 | 0.95 | 0.94 | 0.96 | 0.95 | 0.91 | *0.49* | 0.92 |
+| S2-LFP (Pvalb, T1) | above | *0.35* | 0.81 | 0.95 | 0.99 | 0.99 | 0.99 | 0.99 | 0.99 | 0.95 | *0.82* | 0.96 |
+| S3-LFP (uniform, T1) | mid | *0.31* | 0.90 | 0.90 | 0.96 | 0.95 | 0.95 | 0.94 | 0.94 | 0.90 | *0.52* | 0.93 |
+| S3-LFP (uniform, T1) | above | *0.41* | 0.85 | 0.96 | 0.99 | 0.99 | 0.99 | 0.99 | 0.99 | 0.95 | *0.82* | 0.96 |
+| T3b 180, Pvalb | mid | *0.21* | 0.71 | 0.91 | 0.88 | 0.86 | 0.90 | 0.94 | 0.99 | 0.94 | *0.53* | 0.89 |
+| T3b 180, Pvalb | above | *0.40* | 0.75 | 0.89 | 0.87 | 0.88 | 0.92 | 0.96 | 1.00 | 0.96 | *0.80* | 0.90 |
+| T3b 180, uniform | mid | *0.28* | 0.88 | 0.86 | 0.88 | 0.89 | 0.91 | 0.93 | 0.99 | 0.95 | *0.51* | 0.91 |
+| T3b 180, uniform | above | *0.37* | 0.80 | 0.90 | 0.88 | 0.89 | 0.93 | 0.97 | 1.00 | 0.96 | *0.80* | 0.92 |
+| T3b 0, Pvalb (control) | mid | *0.37* | 0.79 | 0.92 | 0.82 | 0.83 | 0.86 | 0.92 | 0.99 | 0.93 | *0.53* | 0.88 |
+| T3b 0, Pvalb (control) | above | *0.66* | 0.88 | 0.94 | 0.87 | 0.83 | 0.88 | 0.95 | 1.00 | 0.95 | *0.78* | 0.91 |
 
 | condition | row | bipolar/monopolar beta (PD) | cancellation 1 - P_bip/(P_k + P_k+1), mean over pairs | interior pairs |
 |---|---|---|---|---|
@@ -345,8 +455,10 @@ switch (`cfg.cell_density`, 12 bin weights, same N; default None = unchanged) st
 ## Files
 
 - Specs: `sweeps/sweetspot_common.py`, `sweeps/sweetspot.py` (S1-S3), `sweeps/sweetspot_lfp.py` (T3b, S2 LFP rerun),
+  `sweeps/sweetspot_t3b180.py` (T3b at 180 deg, Pvalb and uniform, plus the uniform T1 LFP runs),
+  `sweeps/sweetspot_pvalb1206.py` (measured Pvalb at 1206 cells; chained after it by `sweeps/sweetspot_chain2.sh`),
   `sweeps/sweetspot_s1206.py` (S1 at 1206), chained by `sweeps/sweetspot_chain.sh` (LFP runs at 2 jobs: about 4.8 GB each;
-  three at once stalled into NEURON's nrn_timeout, and a same-seed rerun was clean). Switches: `cfg.ctx_motor_beta` (T3b), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
+  three at once stalled into NEURON's nrn_timeout, and a same-seed rerun was clean). Switches: `cfg.ctx_motor_beta` (T3b; `phase_deg` 180 main, 0 control), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
   NEURON 9), `cfg.cell_density` (unused). Config `F3b_T3` kept for the record (stopped runs).
 - Analysis: `analyze_sweetspot.py` (table writer fixed: the interior/edge column previously printed a pandas method
   instead of the value; earlier committed `table_sweetspot.md` versions were affected in that one column only). Outputs: `per_run.csv`, `peaks.csv`, `table_sweetspot.md` (measure x condition x
