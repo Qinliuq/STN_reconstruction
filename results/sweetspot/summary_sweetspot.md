@@ -17,7 +17,8 @@ coordinates and relative to the PV+ density peak of the same condition.
 ## Conclusions so far, plainly
 
 - **(a) The interior maximum is geometric.** With PV+ placed uniformly (S3), absolute beta still has a seed-consistent
-  interior maximum at 0.45-0.50. It follows cell density (peak 0.40-0.45) and neighbour count, not PV+.
+  interior maximum at 0.45-0.50. It follows cell density and neighbour count, not PV+. Expected density is a plateau
+  peaking at 0.50; the sampled peak is 0.40 at 603 cells. See the geometry caveat under S1.
 - **(b) PV+ composition tilts beta output dorsally, in proportion to the rate gradient.** Divided seed by seed by the
   uniform control, the PD - healthy raw-beta excess rises from ventral to dorsal and tracks the PD firing-rate ratio
   almost exactly (correlation 0.97 for measured Pvalb, 1.00 for skew-normal; dorsal/ventral 1.14 vs rate 1.14, and
@@ -119,8 +120,8 @@ measure is non-monotonic, with its maximum in the interior (0.65-0.70) and the d
 **Exact, from spikes** (`sweeps/sweetspot_s1206.py`, the scale-up specs re-simulated; 1206 cells in every run).
 No silent cells, no cells below 1 Hz, no depolarisation block. Mean rate is 12.5-12.7 Hz healthy and 24.4-24.7 Hz PD;
 population raw beta in PD is 99-102 Hz^2. Geometry: PV+ density peaks at 0.70 (as at 603) and PV+ fraction at 0.95.
-**Total cell density peaks at 0.55** (0.40 at 603). The two sizes place cells with different bin counts, so the
-geometric hump of (a) sits further dorsal here. No n_eff < 8 flags except the PV+-only profiles at x <= 0.25.
+**Total cell density peaks at 0.55** (0.40 at 603). See the geometry caveat below: this is placement sampling noise
+on a flat plateau, not a difference in the bin profile. No n_eff < 8 flags except the PV+-only profiles at x <= 0.25.
 
 | measure | state | max (model x) | rel. PV+ peak | max/mean | dorsal end/max | seed maxima | interior? | match |
 |---|---|---|---|---|---|---|---|---|
@@ -139,6 +140,23 @@ and per-spike modulation at 0.30, and the absolute maximum sits between them. Th
 criterion at both sizes. The deciding control is still S2: with the measured Pvalb placement at 603 cells, it does not.
 There is no 1206-cell uniform or Pvalb control, so how much of the 0.05 shift is the denser geometry (density hump at
 0.55) and how much is the steeper rate tilt (dorsal/ventral 1.26 vs 1.21) is not separated.
+
+### Geometry caveat: the cell-density peak is not well defined (603 vs 1206)
+
+Both sizes use the same bin profile: `generate_locs` gives 0.3/0.7/1/.../1/0.7/0.3 x num/10 cells per bin, all integers
+at 600 and 1200. Cells are drawn around (i + 0.5)/12 with sd 0.05 in x and y, so sd 0.035 in the axis. The profile is a
+plateau over bins 3-10 that tapers only at the two ends. The expected density (infinite N; checked by placing 120609
+cells), smoothed with the same kernel (sigma 0.12), peaks at **0.50**. It is symmetric and stays within 1% of that peak from 0.40 to
+0.60, within 2.5% from 0.35 to 0.65, and drops to 0.945 at 0.30 and 0.70. Every run uses the same placement seed (NetPyNE `seeds['loc'] = 1`), so
+each size is one fixed realisation of this plateau. The sampled peak then lands wherever the noise puts it: 0.40 at
+603 cells and 0.55 at 1206 cells. Over five placement seeds it lands at 0.40-0.60 at 603 cells and 0.45-0.55 at 1206.
+**So the 0.40 vs 0.55 difference is finite-sample placement noise on a flat plateau, not discretisation of the bin
+profile.** Caveats for comparing the two sizes:
+- A "density peak" is not a meaningful location here: density varies by < 2.5% over 0.35-0.65.
+- Shifts of up to about +-0.1 in a geometry-driven maximum between 603 and 1206 cells, or between placement seeds,
+  are within this noise. The 0.65 -> 0.70 shift of S1 is one such case.
+- What (a) relies on is robust: the density falls toward both ends (bins weighted 0.3 and 0.7), and that taper puts
+  the geometric hump in the middle (S3: 0.45-0.50, matching the expected 0.50).
 
 ## S2 - measured Pvalb placement (the deciding control)
 
