@@ -11,6 +11,11 @@ LFP PROXY: NetPyNE line-source LFP of a 2-D model; dendrites not anatomically or
 | S2-LFP (Pvalb, T1) | bipolar LFP beta | mid | 0.95 (edge) | +0.25 | 0.15, 0.95, 0.95 | 2.47 | 1.38 | 0.15 (0.15, 0.15, 0.15) | 0.91 |
 | S2-LFP (Pvalb, T1) | monopolar LFP beta | above | 0.70 (interior) | +0.00 | 0.70, 0.70, 0.70 | 1.75 | 32.18 | 0.70 (0.70, 0.70, 0.70) | 1.00 |
 | S2-LFP (Pvalb, T1) | bipolar LFP beta | above | 0.95 (edge) | +0.25 | 0.15, 0.95, 0.95 | 2.49 | 1.29 | 0.15 (0.15, 0.15, 0.15) | 0.92 |
+| T3b 180 deg (Pvalb) | spike raw beta | - | 0.95 (edge) (min 0.05, 0.17 of max) | +0.25 | 0.95, 0.95, 0.95 | 1.72 | 5.84 | 0.90 (0.90, 0.90, 0.90) | 0.99 |
+| T3b 180 deg (Pvalb) | monopolar LFP beta | mid | 0.70 (interior) | +0.00 | 0.70, 0.70, 0.70 | 3.10 | 50.05 | 0.70 (0.70, 0.70, 0.70) | 1.00 |
+| T3b 180 deg (Pvalb) | bipolar LFP beta | mid | 0.95 (edge) | +0.25 | 0.95, 0.95, 0.95 | 3.95 | 14.91 | 0.65 (0.65, 0.65, 0.55) | 0.34 |
+| T3b 180 deg (Pvalb) | monopolar LFP beta | above | 0.80 (interior) | +0.10 | 0.80, 0.80, 0.80 | 2.94 | 53.55 | 0.80 (0.80, 0.80, 0.80) | 1.00 |
+| T3b 180 deg (Pvalb) | bipolar LFP beta | above | 0.95 (edge) | +0.25 | 0.95, 0.95, 0.95 | 3.17 | 18.07 | 0.85 (0.85, 0.55, 0.85) | 0.50 |
 | T3b 0 deg control (Pvalb) | spike raw beta | - | 0.95 (edge) (min 0.55, 0.11 of max) | +0.25 | 0.95, 0.95, 0.05 | 1.64 | 1.05 | 0.10 (0.90, 0.90, 0.10) | 0.95 |
 | T3b 0 deg control (Pvalb) | monopolar LFP beta | mid | 0.70 (interior) | +0.00 | 0.80, 0.70, 0.70 | 2.91 | 13.02 | 0.70 (0.80, 0.70, 0.70) | 1.00 |
 | T3b 0 deg control (Pvalb) | bipolar LFP beta | mid | 0.95 (edge) | +0.25 | 0.95, 0.95, 0.95 | 3.16 | 6.53 | 0.65 (0.85, 0.65, 0.65) | 0.46 |
@@ -25,6 +30,8 @@ LFP PROXY: NetPyNE line-source LFP of a 2-D model; dendrites not anatomically or
 |---|---|---|---|---|---|
 | S2-LFP (Pvalb, T1) | mid | dorsal end | interior, dorsal end, dorsal end | 0.79, 1.10 | 0.15; 0.15, 0.15, 0.15 |
 | S2-LFP (Pvalb, T1) | above | dorsal end | interior, dorsal end, dorsal end | 0.85, 1.09 | 0.15; 0.15, 0.15, 0.15 |
+| T3b 180 deg (Pvalb) | mid | dorsal end | dorsal end, dorsal end, dorsal end | 0.20, 2.96 | 0.65; 0.65, 0.65, 0.55 |
+| T3b 180 deg (Pvalb) | above | dorsal end | dorsal end, dorsal end, dorsal end | 0.11, 2.02 | 0.85; 0.85, 0.55, 0.85 |
 | T3b 0 deg control (Pvalb) | mid | dorsal end | dorsal end, dorsal end, dorsal end | 0.34, 2.19 | 0.65; 0.85, 0.65, 0.65 |
 | T3b 0 deg control (Pvalb) | above | dorsal end | dorsal end, dorsal end, dorsal end | 0.20, 1.62 | 0.55; 0.55, 0.55, 0.55 |
 
@@ -34,6 +41,8 @@ LFP PROXY: NetPyNE line-source LFP of a 2-D model; dendrites not anatomically or
 |---|---|---|---|---|---|---|---|---|---|
 | S2-LFP (Pvalb, T1) | mid | 1.00 | 0.32 | 0.20 | 0.15 | 0.23 | 0.07 | 0.20 | 0.39 |
 | S2-LFP (Pvalb, T1) | above | 1.00 | 0.46 | 0.07 | 0.03 | 0.05 | 0.05 | 0.10 | 0.68 |
+| T3b 180 deg (Pvalb) | mid | 0.29 | 0.12 | 0.29 | 0.61 | 0.95 | 1.00 | 0.07 | 1.00 |
+| T3b 180 deg (Pvalb) | above | 0.17 | 0.17 | 0.39 | 0.71 | 0.98 | 0.79 | 0.03 | 1.00 |
 | T3b 0 deg control (Pvalb) | mid | 0.36 | 0.15 | 0.50 | 0.53 | 0.86 | 1.00 | 0.06 | 0.94 |
 | T3b 0 deg control (Pvalb) | above | 0.20 | 0.14 | 0.39 | 0.74 | 1.00 | 0.83 | 0.05 | 0.83 |
 
@@ -43,6 +52,8 @@ LFP PROXY: NetPyNE line-source LFP of a 2-D model; dendrites not anatomically or
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S2-LFP (Pvalb, T1) | mid | *0.28* | 0.75 | 0.92 | 0.94 | 0.95 | 0.94 | 0.96 | 0.95 | 0.91 | *0.49* | 0.81 | 0.92 | 0.22 |
 | S2-LFP (Pvalb, T1) | above | *0.35* | 0.81 | 0.95 | 0.99 | 0.99 | 0.99 | 0.99 | 0.99 | 0.95 | *0.82* | 0.88 | 0.96 | 0.09 |
+| T3b 180 deg (Pvalb) | mid | *0.21* | 0.71 | 0.91 | 0.88 | 0.86 | 0.90 | 0.94 | 0.99 | 0.94 | *0.53* | 0.79 | 0.89 | 0.20 |
+| T3b 180 deg (Pvalb) | above | *0.40* | 0.75 | 0.89 | 0.87 | 0.88 | 0.92 | 0.96 | 1.00 | 0.96 | *0.80* | 0.84 | 0.90 | 0.13 |
 | T3b 0 deg control (Pvalb) | mid | *0.37* | 0.79 | 0.92 | 0.82 | 0.83 | 0.86 | 0.92 | 0.99 | 0.93 | *0.53* | 0.80 | 0.88 | 0.24 |
 | T3b 0 deg control (Pvalb) | above | *0.66* | 0.88 | 0.94 | 0.87 | 0.83 | 0.88 | 0.95 | 1.00 | 0.95 | *0.78* | 0.87 | 0.91 | 0.16 |
 
@@ -56,6 +67,12 @@ LFP PROXY: NetPyNE line-source LFP of a 2-D model; dendrites not anatomically or
 | N600_pvalb_T1_lfp_s1 (healthy N600_pvalb_T1_lfp_s1) | above | 0.15 | interior | 0.15 | 0.27 0.78 0.95 0.99 0.99 0.99 0.99 0.99 0.94 0.82 |
 | N600_pvalb_T1_lfp_s2 (healthy N600_pvalb_T1_lfp_s2) | above | 0.95 | dorsal end | 0.15 | 0.39 0.82 0.96 0.99 0.99 0.99 0.99 0.99 0.95 0.81 |
 | N600_pvalb_T1_lfp_s3 (healthy N600_pvalb_T1_lfp_s3) | above | 0.95 | dorsal end | 0.15 | 0.39 0.82 0.95 0.99 0.99 0.99 0.99 0.99 0.95 0.81 |
+| N600_pvalb_T3b_p180_lfp_s1 (healthy N600_pvalb_T1_lfp_s1) | mid | 0.95 | dorsal end | 0.65 | 0.20 0.72 0.89 0.87 0.87 0.91 0.94 1.00 0.94 0.52 |
+| N600_pvalb_T3b_p180_lfp_s2 (healthy N600_pvalb_T1_lfp_s2) | mid | 0.95 | dorsal end | 0.65 | 0.26 0.70 0.92 0.88 0.83 0.90 0.94 0.99 0.94 0.54 |
+| N600_pvalb_T3b_p180_lfp_s3 (healthy N600_pvalb_T1_lfp_s3) | mid | 0.95 | dorsal end | 0.55 | 0.16 0.73 0.92 0.88 0.87 0.89 0.96 0.99 0.94 0.51 |
+| N600_pvalb_T3b_p180_lfp_s1 (healthy N600_pvalb_T1_lfp_s1) | above | 0.95 | dorsal end | 0.85 | 0.48 0.76 0.89 0.86 0.88 0.92 0.96 1.00 0.95 0.80 |
+| N600_pvalb_T3b_p180_lfp_s2 (healthy N600_pvalb_T1_lfp_s2) | above | 0.95 | dorsal end | 0.55 | 0.47 0.76 0.89 0.86 0.87 0.92 0.96 1.00 0.96 0.80 |
+| N600_pvalb_T3b_p180_lfp_s3 (healthy N600_pvalb_T1_lfp_s3) | above | 0.95 | dorsal end | 0.85 | 0.26 0.73 0.89 0.87 0.88 0.92 0.97 1.00 0.95 0.79 |
 | N600_pvalb_T3b_lfp_s1 (healthy N600_pvalb_T1_lfp_s1) | mid | 0.95 | dorsal end | 0.85 | 0.38 0.80 0.91 0.81 0.82 0.85 0.93 0.99 0.93 0.56 |
 | N600_pvalb_T3b_lfp_s2 (healthy N600_pvalb_T1_lfp_s2) | mid | 0.95 | dorsal end | 0.65 | 0.39 0.77 0.92 0.84 0.83 0.87 0.92 0.99 0.92 0.52 |
 | N600_pvalb_T3b_lfp_s3 (healthy N600_pvalb_T1_lfp_s3) | mid | 0.95 | dorsal end | 0.65 | 0.33 0.81 0.92 0.81 0.84 0.87 0.91 0.99 0.94 0.50 |
