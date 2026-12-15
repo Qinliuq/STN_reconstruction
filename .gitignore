@@ -33,3 +33,5 @@ sweeps/gpe_F3*.log
 sweeps/sweetspot*.log
 sweeps/sweetspot_lfp_run.log
 sweeps/sweetspot_s1206_run.log
+sweeps/sweetspot_t3b180_run.log
+sweeps/sweetspot_pvalb1206_run.log

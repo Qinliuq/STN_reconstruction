@@ -26,6 +26,10 @@ TOPO = {'T1': {}, 'T3': configs.overrides('F3b_T3')}
 # territory component, depth d_i = D T_motor(x_i), population mean 0.2 (the earlier PD cortical value,
 # cortical_arrivals_v2 'parkinsonian'), on the GPe's 20.5 Hz common phase. Healthy cortex unchanged (= T1).
 T3B_PD = {'ctx_motor_beta': {'depth_mean': 0.2}}
+# T3b at 180 deg (the main T3b condition): cortical beta at the GPe trough, i.e. cortex in phase with STN firing. GPe
+# (GP-TI) fires antiphase to STN and STN fires near the cortical beta peak (Mallet et al. 2008, 2012). The 0 deg runs
+# (labels ..._T3b_lfp, cortex peaking with GPe inhibition) are kept as the anti-physiological control.
+T3B_PD180 = {'ctx_motor_beta': {'depth_mean': 0.2, 'phase_deg': 180.0}}
 SIZE = (850, 850, 100)  # cfg.sizeX/Y/Z (um); axis = (xnorm + ynorm) / 2, so contacts on the diagonal sit at axis f
 
 
@@ -42,10 +46,12 @@ def lfp_contacts(step=0.1, rows=(('mid', 0.5),)):
 
 def cond(n, state, placement='skew', topo='T1', extra=None, tag=''):
     base = HEALTHY if state == 'healthy' else PD
-    if topo == 'T3b':  # healthy T3b == healthy T1 by construction
-        c = {**sized(base, n), **PLACEMENT[placement], **(T3B_PD if state == 'PD' else {}), **(extra or {})}
+    if topo in ('T3b', 'T3b180'):  # healthy T3b == healthy T1 by construction (at either phase)
+        pd_ = T3B_PD180 if topo == 'T3b180' else T3B_PD
+        c = {**sized(base, n), **PLACEMENT[placement], **(pd_ if state == 'PD' else {}), **(extra or {})}
     else:
         c = {**sized(base, n), **TOPO[topo], **PLACEMENT[placement], **(extra or {})}
-    label = f'N{n}_{state}_{placement}_{topo}{tag}'
+    # T3b180 is labelled T3b_p180 so that analysis can map it to the T3b family (RUN_RE topology T\d[a-z]?)
+    label = f'N{n}_{state}_{placement}_{"T3b_p180" if topo == "T3b180" else topo}{tag}'
     return {'label': label, 'group': 'healthy' if state == 'healthy' else 'parkinsonian', 'x': n, 'cfg': c,
             'placement': placement, 'topo': topo}
