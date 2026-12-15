@@ -10,6 +10,7 @@ Outputs: ratios.json, ratios.md, fig_ratio.png. Run after analyze_sweetspot.py (
 """
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -20,8 +21,14 @@ import analyze_sweetspot as A  # noqa: E402
 
 POS = np.asarray(A.POS)
 PAIRS = [('N600_pvalb_T1', 'N600_uniform_T1', 'S2 / S3'), ('N600_skew_T1', 'N600_uniform_T1', 'S1 / S3'),
-         ('N600_pvalb_T3b_lfp', 'N600_pvalb_T1_lfp', 'T3b / S2-LFP'),
-         ('N600_pvalb_T1_lfp', 'N600_uniform_T1', 'S2-LFP / S3')]
+         ('N600_pvalb_T1_lfp', 'N600_uniform_T1', 'S2-LFP / S3'),
+         # input topography at the physiological phase (main) and the 0 deg control
+         ('N600_pvalb_T3b_p180_lfp', 'N600_pvalb_T1_lfp', 'T3b 180 / S2-LFP (Pvalb)'),
+         ('N600_uniform_T3b_p180_lfp', 'N600_uniform_T1_lfp', 'T3b 180 / S3-LFP (uniform)'),
+         ('N600_pvalb_T3b_lfp', 'N600_pvalb_T1_lfp', 'T3b 0 control / S2-LFP (Pvalb)'),
+         # composition under T3b 180, and under T1 with the LFP reruns: the 2 x 2
+         ('N600_pvalb_T3b_p180_lfp', 'N600_uniform_T3b_p180_lfp', 'Pvalb / uniform at T3b 180'),
+         ('N600_pvalb_T1_lfp', 'N600_uniform_T1_lfp', 'Pvalb / uniform at T1 (LFP reruns)')]
 
 
 def prof(profs, cond, state, seed, key):
@@ -33,8 +40,8 @@ def delta(profs, cond, seed, key):
     a, b = prof(profs, cond, 'PD', seed, key), prof(profs, cond, 'healthy', seed, key)
     if a is None:
         return None
-    if b is None and cond.endswith('T3b'):  # healthy T3b == healthy T1 (same configuration by construction)
-        b = prof(profs, cond.replace('T3b', 'T1'), 'healthy', seed, key)
+    if b is None and 'T3b' in cond:  # healthy T3b == healthy T1 (same configuration by construction)
+        b = prof(profs, re.sub(r'_T3b(_p\d+)?', '_T1', cond), 'healthy', seed, key)
     return None if b is None else a - b
 
 
@@ -103,7 +110,7 @@ def make_fig(curves):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    pal = ['#257de0', '#f47230', '#00b894', '#8e44ad']
+    pal = ['#257de0', '#f47230', '#00b894', '#8e44ad', '#c0392b', '#f2a600', '#6a4ce2', '#ee7fac', '#2c3e50']
     fig, ax = plt.subplots(figsize=(7, 4.2))
     top = 0
     for k, (name, (m, sd, mr, pv, x_pv)) in enumerate(curves.items()):

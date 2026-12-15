@@ -195,8 +195,9 @@ def collect():
     # T3b changes the PD cortex only: healthy T3b == healthy T1 (same configuration), so T3b's PD - healthy uses the
     # healthy run of the matching T1 condition and seed (S2-LFP rerun)
     for (c, st, sd) in list(profs):
-        if 'T3b' in c and st == 'PD' and (c, 'healthy', sd) not in profs and (c.replace('T3b', 'T1'), 'healthy', sd) in profs:
-            profs[(c, 'healthy', sd)] = profs[(c.replace('T3b', 'T1'), 'healthy', sd)]
+        h = re.sub(r'_T3b(_p\d+)?', '_T1', c)
+        if 'T3b' in c and st == 'PD' and (c, 'healthy', sd) not in profs and (h, 'healthy', sd) in profs:
+            profs[(c, 'healthy', sd)] = profs[(h, 'healthy', sd)]
     return pd.DataFrame(rows), profs
 
 
@@ -293,10 +294,13 @@ def approx_s1():
 
 COND_NAMES = [('N600_skew_T1', 'S1 603, skew-normal PV+'), ('N1200_skew_T1', 'S1 1206, skew-normal PV+'),
               ('N600_pvalb_T1', 'S2 measured Pvalb'), ('N600_uniform_T1', 'S3 uniform PV+'),
-              ('N600_pvalb_T1_lfp', 'S2-LFP rerun (Pvalb)'), ('N600_pvalb_T3b_lfp', 'T3b Pvalb + motor ctx beta')]
+              ('N600_pvalb_T1_lfp', 'S2-LFP rerun (Pvalb)'), ('N600_pvalb_T3b_p180_lfp', 'T3b 180 deg, Pvalb (main)'),
+              ('N600_pvalb_T3b_lfp', 'T3b 0 deg, Pvalb (control)'), ('N600_uniform_T1_lfp', 'S3-LFP rerun (uniform)'),
+              ('N600_uniform_T3b_p180_lfp', 'T3b 180 deg, uniform PV+'), ('N1200_pvalb_T1', 'S2 1206, measured Pvalb')]
 # S4/S4u (T3) stopped and not interpreted (sweeps/out/sweetspot_T3_stopped); S5 skipped (S3: the hump follows density)
-COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2']  # reference palette, fixed order
-STYLES = ['-', '-', '--', ':', '-.', (0, (5, 1, 1, 1)), (0, (3, 1))]
+COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#c0392b', '#008a17', '#6a4ce2', '#8e6c3a',
+          '#2c3e50']  # fixed order, one per COND_NAMES entry
+STYLES = ['-', '-', '--', ':', '-.', '-', (0, (5, 1, 1, 1)), (0, (3, 1)), '-.', '--']
 TEXT, TEXT2, GRID = '#191919', '#666666', '#e6e6e6'
 
 
@@ -336,9 +340,9 @@ def make_figure(curves, profs):
                                        ('nu_m', 'PD - healthy absolute modulated output nu*m')]):
         ax = fig.add_subplot(gs[0, j * half:(j + 1) * half])
         style(ax)
-        # T3b has its own small multiples: its U-shaped raw beta would squash the overlay, and its nu*m is not
-        # meaningful (dorsal cells lock near antiphase to the population, so m < 0 there)
-        ov = [c for c in conds if 'T3b' not in c]
+        # T3b 0 deg (control) has its own small multiples only: its U-shaped raw beta would squash the overlay, and
+        # its nu*m is not meaningful (dorsal cells lock near antiphase to the population, so m < 0 there)
+        ov = [c for c in conds if c != 'N600_pvalb_T3b_lfp']  # 0 deg control only below
         # PV+ density of the two non-flat placements, scaled to the panel (no axis): background only
         rng = [np.nanmax(np.abs(curves[(c, 'PD-healthy', meas)][0] / np.nanmean(curves[(c, 'PD-healthy', meas)][0]) - 1))
                for c in ov]
@@ -359,7 +363,7 @@ def make_figure(curves, profs):
         ax.set_ylim(lo, hi)
         ax.set_xlim(0, 1)
         ax.set_title(title + '\neach profile / its own mean; dot = maximum; dashed = target 0.55-0.85\n'
-                     'grey: PV+ density (light skew-normal, dark Pvalb); T3b shown only below',
+                     'grey: PV+ density (light skew-normal, dark Pvalb); T3b 0 deg control only below',
                      fontsize=9, color=TEXT, loc='left')
         ax.set_xlabel('model axis (x = 1 labelled dorsolateral: assumption, Jeon 2022)', fontsize=8, color=TEXT2)
         ax.set_ylabel('value / profile mean', fontsize=8, color=TEXT2)
@@ -385,7 +389,7 @@ def make_figure(curves, profs):
                 ax.set_ylabel(('raw beta, Hz$^2$' if meas == 'raw_beta' else 'nu*m') + '\n(PD - healthy)', fontsize=8,
                               color=TEXT2)
             ax.text(0.02, 0.97, f'max {POS[ia]:.2f}', transform=ax.transAxes, fontsize=7, color=TEXT, va='top')
-            if meas == 'nu_m' and 'T3b' in c:
+            if meas == 'nu_m' and c == 'N600_pvalb_T3b_lfp':
                 ax.text(0.98, 0.97, 'not meaningful:\nm < 0 where cells lock\nantiphase to the population',
                         transform=ax.transAxes, fontsize=6.5, color=TEXT2, va='top', ha='right')
     fig.text(0.01, 0.005, 'Grey fill in the small multiples: PV+ density of that condition (kernel 0.12), scaled to the '
