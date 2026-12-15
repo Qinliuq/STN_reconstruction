@@ -2,7 +2,7 @@
 
 **Status: complete. S1 (603 and 1206 cells, exact), S2, S3, the S2/S3 ratio, T3b (replaces S4) at 180 deg (main,
 physiological phase) and 0 deg (control), the composition x input-topography 2x2 with LFP, and the S2 LFP rerun.
-S4 (T3) stopped and not interpreted; S5 skipped (see below). Measured Pvalb at 1206 cells: running.** 3 seeds, 3 s, single wiring.
+S4 (T3) stopped and not interpreted; S5 skipped (see below). Measured Pvalb at 1206 cells (S2 1206) done.** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -49,6 +49,9 @@ coordinates and relative to the PV+ density peak of the same condition.
   maximum). The monopolar maximum sits at 0.70-0.80 in every condition. So the monopolar and interior bipolar
   positions look set mostly by the field geometry, not by where the spikes carry most beta. Details in the LFP
   section below.
+- **(c') Measured Pvalb at 1206 cells: the maximum moves from 0.50 to 0.60 (0.60, 0.55, 0.60), still a flat interior
+  hump.** That is within placement noise (one fixed placement; no uniform control at 1206), so read it as "0.5-0.6",
+  not as a size effect. See S2 at 1206 cells.
 - **(g) Geometry caveat.** The total cell-density peak (0.40 at 603 cells, 0.55 at 1206) is sampling noise on a flat
   plateau (within 1% from 0.40 to 0.60), not discretisation. Maximum shifts of about +-0.1 between sizes are within
   that noise. See the caveat under S1.
@@ -200,6 +203,37 @@ of 3.4 (skew-normal 13.4).
 - **The LFP-like sums put the maximum at 0.45**, further ventral, again because total cell density peaks at 0.40.
 - S3 (uniform PV+) tests whether this middle maximum needs PV+ at all or comes from geometry: per-spike m peaks
   ventrally, and the cell-density taper differs at the two ends.
+
+### S2 at 1206 cells - does the 0.50 maximum hold? (`sweeps/sweetspot_pvalb1206.py`, no LFP)
+
+Measured Pvalb placement, 1206 cells, PD + healthy, 3 seeds. No silent cells or cells below 1 Hz in any run; no
+crashes. No bin has n_eff < 8.
+
+| measure (PD - healthy unless stated) | 603 cells | 1206 cells |
+|---|---|---|
+| spike raw beta: maximum (seeds) | 0.50 (0.50, 0.55, 0.50) | **0.60 (0.60, 0.55, 0.60)** |
+| relative to the PV+ density peak (603: 0.70; 1206: 0.65) | -0.20 | -0.05 |
+| relative to the sampled total-density peak (603: 0.40; 1206: 0.45) | +0.10 | +0.15 |
+| max/mean; dorsal end/max | 1.091; 0.865 | 1.089; 0.905 |
+| match 0.55-0.85 (interior, every seed) | no | yes (just) |
+| nu*m maximum (seeds) | 0.55 (0.50, 0.60, 0.50) | 0.55 (0.50, 0.50, 0.60) |
+| LFP-like (population-weighted) maximum | 0.45 | 0.55 |
+| PD rate maximum | 0.65 | 0.65 |
+| rate healthy / PD (Hz) | 12.5-12.6 / 24.5-24.8 | 12.5-12.6 / 24.5-24.8 |
+| population raw beta, PD (Hz^2) | 96-104 | 100-102 |
+| PPC, PD | 0.16-0.18 | 0.17 |
+
+Plainly: **the maximum stays interior and stays flat, but moves from 0.50 to 0.60**, which just enters the match
+window. The hump is as flat as before (max/mean 1.09), and the dorsal end is slightly higher relative to the maximum
+(0.905 vs 0.865). Two caveats keep this from being a size effect:
+- All runs share one placement (`seeds['loc']` = 1). The three seeds vary cortical and GPe inputs only, so their
+  agreement does not test placement noise. The geometry caveat (above) puts the sampled density peak anywhere in
+  0.40-0.60 over placement seeds, so a 0.10 shift is within that noise.
+- There is no uniform-PV+ control at 1206 cells, so the geometric hump cannot be divided out here as S2/S3 does at
+  603 cells. At 603 cells the composition tilt is +-6%; a tilt that size on a hump this flat can move the maximum by
+  about 0.1.
+
+So 0.50 vs 0.60 should be read as "an interior maximum near the middle, 0.5-0.6", not as a shift caused by size.
 
 ## S3 - uniform PV+
 
@@ -456,7 +490,7 @@ switch (`cfg.cell_density`, 12 bin weights, same N; default None = unchanged) st
 
 - Specs: `sweeps/sweetspot_common.py`, `sweeps/sweetspot.py` (S1-S3), `sweeps/sweetspot_lfp.py` (T3b, S2 LFP rerun),
   `sweeps/sweetspot_t3b180.py` (T3b at 180 deg, Pvalb and uniform, plus the uniform T1 LFP runs),
-  `sweeps/sweetspot_pvalb1206.py` (measured Pvalb at 1206 cells; chained after it by `sweeps/sweetspot_chain2.sh`),
+  `sweeps/sweetspot_pvalb1206.py` (measured Pvalb at 1206 cells, S2 1206; chained after it by `sweeps/sweetspot_chain2.sh`),
   `sweeps/sweetspot_s1206.py` (S1 at 1206), chained by `sweeps/sweetspot_chain.sh` (LFP runs at 2 jobs: about 4.8 GB each;
   three at once stalled into NEURON's nrn_timeout, and a same-seed rerun was clean). Switches: `cfg.ctx_motor_beta` (T3b; `phase_deg` 180 main, 0 control), `cfg.recordLFP` with `src/lfp_compat.py` (NetPyNE 1.1.1 LFP under
   NEURON 9), `cfg.cell_density` (unused). Config `F3b_T3` kept for the record (stopped runs).
