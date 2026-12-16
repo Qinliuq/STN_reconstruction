@@ -506,6 +506,36 @@ lies 0.20 dorsal of the spike-beta maximum (0.50), so the monopolar position is 
 either input. All these runs share one placement (`loc` = 1); the placement-seed runs test whether 0.70 belongs to
 this placement.
 
+### Placement seeds and soft boundary (`lfp_placement.py`, `placement.md`, `fig_placement.png`) - IN PROGRESS
+
+Measured Pvalb, 603 cells, PD + healthy, 3 input seeds, LFP on. Placement p: `seeds['loc']` = p, `seeds['conn']` =
+3 + p (p = 1 is every earlier run). Contacts -0.2 ... 1.2 (no cells beyond 0 and 1); "core" = contacts 0 ... 1,
+directly comparable with placement 1. Placement 2 complete (9 runs: no silent cells, none < 1 Hz, max 51 Hz, T3b phase
+check OK in all 3 runs); placement 3 and the shell runs are running.
+
+| condition | total / PV+ density peak | spike raw beta max (seeds) | monopolar max mid / above | bipolar core: which end wins (mid / above) | interior bipolar max mid / above |
+|---|---|---|---|---|---|
+| S2, placement 1 | 0.40 / 0.70 | 0.50 (0.50, 0.55, 0.50) | 0.70 / 0.70 | dorsal / dorsal | 0.15 / 0.15 |
+| S2, placement 2 | 0.55 / 0.70 | 0.50 (0.50, 0.55, 0.50) | 0.70 / 0.70 | dorsal (3/3) / both ends (2/3), dorsal (1/3) | 0.85 / 0.15 |
+| T3b-180, placement 1 | 0.40 / 0.70 | 0.95 (x3) | 0.70 / 0.80 | dorsal (3/3) / dorsal (3/3) | 0.65 / 0.85 |
+| T3b-180, placement 2 | 0.55 / 0.70 | 0.95 (x3) | 0.80 / 0.80 | dorsal (3/3) / dorsal (3/3) | 0.85 / 0.85 |
+
+Placement 2, so far:
+- **Spike beta does not move with placement.** S2 peaks at 0.50 (same seeds pattern), T3b-180 at 0.95, though the
+  total-density peak moved from 0.40 to 0.55.
+- **The monopolar peak stays at 0.70-0.80.** S2: 0.70 on both rows, as before. T3b-180: 0.80 on both rows (0.70/0.80
+  at placement 1). It again sits one contact either side of the PV+ density peak (0.70), and dorsal of the spike-beta
+  maximum in S2.
+- **The dorsal bipolar end wins under T3b in every seed.** Its pair (0.95) is 1.5-2.0x the interior maximum; the
+  ventral end pair is 0.06-0.15 of it. In S2 the dorsal end wins on the mid row, and on the above row both ends are
+  near-equal (ventral 1.04, dorsal 1.21 x the interior max), as uniform T1 did at placement 1. The interior bipolar
+  maximum jumps between the same dip-flanked positions (0.15, 0.65, 0.85), so it is not a stable feature.
+- **Hard boundary, extended row: the dorsal-end peak survives and does not move.** With contacts out to 1.2 and no
+  cells beyond 1, the bipolar maximum is still the 0.9-1.0 pair (0.95) in every run. The pair 1.0-1.1 drops to
+  0.08-0.10 (mid) / 0.34-0.37 (above) of it, and 1.1-1.2 to 0.00-0.05. Monopolar power beyond the ends is <= 0.02 of
+  the maximum. So the end peak is the last contact pair inside the cells, where the monopolar field falls fastest -
+  the shell runs test whether that fall survives a softer edge.
+
 ## S5 - cell-density gradient: skipped
 
 S3 already shows that the interior hump follows cell density. A ventromedial-high density gradient would only move the

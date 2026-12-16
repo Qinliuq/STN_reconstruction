@@ -8,6 +8,8 @@ Measured Pvalb, 603 cells, 3 input seeds; PD - healthy. Placement p: seeds loc =
 |---|---|---|---|---|---|---|---|---|
 | S2, placement 1 | 0.40 | 0.70 | 0.50 (0.50, 0.55, 0.50) | 0.78 | 0.70 (0.60, 0.30, 0.70) / 0.70 (0.70, 0.70, 0.70) | dorsal end (interior, dorsal end, dorsal end) / dorsal end (interior, dorsal end, dorsal end) | 0.15 / 0.15 | - |
 | T3b-180, placement 1 | 0.40 | 0.70 | 0.95 (0.95, 0.95, 0.95) | 0.17 | 0.70 (0.70, 0.70, 0.70) / 0.80 (0.80, 0.80, 0.80) | dorsal end (dorsal end, dorsal end, dorsal end) / dorsal end (dorsal end, dorsal end, dorsal end) | 0.65 / 0.85 | - |
+| S2, placement 2 | 0.55 | 0.70 | 0.50 (0.50, 0.55, 0.50) | 0.76 | 0.70 (0.70, 0.70, 0.70) / 0.70 (0.70, 0.70, 0.70) | dorsal end (dorsal end, dorsal end, dorsal end) / both ends (dorsal end, both ends, both ends) | 0.85 / 0.15 | - |
+| T3b-180, placement 2 | 0.55 | 0.70 | 0.95 (0.95, 0.95, 0.95) | 0.16 | 0.80 (0.80, 0.80, 0.80) / 0.80 (0.80, 0.80, 0.80) | dorsal end (dorsal end, dorsal end, dorsal end) / dorsal end (dorsal end, dorsal end, dorsal end) | 0.85 / 0.85 | - |
 
 ## Bipolar end pair / interior max, core contacts (ventral, dorsal)
 
@@ -15,3 +17,32 @@ Measured Pvalb, 603 cells, 3 input seeds; PD - healthy. Placement p: seeds loc =
 |---|---|---|
 | S2, placement 1 | ventral 0.79, dorsal 1.10 | ventral 0.85, dorsal 1.09 |
 | T3b-180, placement 1 | ventral 0.20, dorsal 2.96 | ventral 0.11, dorsal 2.02 |
+| S2, placement 2 | ventral 0.70, dorsal 1.45 | ventral 1.04, dorsal 1.21 |
+| T3b-180, placement 2 | ventral 0.06, dorsal 1.48 | ventral 0.15, dorsal 1.99 |
+
+## Extended row (-0.2 ... 1.2): does the dorsal-end bipolar peak survive, and where does it move?
+
+| condition | row | bipolar max (seeds) | pair 0.95 / inner max (0.15-0.85) | pairs beyond 1 / pair 0.95 | pair 0.05 / inner max | pairs below 0 / pair 0.05 | monopolar max | monopolar beyond the ends / max |
+|---|---|---|---|---|---|---|---|---|
+| S2, placement 2 | mid | 0.95 (0.95, 0.95, 0.95) | 1.45 | 1.05: 0.08, 1.15: 0.00 | 0.70 | -0.15: 0.00, -0.05: 0.36 | 0.70 | -0.2: 0.00, -0.1: 0.01, 1.1: 0.00, 1.2: 0.00 |
+| S2, placement 2 | above | 0.95 (0.95, 0.95, 0.95) | 1.21 | 1.05: 0.34, 1.15: 0.05 | 1.04 | -0.15: 0.01, -0.05: 0.30 | 0.70 | -0.2: 0.02, -0.1: 0.01, 1.1: 0.02, 1.2: 0.01 |
+| T3b-180, placement 2 | mid | 0.95 (0.95, 0.95, 0.95) | 1.48 | 1.05: 0.10, 1.15: 0.00 | 0.06 | -0.15: 0.01, -0.05: 0.36 | 0.80 | -0.2: 0.00, -0.1: 0.00, 1.1: 0.00, 1.2: 0.00 |
+| T3b-180, placement 2 | above | 0.95 (0.95, 0.95, 0.95) | 1.99 | 1.05: 0.37, 1.15: 0.05 | 0.15 | -0.15: 0.01, -0.05: 0.24 | 0.80 | -0.2: 0.00, -0.1: 0.00, 1.1: 0.02, 1.2: 0.00 |
+
+## Extended bipolar profile (PD - healthy, mean over seeds, / its maximum)
+
+| condition | row | -0.15 | -0.05 | 0.05 | 0.15 | 0.25 | 0.35 | 0.45 | 0.55 | 0.65 | 0.75 | 0.85 | 0.95 | 1.05 | 1.15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S2, placement 2 | mid | 0.00 | 0.17 | 0.48 | 0.52 | 0.12 | 0.06 | 0.14 | 0.08 | 0.21 | 0.24 | 0.69 | 1.00 | 0.08 | 0.00 |
+| S2, placement 2 | above | 0.01 | 0.26 | 0.86 | 0.83 | 0.17 | 0.06 | 0.07 | 0.08 | 0.06 | 0.09 | 0.62 | 1.00 | 0.34 | 0.05 |
+| T3b-180, placement 2 | mid | 0.00 | 0.01 | 0.04 | 0.07 | 0.01 | 0.11 | 0.28 | 0.19 | 0.41 | 0.04 | 0.68 | 1.00 | 0.10 | 0.00 |
+| T3b-180, placement 2 | above | 0.00 | 0.02 | 0.07 | 0.09 | 0.05 | 0.17 | 0.37 | 0.50 | 0.39 | 0.01 | 0.50 | 1.00 | 0.37 | 0.05 |
+
+## Cancelled fraction per pair, extended row, PD (mean over seeds)
+
+| condition | row | -0.15 | -0.05 | 0.05 | 0.15 | 0.25 | 0.35 | 0.45 | 0.55 | 0.65 | 0.75 | 0.85 | 0.95 | 1.05 | 1.15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S2, placement 2 | mid | 0.77 | -0.27 | 0.42 | 0.81 | 0.95 | 0.96 | 0.95 | 0.96 | 0.95 | 0.94 | 0.87 | 0.49 | 0.45 | 0.68 |
+| S2, placement 2 | above | 0.95 | 0.10 | 0.37 | 0.83 | 0.97 | 0.99 | 0.99 | 0.99 | 0.99 | 0.99 | 0.95 | 0.81 | 0.74 | 0.84 |
+| T3b-180, placement 2 | mid | 0.83 | -0.13 | 0.35 | 0.75 | 0.95 | 0.84 | 0.81 | 0.93 | 0.93 | 0.99 | 0.90 | 0.50 | 0.35 | 0.69 |
+| T3b-180, placement 2 | above | 0.98 | 0.61 | 0.30 | 0.78 | 0.93 | 0.87 | 0.86 | 0.92 | 0.96 | 1.00 | 0.95 | 0.79 | 0.66 | 0.73 |
