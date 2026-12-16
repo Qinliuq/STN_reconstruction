@@ -561,8 +561,8 @@ Plainly, over three placements:
 - **The interior bipolar maximum is not a stable feature.** It jumps between 0.15, 0.65 and 0.85 across placements,
   always beside the dip at 0.75 under T3b.
 - **Hard boundary, extended row: the end peak survives and does not move outward.** With contacts out to 1.2 and no
-  cells beyond 1, the bipolar maximum stays at the last pair inside the cells (0.9-1.0) in 11 of 12 row x condition
-  entries (the exception: S2 placement 3 mid row, ventral pair 0.0-0.1). The 1.0-1.1 pair is 0.08-0.40 of it, the
+  cells beyond 1, the bipolar maximum stays at the last pair inside the cells (0.9-1.0) in 7 of 8 row x condition
+  entries at placements 2-3 (the exception: S2 placement 3 mid row, ventral pair 0.0-0.1). The 1.0-1.1 pair is 0.08-0.40 of it, the
   1.1-1.2 pair <= 0.05; monopolar power beyond the ends is <= 0.02 of its maximum. So the end peak is the last contact
   pair inside the cells, where the monopolar field falls fastest.
 
