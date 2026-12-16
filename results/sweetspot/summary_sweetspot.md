@@ -480,6 +480,32 @@ Plainly:
   neither bipolar profile. A boundary maximum is what the proxy predicts. That it resembles the clinical dorsolateral
   border sweet spot is suggestive at most, given the 2-D geometry.
 
+### Monopolar interior peak: geometric? (reanalysis, no new runs)
+
+Monopolar LFP beta, PD - healthy, mean over 3 seeds, each profile divided by its own maximum (contacts 0, 0.1, ..., 1):
+
+| condition | row | maximum (seeds) | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| S2-LFP (Pvalb, T1) | mid | 0.70 (0.60, 0.30, 0.70) | 0.89 | 0.81 | 0.97 | **1.00** | 0.81 | 0.43 | 0.04 |
+| S2-LFP (Pvalb, T1) | above | 0.70 (0.70, 0.70, 0.70) | 0.81 | 0.87 | 0.94 | **1.00** | 0.86 | 0.46 | 0.12 |
+| S3-LFP (uniform, T1) | mid | 0.70 (0.70, 0.70, 0.70) | 0.77 | 0.77 | 0.72 | **1.00** | 0.64 | 0.32 | 0.03 |
+| S3-LFP (uniform, T1) | above | 0.70 (0.60, 0.70, 0.70) | 0.85 | 0.89 | 0.96 | **1.00** | 0.84 | 0.46 | 0.13 |
+| T3b 180, Pvalb | mid | 0.70 (0.70, 0.70, 0.70) | 0.13 | 0.25 | 0.56 | **1.00** | 0.91 | 0.46 | 0.04 |
+| T3b 180, Pvalb | above | 0.80 (0.80, 0.80, 0.80) | 0.13 | 0.28 | 0.58 | 0.96 | **1.00** | 0.55 | 0.14 |
+| T3b 180, uniform | mid | 0.70 (0.70, 0.70, 0.70) | 0.13 | 0.27 | 0.48 | **1.00** | 0.79 | 0.42 | 0.03 |
+| T3b 180, uniform | above | 0.80 (0.80, 0.80, 0.70) | 0.15 | 0.32 | 0.63 | 0.97 | **1.00** | 0.57 | 0.15 |
+| T3b 0, Pvalb (control) | above | 0.80 (0.80, 0.80, 0.80) | 0.15 | 0.24 | 0.52 | 0.94 | **1.00** | 0.53 | 0.12 |
+
+Plainly: **yes, the position of the T3b monopolar peak is geometric.** The uniform-PV+ T1 runs, whose spike beta is a
+flat hump peaking at 0.45-0.50, also put the monopolar maximum at 0.70 on both rows. So do the Pvalb T1 runs. Under
+T3b the mid-row peak is at the same 0.70, and the above-row peak is one contact further (0.80), with 0.70 at 0.94-0.97
+of it. What T3b changes is the *shape*: the monopolar profile rises steeply from 0.4 (0.13 of the max) instead of
+sitting on a broad plateau (0.77-0.89). The rise comes from the input; the turnover at 0.7-0.8 comes from the same
+geometric fall-off (0.9: 0.32-0.57; 1.0: 0.03-0.15) seen in every condition. In T1, the monopolar maximum (0.70) also
+lies 0.20 dorsal of the spike-beta maximum (0.50), so the monopolar position is not read off the spike profile in
+either input. All these runs share one placement (`loc` = 1); the placement-seed runs test whether 0.70 belongs to
+this placement.
+
 ## S5 - cell-density gradient: skipped
 
 S3 already shows that the interior hump follows cell density. A ventromedial-high density gradient would only move the
