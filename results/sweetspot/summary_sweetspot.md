@@ -512,7 +512,7 @@ Measured Pvalb, 603 cells, PD + healthy, 3 input seeds, LFP on. Placement p: `se
 3 + p (p = 1 is every earlier run). Contacts -0.2 ... 1.2 (no cells beyond 0 and 1); "core" = contacts 0 ... 1,
 directly comparable with placement 1. Placements 2 and 3: 18 runs, no silent cells, none < 1 Hz, max 52 Hz, T3b
 phase check OK in all 6 T3b runs. Rates match placement 1 (healthy median 10.4-10.8 Hz; PD T1 22.8-23.6; T3b 28.8-29.2).
-The shell runs (soft boundary) are running.
+The soft-boundary shell runs are reported below.
 
 | condition | total / PV+ density peak | spike raw beta max (seeds) | monopolar max mid / above (seeds) | bipolar: which end wins, mid / above (per seed) | interior bipolar max mid / above |
 |---|---|---|---|---|---|
@@ -565,6 +565,41 @@ Plainly, over three placements:
   entries at placements 2-3 (the exception: S2 placement 3 mid row, ventral pair 0.0-0.1). The 1.0-1.1 pair is 0.08-0.40 of it, the
   1.1-1.2 pair <= 0.05; monopolar power beyond the ends is <= 0.02 of its maximum. So the end peak is the last contact
   pair inside the cells, where the monopolar field falls fastest.
+
+#### Soft boundary: a low-beta shell (placement 2; `sweeps/sweetspot_shell.py`, `cfg.lfp_shell`)
+
+**Why cells, not a passive conductive region.** The LFP proxy is NEURON/NetPyNE's line-source approximation, which
+assumes one homogeneous, infinite medium (a single conductivity). A region of different conductivity beyond the
+nucleus cannot be represented without a different forward model, so the shell is made of cells.
+
+**The shell.** `cfg.lfp_shell = {'width': 0.2, 'stn_input': True}` adds 86 PV- cells (the same cell type), placed
+like the nucleus's end bins (0.3 x density) over -0.2 ... 0 and 1 ... 1.2 (axis -0.26 ... 0.04 and 0.94 ... 1.24 after
+the 0.05 jitter, with no reflection). Each gets its own F3b cortical input (healthy state, ~1600 arrivals/s, no motor
+beta, separate seed) and tonic healthy GPe (95 trains at 33.7 Hz, same STD synapse and weight as the nucleus), so it
+carries no beta drive of its own; it receives STN->STN-like input from nearby STN cells; it sends nothing back. Without
+the tonic GPe the shell cells fired ~95 Hz, so GPe was added (taken as-is from the healthy model, not tuned). Checks:
+STN spike trains are **bit-identical** with and without the shell in all 9 runs (so any LFP difference is the shell's
+own field); shell rates 9.0-10.4 Hz median (4.4-16.0), no silent cells, healthy 9.0-9.5 Hz vs PD 9.6-10.2 Hz.
+
+| placement 2 | row | bipolar max (seeds) | dorsal pair (0.95) / interior max | pair 1.0-1.1 / pair 0.95 | ventral pair (0.05) / interior max | monopolar max |
+|---|---|---|---|---|---|---|
+| S2, hard edge | mid | 0.95 (x3) | 1.45 | 0.08 | 0.70 | 0.70 |
+| S2 + shell | mid | 0.95 (x3) | 1.53 | 0.09 | 0.72 | 0.70 |
+| S2, hard edge | above | 0.95 (x3) | 1.21 | 0.34 | 1.04 | 0.70 |
+| S2 + shell | above | 0.95 (x3) | 1.21 | 0.34 | 1.05 | 0.70 |
+| T3b-180, hard edge | mid | 0.95 (x3) | 1.48 | 0.10 | 0.06 | 0.80 |
+| T3b-180 + shell | mid | 0.95 (x3) | 1.67 | 0.06 | 0.06 | 0.80 |
+| T3b-180, hard edge | above | 0.95 (x3) | 1.99 | 0.37 | 0.15 | 0.80 |
+| T3b-180 + shell | above | 0.95 (x3) | 2.01 | 0.35 | 0.14 | 0.80 |
+
+Plainly: **the dorsal-end bipolar peak survives the soft boundary and does not move.** With the shell it is still the
+0.9-1.0 pair in every seed and row, slightly *stronger* on the mid row (1.48 -> 1.67 x the interior maximum under
+T3b), and the pair reaching into the shell (1.0-1.1) stays small (0.06-0.35). Spike, monopolar and which-end results
+are unchanged. The reason is visible in the design: the shell has no beta drive and its rate barely changes between
+healthy and PD (+0.6-0.7 Hz), so in PD - healthy it adds almost nothing to the beta field. It softens the *cell*
+boundary, not the *beta* boundary - and the end peak sits where beta-carrying cells stop. A shell that itself carried
+PD beta (e.g. cortical or pallidal tissue next to the dorsolateral STN) would be a different question, and would need
+its own beta source - an assumption this model does not make.
 
 ## S5 - cell-density gradient: skipped
 
