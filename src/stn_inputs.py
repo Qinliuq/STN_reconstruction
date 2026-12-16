@@ -325,6 +325,117 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
               f"(arrivals {rates.min():.0f}-{rates.max():.0f} /s; corr(axis, arrivals) = {np.corrcoef(axis, rates)[0, 1]:.2f})")
 
 
+
+def shell_locs(cfg, nMain):
+    """LFP soft-boundary shell (results/sweetspot; cfg.lfp_shell, off by default): cells continuing the STN cell band
+    beyond both ends of the axis, axis -w..0 and 1..1+w (w = cfg.lfp_shell['width'], default 0.2), at the density of
+    the end bins (0.3 x num/10 cells per 1/12 of axis, as generate_locs), x and y = centre + N(0, 0.05) without
+    reflection, z uniform. Own RNG ([seeds['loc'], 77]), so the STN cells' positions are unchanged."""
+    spec = cfg.lfp_shell
+    w = float(spec.get('width', 0.2))
+    perBin = 0.3 * nMain / 10
+    nSide = int(round(perBin * w * 12))
+    rng = np.random.default_rng([cfg.seeds['loc'], 77])
+    locs = []
+    for lo in (-w, 1.0):
+        c = rng.uniform(lo, lo + w, nSide)
+        x, y, z = c + rng.normal(0, 0.05, nSide), c + rng.normal(0, 0.05, nSide), rng.uniform(0, 1, nSide)
+        locs += [{'xnorm': float(a), 'ynorm': float(b), 'znorm': float(d)} for a, b, d in zip(x, y, z)]
+    return locs
+
+
+def add_lfp_shell(netParams, cfg, nMain):
+    """Adds the shell population 'SHELL_pop' (PV- STN cells; shell_locs) with its own cortical input: the same
+    cortical model and state as the STN cells (F3b trains, unitary conductance, rate x ctx_rate_scale, sites per
+    cfg.ctx_placement), uniform rate, no T3b motor beta, seed ctx_seed + 1000, so the STN cells' arrivals are
+    unchanged. GPeFeedback uses STN_POPS only; the shell's tonic, beta-free GPe input is add_shell_gpe (init.py). STN -> shell excitation by the STN-STN distance rule
+    if cfg.lfp_shell['stn_input'] (default True); no shell -> STN connection, so the STN network's activity is
+    unchanged. Call after add_cortical_input and the STN-STN rules (shell gids come after every STN and Ctx gid)."""
+    locs = shell_locs(cfg, nMain)
+    n = len(locs)
+    netParams.popParams['SHELL_pop'] = {'cellType': 'PVN_cell', 'cellsList': locs}
+    ctxModel, _ = input_models(cfg)
+    params = dataclasses.replace(ctxModel.STATES[cfg.ctx_state], **cfg.ctx_overrides)
+    nCtxTrains = getattr(cfg, 'ctx_n_trains', None)
+    if nCtxTrains:
+        params = dataclasses.replace(params, conductance_nS=float(cfg.ctx_unitary_nS),
+                                     rate_hz=params.rate_hz * float(getattr(cfg, 'ctx_rate_scale', 1.0)))
+    seed = cfg.ctx_seed + 1000
+    nAssemblies = max(1, math.ceil(n / cfg.ctx_cells_per_assembly))
+    time_s, neuron_id, _ = ctxModel.generate_arrivals(n_neurons=n, duration_s=cfg.duration / 1000, dt_s=cfg.ctx_dt,
+                                                      params=params, n_assemblies=nAssemblies, seed=seed)
+    time_ms = time_s * 1000
+    weight = params.conductance_nS * 1e-3
+    ctxPlace = getattr(cfg, 'ctx_placement', None)
+    if ctxPlace:
+        info = section_info(None)
+        placeRng = np.random.default_rng([seed, 2])
+        bySite = {}
+        for i in range(n):
+            tt = time_ms[neuron_id == i]
+            if nCtxTrains:
+                trainSites = np.array(synapse_sites(info, ctxPlace, int(nCtxTrains), placeRng, kind='ctx'))
+                sites = trainSites[np.random.default_rng([seed, 3, i]).integers(int(nCtxTrains), size=len(tt))]
+            else:
+                sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
+            for st in np.unique(sites):
+                bySite.setdefault(st, [[] for _ in range(n)])[i] = separate_coincident(tt[sites == st]).tolist()
+        for st, spk in sorted(bySite.items()):
+            netParams.popParams[f'CtxShell_{st}'] = {'cellModel': 'VecStim', 'numCells': n, 'spkTimes': spk}
+            netParams.connParams[f'CtxShell->SHELL_{st}'] = {'preConds': {'pop': f'CtxShell_{st}'}, 'postConds': {'pop': 'SHELL_pop'},
+                                                            'connList': [[i, i] for i in range(n)], 'synMech': 'glut',
+                                                            'weight': weight, 'delay': cfg.ctx_delay, 'sec': st, 'loc': 0.5}
+    else:
+        spk = [separate_coincident(time_ms[neuron_id == i]).tolist() for i in range(n)]
+        netParams.popParams['CtxShell'] = {'cellModel': 'VecStim', 'numCells': n, 'spkTimes': spk}
+        netParams.connParams['CtxShell->SHELL'] = {'preConds': {'pop': 'CtxShell'}, 'postConds': {'pop': 'SHELL_pop'},
+                                                  'connList': [[i, i] for i in range(n)], 'synMech': 'glut',
+                                                  'weight': weight, 'delay': cfg.ctx_delay, 'sec': 'soma', 'loc': 0.5}
+    ax = np.array([(l['xnorm'] + l['ynorm']) / 2 for l in locs])
+    print(f"LFP shell: {n} PV- cells at axis {ax.min():.2f}..{ax[ax < 0.5].max():.2f} and {ax[ax > 0.5].min():.2f}.."
+          f"{ax.max():.2f}; cortical input {len(time_ms) / n / (cfg.duration / 1000):.0f} /s per cell (seed {seed}), "
+          f"tonic healthy GPe (add_shell_gpe), STN -> shell input {'on' if cfg.lfp_shell.get('stn_input', True) else 'off'}")
+    return n
+
+
+def add_shell_gpe(sim, cfg, synMech):
+    """Tonic, beta-free GPe input to the LFP shell (cfg.lfp_shell): each shell cell gets cfg.gpe_n_trains independent
+    Poisson trains at the HEALTHY open-loop GPe rate (gpe_openloop.STATES['healthy'], 33.7 Hz) onto Exp2SynD synapses
+    with the STN cells' unitary conductance (cfg.gpe_unitary_nS x healthy synapse_scale), depression (cfg.gpe_std,
+    R0 = Poisson steady state) and sites (cfg.gpe_placement); the same in PD and healthy runs (the shell stays healthy
+    tissue). NetStims seeded per (cell, train) with Random123 (gpe_seed + 5000). Called in init.py after sim.create."""
+    if 'SHELL_pop' not in sim.net.pops:
+        return
+    st = gpe_openloop.STATES['healthy']
+    rate, nT = float(st['rate_hz']), int(cfg.gpe_n_trains)
+    std = getattr(cfg, 'gpe_std', None) or {}
+    U, tauRec = float(std.get('U', 0.0)), float(std.get('tau_rec_ms', 1e9))
+    R0 = 1.0 / (1.0 + U * rate * tauRec / 1000.0) if U > 0 else 1.0
+    kin = {'e': synMech['e'], 'tau1': synMech['tau1'], 'tau2': synMech['tau2'], **(getattr(cfg, 'gpe_kinetics', None) or {})}
+    w = float(cfg.gpe_unitary_nS) * float(st.get('synapse_scale', 1.0)) * 1e-3
+    placeRng = np.random.default_rng(cfg.gpe_seed + 5000)
+    cells = {c.gid: c for c in sim.net.cells}
+    keep = []
+    for gid in sim.net.pops['SHELL_pop'].cellGids:
+        cell = cells[gid]
+        synBySec = {}
+        for k, sec in enumerate(synapse_sites(cell, cfg.gpe_placement, nT, placeRng, kind='gpe')):
+            if sec not in synBySec:
+                syn = h.Exp2SynD(cell.secs[sec]['hObj'](0.5))
+                syn.e, syn.tau1, syn.tau2 = kin['e'], kin['tau1'], kin['tau2']
+                syn.U, syn.tau_rec, syn.R0 = U, tauRec, R0
+                synBySec[sec] = syn
+                keep.append(syn)
+            ns = h.NetStim()
+            ns.interval, ns.number, ns.start, ns.noise = 1000.0 / rate, 1e9, 0.0, 1.0
+            ns.noiseFromRandom123(gid, k, cfg.gpe_seed + 5000)
+            nc = h.NetCon(ns, synBySec[sec])
+            nc.weight[0], nc.delay = w, 1.0
+            keep += [ns, nc]
+    sim._shellGpe = keep
+    print(f"LFP shell GPe: {len(sim.net.pops['SHELL_pop'].cellGids)} cells x {nT} healthy Poisson trains at {rate} Hz, "
+          f"{w * 1e3:.2f} nS, R0 {R0:.4f} (no beta)")
+
 # ------------------------------------------------ GPe ------------------------------------------------
 def gabaScale0(cfg, cellType):
     # per-type GPe->STN factor used for the coverage normalization's population mean (cfg.gpe_gaba_scale)

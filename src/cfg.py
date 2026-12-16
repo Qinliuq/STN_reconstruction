@@ -144,6 +144,9 @@ cfg.ctx_motor_beta = None
 # LFP proxy contacts (results/sweetspot): axis position and row label of each cfg.recordLFP contact (logging only)
 cfg.lfp_contact_axis = []
 cfg.lfp_contact_row = []
+# LFP soft-boundary shell (results/sweetspot): PV- cells beyond both axis ends, e.g. {'width': 0.2, 'stn_input': True};
+# own beta-free cortical input, tonic healthy GPe, receive-only STN -> shell excitation (stn_inputs.add_lfp_shell). None = off
+cfg.lfp_shell = None
 
 # pharmacology: factor per conductance scale applied to all STN cells, e.g. {'gKir': 0.5} = 50% Kir block;
 # prefix with PVP_ / PVN_ to block in one cell type only, e.g. {'PVP_gKir': 0.5}

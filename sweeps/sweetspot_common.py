@@ -33,10 +33,11 @@ T3B_PD180 = {'ctx_motor_beta': {'depth_mean': 0.2, 'phase_deg': 180.0}}
 SIZE = (850, 850, 100)  # cfg.sizeX/Y/Z (um); axis = (xnorm + ynorm) / 2, so contacts on the diagonal sit at axis f
 
 
-def lfp_contacts(step=0.1, rows=(('mid', 0.5),)):
+def lfp_contacts(step=0.1, rows=(('mid', 0.5),), lo=0.0, hi=1.0):
     """LFP proxy contacts (NetPyNE recordLFP, line-source): one row along the model axis at `step` spacing, axis
-    0..1, on the diagonal x = y = f * size, at depth z = zfrac * sizeZ for each row (zfrac 0.5 = mid-slab)."""
-    f = [round(i * step, 6) for i in range(int(round(1 / step)) + 1)]
+    lo..hi (default 0..1; the 'soft boundary' runs use -0.2..1.2, i.e. 0.2 beyond both ends, where there are no
+    cells), on the diagonal x = y = f * size, at depth z = zfrac * sizeZ for each row (zfrac 0.5 = mid-slab)."""
+    f = [round(lo + i * step, 6) for i in range(int(round((hi - lo) / step)) + 1)]
     pts, ax, row = [], [], []
     for name, zf in rows:
         for v in f:
@@ -55,3 +56,10 @@ def cond(n, state, placement='skew', topo='T1', extra=None, tag=''):
     label = f'N{n}_{state}_{placement}_{"T3b_p180" if topo == "T3b180" else topo}{tag}'
     return {'label': label, 'group': 'healthy' if state == 'healthy' else 'parkinsonian', 'x': n, 'cfg': c,
             'placement': placement, 'topo': topo}
+
+
+# Placement seeds (results/sweetspot, "placement seeds"): cell positions and PV+ assignment (seeds['loc']) and the
+# STN-STN wiring (seeds['conn']) together. Placement p uses loc = p, conn = 3 + p, so p = 1 is the network of every
+# earlier run (loc 1, conn 4); stim and cell seeds stay at NetPyNE's default 1. Input seeds vary as before.
+def placement_seeds(p):
+    return {'seeds': {'conn': 3 + p, 'stim': 1, 'loc': p, 'cell': 1}}

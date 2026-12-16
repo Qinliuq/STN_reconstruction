@@ -329,6 +329,14 @@ def save_metrics(sim, cfg, gpe=None):
                             contacts=np.asarray(cfg.recordLFP, dtype=float), dt_ms=float(cfg.recordStep),
                             contact_axis=np.asarray(getattr(cfg, 'lfp_contact_axis', []), dtype=float),
                             contact_row=np.asarray(getattr(cfg, 'lfp_contact_row', []), dtype=object))
+    if 'SHELL_pop' in sim.net.pops:  # LFP soft-boundary shell (cfg.lfp_shell): its spikes and positions, saved apart
+        sg = list(sim.net.pops['SHELL_pop'].cellGids)
+        cells = {c.gid: c for c in sim.net.cells}
+        spk, spkt = np.array(sim.allSimData['spkid']), np.array(sim.allSimData['spkt'])
+        sel = np.isin(spk, sg)
+        np.savez_compressed(f'{cfg.filename}_shell.npz', spkid=spk[sel].astype(np.int32), spkt=spkt[sel],
+                            gids=np.array(sg, dtype=np.int32), t0=cfg.metrics_t0, t1=cfg.duration,
+                            axis=np.array([(cells[g].tags['xnorm'] + cells[g].tags['ynorm']) / 2 for g in sg]))
     np.savez_compressed(f'{cfg.filename}_spikes.npz', **d)
     return write_metrics(d, cfg.filename)
 

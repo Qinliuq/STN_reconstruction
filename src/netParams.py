@@ -74,6 +74,18 @@ netParams.connParams['PVP->all'] = {'synMech': 'glut', 'preConds': {'pop': 'PVP_
 
 netParams.connParams['PVN->all'] = {'synMech': 'glut', 'preConds': {'pop': 'PVN_pop'}, 'postConds': {'pop': ['PVP_pop', 'PVN_pop']}, 'probability': f'exp(-dist_3D/probLengthConst) * {stnStnP!r}', 'weight': cfg.stn_stn_weight, 'delay': 0.5} # exp(-dist_3D/probLengthConst) * 0.25'
 
+# LFP soft-boundary shell (cfg.lfp_shell, off by default; results/sweetspot): PV- cells beyond both axis ends with their
+# own (beta-free) cortical input, tonic healthy GPe input (init.py, stn_inputs.add_shell_gpe), receive-only STN -> shell
+# excitation by the STN-STN rule (stn_inputs.add_lfp_shell); no shell -> STN connection
+if getattr(cfg, 'lfp_shell', None):
+    from stn_inputs import add_lfp_shell
+    add_lfp_shell(netParams, cfg, _nSTN)
+    if cfg.lfp_shell.get('stn_input', True):
+        for _pre in ('PVP', 'PVN'):
+            netParams.connParams[f'{_pre}->shell'] = {'synMech': 'glut', 'preConds': {'pop': f'{_pre}_pop'}, 'postConds': {'pop': 'SHELL_pop'},
+                                                      'probability': f'exp(-dist_3D/probLengthConst) * {stnStnP!r}',
+                                                      'weight': cfg.stn_stn_weight, 'delay': 0.5}
+
 # ------------------------------------------------ CONNECTIONS ------------------------------------------------
 # to be defined..
 
