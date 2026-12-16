@@ -296,11 +296,12 @@ COND_NAMES = [('N600_skew_T1', 'S1 603, skew-normal PV+'), ('N1200_skew_T1', 'S1
               ('N600_pvalb_T1', 'S2 measured Pvalb'), ('N600_uniform_T1', 'S3 uniform PV+'),
               ('N600_pvalb_T1_lfp', 'S2-LFP rerun (Pvalb)'), ('N600_pvalb_T3b_p180_lfp', 'T3b 180 deg, Pvalb (main)'),
               ('N600_pvalb_T3b_lfp', 'T3b 0 deg, Pvalb (control)'), ('N600_uniform_T1_lfp', 'S3-LFP rerun (uniform)'),
-              ('N600_uniform_T3b_p180_lfp', 'T3b 180 deg, uniform PV+'), ('N1200_pvalb_T1', 'S2 1206, measured Pvalb')]
+              ('N600_uniform_T3b_p180_lfp', 'T3b 180 deg, uniform PV+'), ('N1200_pvalb_T1', 'S2 1206, measured Pvalb'),
+              ('N1200_uniform_T1', 'S3 1206, uniform PV+')]
 # S4/S4u (T3) stopped and not interpreted (sweeps/out/sweetspot_T3_stopped); S5 skipped (S3: the hump follows density)
 COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#c0392b', '#008a17', '#6a4ce2', '#8e6c3a',
-          '#2c3e50']  # fixed order, one per COND_NAMES entry
-STYLES = ['-', '-', '--', ':', '-.', '-', (0, (5, 1, 1, 1)), (0, (3, 1)), '-.', '--']
+          '#2c3e50', '#7f8c8d']  # fixed order, one per COND_NAMES entry
+STYLES = ['-', '-', '--', ':', '-.', '-', (0, (5, 1, 1, 1)), (0, (3, 1)), '-.', '--', ':']
 TEXT, TEXT2, GRID = '#191919', '#666666', '#e6e6e6'
 
 

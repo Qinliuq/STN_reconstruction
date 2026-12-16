@@ -28,7 +28,9 @@ PAIRS = [('N600_pvalb_T1', 'N600_uniform_T1', 'S2 / S3'), ('N600_skew_T1', 'N600
          ('N600_pvalb_T3b_lfp', 'N600_pvalb_T1_lfp', 'T3b 0 control / S2-LFP (Pvalb)'),
          # composition under T3b 180, and under T1 with the LFP reruns: the 2 x 2
          ('N600_pvalb_T3b_p180_lfp', 'N600_uniform_T3b_p180_lfp', 'Pvalb / uniform at T3b 180'),
-         ('N600_pvalb_T1_lfp', 'N600_uniform_T1_lfp', 'Pvalb / uniform at T1 (LFP reruns)')]
+         ('N600_pvalb_T1_lfp', 'N600_uniform_T1_lfp', 'Pvalb / uniform at T1 (LFP reruns)'),
+         # composition at 1206 cells: the measured-Pvalb 0.5-0.6 hump with the 1206 geometry divided out
+         ('N1200_pvalb_T1', 'N1200_uniform_T1', 'Pvalb / uniform at 1206 (S2 / S3)')]
 
 
 def prof(profs, cond, state, seed, key):
@@ -110,7 +112,7 @@ def make_fig(curves):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    pal = ['#257de0', '#f47230', '#00b894', '#8e44ad', '#c0392b', '#f2a600', '#6a4ce2', '#ee7fac', '#2c3e50']
+    pal = ['#257de0', '#f47230', '#00b894', '#8e44ad', '#c0392b', '#f2a600', '#6a4ce2', '#ee7fac', '#2c3e50', '#7f8c8d']
     fig, ax = plt.subplots(figsize=(7, 4.2))
     top = 0
     for k, (name, (m, sd, mr, pv, x_pv)) in enumerate(curves.items()):
