@@ -127,11 +127,11 @@ per seed (min-max) and seeds up for the five criteria.
 |---|---|---|---|
 | GPe (after depression) | 8.76 | 12.38 | x1.41 |
 | cortex (mean) | 5.98 | 4.16 | x0.70 |
-| cortex (fluctuation SD, shot-noise estimate) | 1 | x4.6 x sqrt(0.7) | about x3.8 |
+| cortex (fluctuation SD, shot-noise estimate) | 1 | sqrt(20.8 x 0.49) | about x3.2 |
 
 PD rate rises against 1.4x the healthy inhibition and 0.7x the mean excitation. The correlation multiplies the
 cortical conductance variance by 1 + (N - 1) c = 20.8 at c = 0.2. With the x0.7 weight (variance x0.49 per event) and
-the same arrival rate, the SD is about 3.8x healthy.
+the same arrival rate, the variance is x10.2 and the SD about 3.2x healthy.
 
 **I1 stress test (K_ATP on top, report only).** The pass survives: rate x1.48-1.56, burst rate x9.1-11.6, beta and sync
 up 5/5; no cell below 1 Hz (lowest 12.4 Hz). K_ATP lowers the PD rate by about 5% (20.9 -> 19.8 Hz).
