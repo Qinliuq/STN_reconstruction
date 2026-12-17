@@ -1,0 +1,8 @@
+,gpe_arr_hz_PVP,gpe_arr_hz_PVP,gpe_g_nS_per_s_PVP,gpe_g_nS_per_s_PVP,gpe_arr_hz_PVN,gpe_arr_hz_PVN,gpe_g_nS_per_s_PVN,gpe_g_nS_per_s_PVN
+,mean,std,mean,std,mean,std,mean,std
+label,,,,,,,,
+E_P0_graded,92.58,8.207,203.3,10.48,84.12,4.157,147.9,7.197
+E_P0_uniform,93.77,8.286,205.8,11.02,84.33,3.562,148,6.77
+E_P0_uniform05,93.49,7.866,205,8.946,83.52,3.863,146.9,7.163
+E_healthy,99.02,7.709,109.1,4.92,88.76,3.784,78.01,3.493
+E_healthy20,,,,,,,,

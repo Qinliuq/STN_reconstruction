@@ -1,0 +1,357 @@
+healthy PPC pooled over 5 seeds: all 0.2788, PV+ 0.2187, PV- 0.2945 (valid cells 58); per-seed valid: 5/5
+configuration(s): ['F3b']
+config        pd_state                 group      readout  n  paired  healthy       pd     diff      se         z    rel_pct
+   F3b         hcn0.75               primary    norm_beta  5    True  0.30456  0.29644 -0.00812 0.00314  -2.58540   -2.66675
+   F3b         hcn0.75               primary          ppc  5   False  0.27877  0.27874 -0.00003 0.00717  -0.00362   -0.00931
+   F3b         hcn0.75               primary    beta_frac  5    True  0.60105  0.60074 -0.00031 0.00426  -0.07302   -0.05179
+   F3b         hcn0.75               primary         sync  5    True  0.05445  0.05396 -0.00048 0.00049  -0.99439   -0.88850
+   F3b         hcn0.75               primary       bursts  5    True  0.03954  0.04434  0.00480 0.00206   2.32469   12.13720
+   F3b         hcn0.75               primary     rate_PVP  5    True 14.29333 14.38667  0.09333 0.07180   1.29987    0.65299
+   F3b         hcn0.75               primary     rate_PVN  5    True  6.83826  6.92522  0.08696 0.02764   3.14658    1.27162
+   F3b         hcn0.75               primary          num  5    True  6.45746  6.43957 -0.01789 0.03544  -0.50471   -0.27700
+   F3b         hcn0.75 raw (comparison only) raw_beta_pow  5    True  0.07492  0.07471 -0.00021 0.00062  -0.34122   -0.28100
+   F3b         hcn0.75 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002 -0.00000 0.00000  -0.47859   -0.44274
+   F3b         hcn0.75 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005 -0.00000 0.00000  -1.01416   -1.63012
+   F3b         hcn0.75 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000   0.02838    0.03537
+   F3b          hcn0.5               primary    norm_beta  5    True  0.30456  0.29522 -0.00934 0.00616  -1.51716   -3.06771
+   F3b          hcn0.5               primary          ppc  5   False  0.27877  0.27387 -0.00491 0.00689  -0.71219   -1.75956
+   F3b          hcn0.5               primary    beta_frac  5    True  0.60105  0.60392  0.00288 0.00802   0.35875    0.47841
+   F3b          hcn0.5               primary         sync  5    True  0.05445  0.05507  0.00063 0.00077   0.81642    1.15288
+   F3b          hcn0.5               primary       bursts  5    True  0.03954  0.04545  0.00591 0.00209   2.82360   14.95372
+   F3b          hcn0.5               primary     rate_PVP  5    True 14.29333 14.52000  0.22667 0.05518   4.10803    1.58582
+   F3b          hcn0.5               primary     rate_PVN  5    True  6.83826  7.08348  0.24522 0.02083  11.77045    3.58596
+   F3b          hcn0.5               primary          num  5    True  6.45746  6.54451  0.08705 0.06531   1.33291    1.34808
+   F3b          hcn0.5 raw (comparison only) raw_beta_pow  5    True  0.07492  0.07711  0.00219 0.00094   2.32037    2.92162
+   F3b          hcn0.5 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002  0.00000 0.00000   2.12641    2.92321
+   F3b          hcn0.5 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005  0.00000 0.00000   1.18560    1.81280
+   F3b          hcn0.5 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000   1.67998    3.20408
+   F3b            hcn0               primary    norm_beta  5    True  0.30456  0.28288 -0.02169 0.01014  -2.13840   -7.12067
+   F3b            hcn0               primary          ppc  5   False  0.27877  0.26277 -0.01600 0.01039  -1.53987   -5.73794
+   F3b            hcn0               primary    beta_frac  5    True  0.60105  0.60681  0.00576 0.00793   0.72665    0.95903
+   F3b            hcn0               primary         sync  5    True  0.05445  0.05340 -0.00104 0.00112  -0.93094   -1.91810
+   F3b            hcn0               primary       bursts  5    True  0.03954  0.05427  0.01473 0.00298   4.95059   37.25556
+   F3b            hcn0               primary     rate_PVP  5    True 14.29333 14.96667  0.67333 0.09393   7.16871    4.71082
+   F3b            hcn0               primary     rate_PVN  5    True  6.83826  7.40696  0.56870 0.03796  14.98015    8.31638
+   F3b            hcn0               primary          num  5    True  6.45746  6.66550  0.20804 0.12302   1.69107    3.22173
+   F3b            hcn0 raw (comparison only) raw_beta_pow  5    True  0.07492  0.08058  0.00565 0.00225   2.50854    7.54402
+   F3b            hcn0 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002  0.00000 0.00000   2.27556    7.53777
+   F3b            hcn0 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005  0.00000 0.00000   1.95868    7.42102
+   F3b            hcn0 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000   2.13641    7.34508
+   F3b          kir0.8               primary    norm_beta  5    True  0.30456  0.30254 -0.00202 0.00499  -0.40523   -0.66417
+   F3b          kir0.8               primary          ppc  5   False  0.27877  0.28501  0.00624 0.00844   0.73943    2.23755
+   F3b          kir0.8               primary    beta_frac  5    True  0.60105  0.61069  0.00964 0.00441   2.18576    1.60385
+   F3b          kir0.8               primary         sync  5    True  0.05445  0.05727  0.00282 0.00056   5.06772    5.18761
+   F3b          kir0.8               primary       bursts  5    True  0.03954  0.03872 -0.00082 0.00200  -0.41113   -2.07758
+   F3b          kir0.8               primary     rate_PVP  5    True 14.29333 14.77333  0.48000 0.07717   6.21985    3.35821
+   F3b          kir0.8               primary     rate_PVN  5    True  6.83826  7.25739  0.41913 0.03338  12.55447    6.12920
+   F3b          kir0.8               primary          num  5    True  6.45746  6.77460  0.31714 0.03967   7.99373    4.91127
+   F3b          kir0.8 raw (comparison only) raw_beta_pow  5    True  0.07492  0.08262  0.00770 0.00070  11.06180   10.27738
+   F3b          kir0.8 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002  0.00000 0.00000  11.25569   10.87602
+   F3b          kir0.8 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00005  0.00000 0.00000   3.18125    6.09842
+   F3b          kir0.8 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00000 0.00000  11.47959   12.82627
+   F3b          kir0.5               primary    norm_beta  5    True  0.30456  0.30310 -0.00147 0.00933  -0.15711   -0.48131
+   F3b          kir0.5               primary          ppc  5   False  0.27877  0.28535  0.00658 0.00745   0.88240    2.35875
+   F3b          kir0.5               primary    beta_frac  5    True  0.60105  0.63054  0.02949 0.01526   1.93272    4.90721
+   F3b          kir0.5               primary         sync  5    True  0.05445  0.06171  0.00726 0.00110   6.61806   13.33628
+   F3b          kir0.5               primary       bursts  5    True  0.03954  0.03748 -0.00206 0.00151  -1.36364   -5.21209
+   F3b          kir0.5               primary     rate_PVP  5    True 14.29333 15.82000  1.52667 0.09153  16.67938   10.68097
+   F3b          kir0.5               primary     rate_PVN  5    True  6.83826  7.89913  1.06087 0.05689  18.64824   15.51373
+   F3b          kir0.5               primary          num  5    True  6.45746  7.33863  0.88117 0.10927   8.06406   13.64577
+   F3b          kir0.5 raw (comparison only) raw_beta_pow  5    True  0.07492  0.09683  0.02191 0.00237   9.25796   29.24253
+   F3b          kir0.5 raw (comparison only) raw_pair_all  5    True  0.00002  0.00003  0.00001 0.00000   9.02301   31.16910
+   F3b          kir0.5 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00006  0.00001 0.00000   5.48598   22.94081
+   F3b          kir0.5 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00002  0.00001 0.00000  10.85922   33.84304
+   F3b            kir0               primary    norm_beta  5    True  0.30456  0.30306 -0.00150 0.00865  -0.17391   -0.49382
+   F3b            kir0               primary          ppc  5   False  0.27877  0.28307  0.00430 0.00906   0.47415    1.54164
+   F3b            kir0               primary    beta_frac  5    True  0.60105  0.64964  0.04860 0.01092   4.45137    8.08508
+   F3b            kir0               primary         sync  5    True  0.05445  0.07046  0.01602 0.00078  20.55325   29.42322
+   F3b            kir0               primary       bursts  5    True  0.03954  0.03835 -0.00118 0.00113  -1.04733   -2.99301
+   F3b            kir0               primary     rate_PVP  5    True 14.29333 17.42000  3.12667 0.15542  20.11746   21.87500
+   F3b            kir0               primary     rate_PVN  5    True  6.83826  9.07826  2.24000 0.08220  27.25049   32.75687
+   F3b            kir0               primary          num  5    True  6.45746  8.31354  1.85609 0.06830  27.17697   28.74332
+   F3b            kir0 raw (comparison only) raw_beta_pow  5    True  0.07492  0.12315  0.04823 0.00302  15.99202   64.37312
+   F3b            kir0 raw (comparison only) raw_pair_all  5    True  0.00002  0.00003  0.00001 0.00000  15.61726   68.64289
+   F3b            kir0 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00007  0.00002 0.00000   6.62047   51.22212
+   F3b            kir0 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00003  0.00001 0.00000  16.52129   76.67670
+   F3b          cat0.9               primary    norm_beta  5    True  0.30456  0.32176  0.01719 0.01269   1.35443    5.64555
+   F3b          cat0.9               primary          ppc  5   False  0.27877  0.30056  0.02179 0.00571   3.81407    7.81789
+   F3b          cat0.9               primary    beta_frac  5    True  0.60105  0.57653 -0.02452 0.01216  -2.01587   -4.07933
+   F3b          cat0.9               primary         sync  5    True  0.05445  0.04610 -0.00834 0.00137  -6.10667  -15.31872
+   F3b          cat0.9               primary       bursts  5    True  0.03954  0.02998 -0.00956 0.00125  -7.67304  -24.18487
+   F3b          cat0.9               primary     rate_PVP  5    True 14.29333 12.11333 -2.18000 0.10414 -20.93403  -15.25187
+   F3b          cat0.9               primary     rate_PVN  5    True  6.83826  5.50783 -1.33043 0.05702 -23.33228  -19.45575
+   F3b          cat0.9               primary          num  5    True  6.45746  5.44993 -1.00753 0.12261  -8.21736  -15.60252
+   F3b          cat0.9 raw (comparison only) raw_beta_pow  5    True  0.07492  0.05453 -0.02039 0.00267  -7.65032  -27.21793
+   F3b          cat0.9 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000  -7.18572  -28.44872
+   F3b          cat0.9 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00004 -0.00001 0.00000  -3.36943  -21.46849
+   F3b          cat0.9 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00000 0.00000  -6.22981  -32.51461
+   F3b          cat0.8               primary    norm_beta  5    True  0.30456  0.35268  0.04812 0.01928   2.49576   15.79864
+   F3b          cat0.8               primary          ppc  5   False  0.27877  0.32166  0.04289 0.01363   3.14659   15.38593
+   F3b          cat0.8               primary    beta_frac  5    True  0.60105  0.54006 -0.06098 0.00699  -8.72376  -10.14612
+   F3b          cat0.8               primary         sync  5    True  0.05445  0.04021 -0.01423 0.00208  -6.84298  -26.14019
+   F3b          cat0.8               primary       bursts  5    True  0.03954  0.01684 -0.02270 0.00164 -13.85336  -57.40657
+   F3b          cat0.8               primary     rate_PVP  5    True 14.29333 10.00000 -4.29333 0.13760 -31.20190  -30.03731
+   F3b          cat0.8               primary     rate_PVN  5    True  6.83826  4.28000 -2.55826 0.07167 -35.69274  -37.41099
+   F3b          cat0.8               primary          num  5    True  6.45746  4.53215 -1.92531 0.15109 -12.74300  -29.81526
+   F3b          cat0.8 raw (comparison only) raw_beta_pow  5    True  0.07492  0.03818 -0.03675 0.00343 -10.72249  -49.04464
+   F3b          cat0.8 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000 -10.03067  -50.92268
+   F3b          cat0.8 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00003 -0.00002 0.00000  -4.77960  -41.94579
+   F3b          cat0.8 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00001 0.00000  -8.64420  -55.58635
+   F3b        kv31x1.1               primary    norm_beta  5    True  0.30456  0.32835  0.02378 0.00924   2.57439    7.80873
+   F3b        kv31x1.1               primary          ppc  5   False  0.27877  0.30961  0.03084 0.01091   2.82793   11.06421
+   F3b        kv31x1.1               primary    beta_frac  5    True  0.60105  0.59044 -0.01061 0.00642  -1.65328   -1.76509
+   F3b        kv31x1.1               primary         sync  5    True  0.05445  0.05005 -0.00439 0.00042 -10.50766   -8.06642
+   F3b        kv31x1.1               primary       bursts  5    True  0.03954  0.02537 -0.01417 0.00349  -4.05805  -35.83822
+   F3b        kv31x1.1               primary     rate_PVP  5    True 14.29333 12.58000 -1.71333 0.06200 -27.63281  -11.98694
+   F3b        kv31x1.1               primary     rate_PVN  5    True  6.83826  5.90609 -0.93217 0.06212 -15.00512  -13.63174
+   F3b        kv31x1.1               primary          num  5    True  6.45746  5.83609 -0.62136 0.08516  -7.29664   -9.62239
+   F3b        kv31x1.1 raw (comparison only) raw_beta_pow  5    True  0.07492  0.06248 -0.01244 0.00160  -7.78094  -16.60577
+   F3b        kv31x1.1 raw (comparison only) raw_pair_all  5    True  0.00002  0.00002 -0.00000 0.00000  -7.26509  -17.29269
+   F3b        kv31x1.1 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00004 -0.00001 0.00000  -5.26729  -12.67592
+   F3b        kv31x1.1 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00000 0.00000  -6.17684  -19.38519
+   F3b        kv31x1.3               primary    norm_beta  5    True  0.30456  0.34896  0.04440 0.01557   2.85119   14.57711
+   F3b        kv31x1.3               primary          ppc  5   False  0.27877  0.33306  0.05429 0.00822   6.60754   19.47330
+   F3b        kv31x1.3               primary    beta_frac  5    True  0.60105  0.56010 -0.04095 0.01268  -3.23033   -6.81287
+   F3b        kv31x1.3               primary         sync  5    True  0.05445  0.04272 -0.01173 0.00167  -7.00691  -21.54104
+   F3b        kv31x1.3               primary       bursts  5    True  0.03954  0.01311 -0.02643 0.00181 -14.59772  -66.84745
+   F3b        kv31x1.3               primary     rate_PVP  5    True 14.29333  9.75333 -4.54000 0.15790 -28.75184  -31.76306
+   F3b        kv31x1.3               primary     rate_PVN  5    True  6.83826  4.58957 -2.24870 0.06189 -36.33255  -32.88403
+   F3b        kv31x1.3               primary          num  5    True  6.45746  4.66954 -1.78791 0.13662 -13.08667  -27.68758
+   F3b        kv31x1.3 raw (comparison only) raw_beta_pow  5    True  0.07492  0.04152 -0.03340 0.00346  -9.64709  -44.58493
+   F3b        kv31x1.3 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000  -9.04874  -46.31189
+   F3b        kv31x1.3 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00003 -0.00002 0.00000  -4.94218  -38.49912
+   F3b        kv31x1.3 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00001 0.00000  -7.96701  -49.29492
+   F3b        kv31x1.5               primary    norm_beta  5    True  0.30456  0.39932  0.09476 0.01912   4.95505   31.11374
+   F3b        kv31x1.5               primary          ppc  5   False  0.27877  0.36857  0.08980 0.02277   3.94348   32.21235
+   F3b        kv31x1.5               primary    beta_frac  5    True  0.60105  0.53044 -0.07061 0.01169  -6.04128  -11.74751
+   F3b        kv31x1.5               primary         sync  5    True  0.05445  0.03522 -0.01923 0.00262  -7.34058  -35.31247
+   F3b        kv31x1.5               primary       bursts  5    True  0.03954  0.00000 -0.03954 0.00107 -36.90985 -100.00000
+   F3b        kv31x1.5               primary     rate_PVP  5    True 14.29333  7.64000 -6.65333 0.15261 -43.59783  -46.54851
+   F3b        kv31x1.5               primary     rate_PVN  5    True  6.83826  3.44000 -3.39826 0.06291 -54.01790  -49.69481
+   F3b        kv31x1.5               primary          num  5    True  6.45746  3.80394 -2.65352 0.17149 -15.47304  -41.09234
+   F3b        kv31x1.5 raw (comparison only) raw_beta_pow  5    True  0.07492  0.02809 -0.04684 0.00404 -11.58065  -62.51320
+   F3b        kv31x1.5 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000 -10.78775  -64.51917
+   F3b        kv31x1.5 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00002 -0.00003 0.00000  -6.16251  -57.63289
+   F3b        kv31x1.5 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00000 -0.00001 0.00000  -8.80408  -67.77049
+   F3b hcn0.5_kv31x1.3               primary    norm_beta  5    True  0.30456  0.34185  0.03729 0.01297   2.87418   12.24375
+   F3b hcn0.5_kv31x1.3               primary          ppc  5   False  0.27877  0.31647  0.03770 0.00841   4.48448   13.52294
+   F3b hcn0.5_kv31x1.3               primary    beta_frac  5    True  0.60105  0.55849 -0.04255 0.00868  -4.90249   -7.08003
+   F3b hcn0.5_kv31x1.3               primary         sync  5    True  0.05445  0.04252 -0.01192 0.00181  -6.59388  -21.89565
+   F3b hcn0.5_kv31x1.3               primary       bursts  5    True  0.03954  0.01334 -0.02620 0.00235 -11.15526  -66.26198
+   F3b hcn0.5_kv31x1.3               primary     rate_PVP  5    True 14.29333 10.06000 -4.23333 0.12561 -33.70230  -29.61754
+   F3b hcn0.5_kv31x1.3               primary     rate_PVN  5    True  6.83826  4.74609 -2.09217 0.07412 -28.22591  -30.59512
+   F3b hcn0.5_kv31x1.3               primary          num  5    True  6.45746  4.77708 -1.68038 0.13579 -12.37517  -26.02231
+   F3b hcn0.5_kv31x1.3 raw (comparison only) raw_beta_pow  5    True  0.07492  0.04331 -0.03162 0.00336  -9.40468  -42.19999
+   F3b hcn0.5_kv31x1.3 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000  -8.87867  -43.94409
+   F3b hcn0.5_kv31x1.3 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00003 -0.00002 0.00000  -5.30833  -36.90830
+   F3b hcn0.5_kv31x1.3 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00001 0.00000  -7.72216  -47.14703
+   F3b cat0.9_kv31x1.3               primary    norm_beta  5    True  0.30456  0.39800  0.09344 0.01744   5.35642   30.68041
+   F3b cat0.9_kv31x1.3               primary          ppc  5   False  0.27877  0.36565  0.08688 0.02102   4.13262   31.16681
+   F3b cat0.9_kv31x1.3               primary    beta_frac  5    True  0.60105  0.52507 -0.07598 0.01363  -5.57489  -12.64048
+   F3b cat0.9_kv31x1.3               primary         sync  5    True  0.05445  0.03752 -0.01693 0.00181  -9.35817  -31.09344
+   F3b cat0.9_kv31x1.3               primary       bursts  5    True  0.03954  0.00457 -0.03497 0.00176 -19.84488  -88.44377
+   F3b cat0.9_kv31x1.3               primary     rate_PVP  5    True 14.29333  7.94000 -6.35333 0.14704 -43.20674  -44.44963
+   F3b cat0.9_kv31x1.3               primary     rate_PVN  5    True  6.83826  3.54957 -3.28870 0.06743 -48.76855  -48.09257
+   F3b cat0.9_kv31x1.3               primary          num  5    True  6.45746  3.93042 -2.52704 0.15156 -16.67371  -39.13368
+   F3b cat0.9_kv31x1.3 raw (comparison only) raw_beta_pow  5    True  0.07492  0.02972 -0.04520 0.00374 -12.07750  -60.33458
+   F3b cat0.9_kv31x1.3 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000 -11.25446  -62.25730
+   F3b cat0.9_kv31x1.3 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00002 -0.00003 0.00000  -5.45178  -53.56410
+   F3b cat0.9_kv31x1.3 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00001 0.00000  -9.28078  -66.17902
+   F3b kir0.8_kv31x1.3               primary    norm_beta  5    True  0.30456  0.35461  0.05005 0.01633   3.06393   16.43187
+   F3b kir0.8_kv31x1.3               primary          ppc  5   False  0.27877  0.33375  0.05498 0.00847   6.48891   19.72157
+   F3b kir0.8_kv31x1.3               primary    beta_frac  5    True  0.60105  0.56569 -0.03535 0.01390  -2.54387   -5.88172
+   F3b kir0.8_kv31x1.3               primary         sync  5    True  0.05445  0.04516 -0.00928 0.00159  -5.83032  -17.04716
+   F3b kir0.8_kv31x1.3               primary       bursts  5    True  0.03954  0.01510 -0.02444 0.00217 -11.25817  -61.80187
+   F3b kir0.8_kv31x1.3               primary     rate_PVP  5    True 14.29333 10.29333 -4.00000 0.12780 -31.29843  -27.98507
+   F3b kir0.8_kv31x1.3               primary     rate_PVN  5    True  6.83826  4.85391 -1.98435 0.06333 -31.33386  -29.01831
+   F3b kir0.8_kv31x1.3               primary          num  5    True  6.45746  4.97571 -1.48174 0.14762 -10.03768  -22.94622
+   F3b kir0.8_kv31x1.3 raw (comparison only) raw_beta_pow  5    True  0.07492  0.04669 -0.02823 0.00366  -7.70599  -37.68347
+   F3b kir0.8_kv31x1.3 raw (comparison only) raw_pair_all  5    True  0.00002  0.00001 -0.00001 0.00000  -7.20498  -39.05726
+   F3b kir0.8_kv31x1.3 raw (comparison only) raw_pair_PVP  5    True  0.00005  0.00003 -0.00001 0.00000  -3.84761  -30.52186
+   F3b kir0.8_kv31x1.3 raw (comparison only) raw_pair_PVN  5    True  0.00002  0.00001 -0.00001 0.00000  -6.97330  -42.61689
+config        pd_state    group       readout  n  paired  healthy       pd     diff      se         z    rel_pct
+   F3b         hcn0.75 per_type norm_beta_PVP  5    True  0.23628  0.23080 -0.00548 0.00358  -1.53165   -2.31948
+   F3b         hcn0.75 per_type norm_beta_PVN  5    True  0.32695  0.31797 -0.00898 0.00488  -1.83922   -2.74621
+   F3b         hcn0.75 per_type       ppc_PVP  5   False  0.21865  0.21998  0.00132 0.01720   0.07681    0.60420
+   F3b         hcn0.75 per_type       ppc_PVN  5   False  0.29445  0.29454  0.00009 0.00854   0.01033    0.02995
+   F3b         hcn0.75 per_type beta_frac_PVP  5    True  0.39316  0.39209 -0.00106 0.00414  -0.25744   -0.27077
+   F3b         hcn0.75 per_type beta_frac_PVN  5    True  0.53324  0.52994 -0.00330 0.00482  -0.68461   -0.61847
+   F3b         hcn0.75 per_type      sync_PVP  5    True  0.07079  0.06774 -0.00305 0.00074  -4.09848   -4.30540
+   F3b         hcn0.75 per_type      sync_PVN  5    True  0.05037  0.05019 -0.00018 0.00064  -0.28919   -0.36597
+   F3b         hcn0.75 per_type    bursts_PVP  5    True  0.08339  0.09051  0.00712 0.00551   1.29134    8.53488
+   F3b         hcn0.75 per_type    bursts_PVN  5    True  0.01579  0.01934  0.00355 0.00171   2.07693   22.51119
+   F3b         hcn0.75 per_type       num_PVP  5    True  9.71632  9.66618 -0.05015 0.09940  -0.50446   -0.51609
+   F3b         hcn0.75 per_type       num_PVN  5    True  5.45642  5.45361 -0.00281 0.03038  -0.09263   -0.05156
+   F3b          hcn0.5 per_type norm_beta_PVP  5    True  0.23628  0.23370 -0.00259 0.00551  -0.46898   -1.09433
+   F3b          hcn0.5 per_type norm_beta_PVN  5    True  0.32695  0.31489 -0.01206 0.00851  -1.41835   -3.68963
+   F3b          hcn0.5 per_type       ppc_PVP  5   False  0.21865  0.21897  0.00031 0.01641   0.01915    0.14369
+   F3b          hcn0.5 per_type       ppc_PVN  5   False  0.29445  0.28870 -0.00575 0.00864  -0.66615   -1.95368
+   F3b          hcn0.5 per_type beta_frac_PVP  5    True  0.39316  0.39087 -0.00229 0.00444  -0.51603   -0.58214
+   F3b          hcn0.5 per_type beta_frac_PVN  5    True  0.53324  0.53414  0.00090 0.00729   0.12321    0.16855
+   F3b          hcn0.5 per_type      sync_PVP  5    True  0.07079  0.07518  0.00439 0.00344   1.27601    6.20362
+   F3b          hcn0.5 per_type      sync_PVN  5    True  0.05037  0.05041  0.00004 0.00031   0.12048    0.07509
+   F3b          hcn0.5 per_type    bursts_PVP  5    True  0.08339  0.09121  0.00782 0.00368   2.12325    9.37186
+   F3b          hcn0.5 per_type    bursts_PVN  5    True  0.01579  0.02113  0.00534 0.00184   2.90164   33.80567
+   F3b          hcn0.5 per_type       num_PVP  5    True  9.71632  9.80968  0.09336 0.08165   1.14340    0.96081
+   F3b          hcn0.5 per_type       num_PVN  5    True  5.45642  5.55319  0.09677 0.06718   1.44044    1.77356
+   F3b            hcn0 per_type norm_beta_PVP  5    True  0.23628  0.23104 -0.00524 0.00754  -0.69570   -2.21934
+   F3b            hcn0 per_type norm_beta_PVN  5    True  0.32695  0.29946 -0.02750 0.01232  -2.23168   -8.41034
+   F3b            hcn0 per_type       ppc_PVP  5   False  0.21865  0.21648 -0.00217 0.01762  -0.12328   -0.99346
+   F3b            hcn0 per_type       ppc_PVN  5   False  0.29445  0.27505 -0.01941 0.01166  -1.66446   -6.59116
+   F3b            hcn0 per_type beta_frac_PVP  5    True  0.39316  0.40258  0.00942 0.01198   0.78586    2.39535
+   F3b            hcn0 per_type beta_frac_PVN  5    True  0.53324  0.53773  0.00449 0.00670   0.67007    0.84161
+   F3b            hcn0 per_type      sync_PVP  5    True  0.07079  0.07093  0.00014 0.00301   0.04741    0.20183
+   F3b            hcn0 per_type      sync_PVN  5    True  0.05037  0.04912 -0.00125 0.00112  -1.11897   -2.48684
+   F3b            hcn0 per_type    bursts_PVP  5    True  0.08339  0.10030  0.01691 0.00443   3.81474   20.27241
+   F3b            hcn0 per_type    bursts_PVN  5    True  0.01579  0.03012  0.01433 0.00291   4.91693   90.76641
+   F3b            hcn0 per_type       num_PVP  5    True  9.71632 10.04118  0.32486 0.16863   1.92649    3.34342
+   F3b            hcn0 per_type       num_PVN  5    True  5.45642  5.66383  0.20741 0.11316   1.83299    3.80127
+   F3b          kir0.8 per_type norm_beta_PVP  5    True  0.23628  0.23626 -0.00002 0.00419  -0.00453   -0.00803
+   F3b          kir0.8 per_type norm_beta_PVN  5    True  0.32695  0.32379 -0.00317 0.00625  -0.50662   -0.96894
+   F3b          kir0.8 per_type       ppc_PVP  5   False  0.21865  0.22572  0.00707 0.01760   0.40148    3.23240
+   F3b          kir0.8 per_type       ppc_PVN  5   False  0.29445  0.30096  0.00651 0.01006   0.64715    2.21132
+   F3b          kir0.8 per_type beta_frac_PVP  5    True  0.39316  0.39424  0.00108 0.00729   0.14784    0.27424
+   F3b          kir0.8 per_type beta_frac_PVN  5    True  0.53324  0.54207  0.00883 0.00343   2.57555    1.65537
+   F3b          kir0.8 per_type      sync_PVP  5    True  0.07079  0.07241  0.00162 0.00291   0.55559    2.28367
+   F3b          kir0.8 per_type      sync_PVN  5    True  0.05037  0.05375  0.00337 0.00069   4.89323    6.69486
+   F3b          kir0.8 per_type    bursts_PVP  5    True  0.08339  0.07686 -0.00653 0.00419  -1.55949   -7.83324
+   F3b          kir0.8 per_type    bursts_PVN  5    True  0.01579  0.01854  0.00275 0.00159   1.72221   17.39075
+   F3b          kir0.8 per_type       num_PVP  5    True  9.71632 10.03182  0.31550 0.05488   5.74906    3.24710
+   F3b          kir0.8 per_type       num_PVN  5    True  5.45642  5.77133  0.31491 0.03467   9.08325    5.77138
+   F3b          kir0.5 per_type norm_beta_PVP  5    True  0.23628  0.23857  0.00229 0.01000   0.22897    0.96931
+   F3b          kir0.5 per_type norm_beta_PVN  5    True  0.32695  0.32296 -0.00400 0.01102  -0.36259   -1.22199
+   F3b          kir0.5 per_type       ppc_PVP  5   False  0.21865  0.22966  0.01101 0.01350   0.81521    5.03371
+   F3b          kir0.5 per_type       ppc_PVN  5   False  0.29445  0.30005  0.00559 0.00964   0.58012    1.89913
+   F3b          kir0.5 per_type beta_frac_PVP  5    True  0.39316  0.40713  0.01397 0.01311   1.06618    3.55392
+   F3b          kir0.5 per_type beta_frac_PVN  5    True  0.53324  0.55923  0.02599 0.01253   2.07406    4.87339
+   F3b          kir0.5 per_type      sync_PVP  5    True  0.07079  0.08299  0.01219 0.00290   4.21059   17.22682
+   F3b          kir0.5 per_type      sync_PVN  5    True  0.05037  0.05709  0.00671 0.00142   4.73321   13.32786
+   F3b          kir0.5 per_type    bursts_PVP  5    True  0.08339  0.07907 -0.00432 0.00700  -0.61722   -5.18402
+   F3b          kir0.5 per_type    bursts_PVN  5    True  0.01579  0.01560 -0.00019 0.00268  -0.07083   -1.20289
+   F3b          kir0.5 per_type       num_PVP  5    True  9.71632 10.79227  1.07595 0.17197   6.25674   11.07363
+   F3b          kir0.5 per_type       num_PVN  5    True  5.45642  6.27411  0.81769 0.10555   7.74726   14.98586
+   F3b            kir0 per_type norm_beta_PVP  5    True  0.23628  0.23974  0.00345 0.00581   0.59476    1.46217
+   F3b            kir0 per_type norm_beta_PVN  5    True  0.32695  0.32312 -0.00383 0.01140  -0.33610   -1.17193
+   F3b            kir0 per_type       ppc_PVP  5   False  0.21865  0.23088  0.01222 0.01833   0.66684    5.58997
+   F3b            kir0 per_type       ppc_PVN  5   False  0.29445  0.29669  0.00224 0.01014   0.22051    0.75973
+   F3b            kir0 per_type beta_frac_PVP  5    True  0.39316  0.43660  0.04344 0.01434   3.02896   11.04949
+   F3b            kir0 per_type beta_frac_PVN  5    True  0.53324  0.58393  0.05069 0.01278   3.96633    9.50684
+   F3b            kir0 per_type      sync_PVP  5    True  0.07079  0.09128  0.02048 0.00233   8.80444   28.93701
+   F3b            kir0 per_type      sync_PVN  5    True  0.05037  0.06510  0.01472 0.00174   8.45535   29.22598
+   F3b            kir0 per_type    bursts_PVP  5    True  0.08339  0.07905 -0.00434 0.00709  -0.61256   -5.20996
+   F3b            kir0 per_type    bursts_PVN  5    True  0.01579  0.01810  0.00231 0.00436   0.52896   14.59923
+   F3b            kir0 per_type       num_PVP  5    True  9.71632 11.91883  2.20251 0.25785   8.54177   22.66813
+   F3b            kir0 per_type       num_PVN  5    True  5.45642  7.21237  1.75595 0.07214  24.34082   32.18137
+   F3b          cat0.9 per_type norm_beta_PVP  5    True  0.23628  0.25652  0.02023 0.01422   1.42246    8.56273
+   F3b          cat0.9 per_type norm_beta_PVN  5    True  0.32695  0.34044  0.01349 0.01439   0.93752    4.12634
+   F3b          cat0.9 per_type       ppc_PVP  5   False  0.21865  0.24937  0.03072 0.02393   1.28371   14.04888
+   F3b          cat0.9 per_type       ppc_PVN  5   False  0.29445  0.31596  0.02151 0.00267   8.05312    7.30528
+   F3b          cat0.9 per_type beta_frac_PVP  5    True  0.39316  0.38787 -0.00529 0.00362  -1.45869   -1.34475
+   F3b          cat0.9 per_type beta_frac_PVN  5    True  0.53324  0.50362 -0.02962 0.01216  -2.43641   -5.55409
+   F3b          cat0.9 per_type      sync_PVP  5    True  0.07079  0.06158 -0.00921 0.00480  -1.92064  -13.01248
+   F3b          cat0.9 per_type      sync_PVN  5    True  0.05037  0.04197 -0.00840 0.00179  -4.69981  -16.67733
+   F3b          cat0.9 per_type    bursts_PVP  5    True  0.08339  0.06184 -0.02155 0.00255  -8.44107  -25.83892
+   F3b          cat0.9 per_type    bursts_PVN  5    True  0.01579  0.01178 -0.00401 0.00209  -1.91989  -25.38598
+   F3b          cat0.9 per_type       num_PVP  5    True  9.71632  8.56575 -1.15057 0.29563  -3.89187  -11.84162
+   F3b          cat0.9 per_type       num_PVN  5    True  5.45642  4.49310 -0.96332 0.11602  -8.30318  -17.65480
+   F3b          cat0.8 per_type norm_beta_PVP  5    True  0.23628  0.28119  0.04490 0.02495   1.79994   19.00350
+   F3b          cat0.8 per_type norm_beta_PVN  5    True  0.32695  0.37387  0.04692 0.02007   2.33758   14.35085
+   F3b          cat0.8 per_type       ppc_PVP  5   False  0.21865  0.27304  0.05438 0.03043   1.78731   24.87160
+   F3b          cat0.8 per_type       ppc_PVN  5   False  0.29445  0.34314  0.04869 0.01008   4.82877   16.53425
+   F3b          cat0.8 per_type beta_frac_PVP  5    True  0.39316  0.36157 -0.03158 0.00923  -3.42041   -8.03345
+   F3b          cat0.8 per_type beta_frac_PVN  5    True  0.53324  0.47100 -0.06224 0.00748  -8.31817  -11.67146
+   F3b          cat0.8 per_type      sync_PVP  5    True  0.07079  0.05510 -0.01569 0.00758  -2.07041  -22.16648
+   F3b          cat0.8 per_type      sync_PVN  5    True  0.05037  0.03538 -0.01499 0.00173  -8.67701  -29.76454
+   F3b          cat0.8 per_type    bursts_PVP  5    True  0.08339  0.04283 -0.04056 0.00492  -8.25249  -48.64196
+   F3b          cat0.8 per_type    bursts_PVN  5    True  0.01579  0.00113 -0.01466 0.00183  -7.99918  -92.81696
+   F3b          cat0.8 per_type       num_PVP  5    True  9.71632  7.38757 -2.32875 0.42061  -5.53658  -23.96743
+   F3b          cat0.8 per_type       num_PVN  5    True  5.45642  3.65888 -1.79754 0.13446 -13.36854  -32.94356
+   F3b        kv31x1.1 per_type norm_beta_PVP  5    True  0.23628  0.26387  0.02759 0.00609   4.53082   11.67670
+   F3b        kv31x1.1 per_type norm_beta_PVN  5    True  0.32695  0.34972  0.02276 0.01114   2.04373    6.96234
+   F3b        kv31x1.1 per_type       ppc_PVP  5   False  0.21865  0.24631  0.02766 0.01807   1.53066   12.64996
+   F3b        kv31x1.1 per_type       ppc_PVN  5   False  0.29445  0.32791  0.03345 0.01106   3.02408   11.36174
+   F3b        kv31x1.1 per_type beta_frac_PVP  5    True  0.39316  0.39384  0.00068 0.00287   0.23576    0.17214
+   F3b        kv31x1.1 per_type beta_frac_PVN  5    True  0.53324  0.52593 -0.00731 0.00491  -1.49014   -1.37151
+   F3b        kv31x1.1 per_type      sync_PVP  5    True  0.07079  0.06993 -0.00086 0.00326  -0.26403   -1.21694
+   F3b        kv31x1.1 per_type      sync_PVN  5    True  0.05037  0.04572 -0.00466 0.00055  -8.45098   -9.24703
+   F3b        kv31x1.1 per_type    bursts_PVP  5    True  0.08339  0.05835 -0.02504 0.00788  -3.17805  -30.03114
+   F3b        kv31x1.1 per_type    bursts_PVN  5    True  0.01579  0.00707 -0.00872 0.00191  -4.56779  -55.22535
+   F3b        kv31x1.1 per_type       num_PVP  5    True  9.71632  9.03804 -0.67828 0.10869  -6.24039   -6.98085
+   F3b        kv31x1.1 per_type       num_PVN  5    True  5.45642  4.88455 -0.57188 0.08104  -7.05660  -10.48078
+   F3b        kv31x1.3 per_type norm_beta_PVP  5    True  0.23628  0.31229  0.07601 0.03100   2.45181   32.16844
+   F3b        kv31x1.3 per_type norm_beta_PVN  5    True  0.32695  0.36420  0.03725 0.01490   2.50012   11.39221
+   F3b        kv31x1.3 per_type       ppc_PVP  5   False  0.21865  0.28758  0.06892 0.03451   1.99733   31.52059
+   F3b        kv31x1.3 per_type       ppc_PVN  5   False  0.29445  0.34962  0.05516 0.00817   6.75186   18.73415
+   F3b        kv31x1.3 per_type beta_frac_PVP  5    True  0.39316  0.37610 -0.01706 0.00726  -2.34785   -4.33814
+   F3b        kv31x1.3 per_type beta_frac_PVN  5    True  0.53324  0.48073 -0.05251 0.01390  -3.77677   -9.84783
+   F3b        kv31x1.3 per_type      sync_PVP  5    True  0.07079  0.06046 -0.01033 0.00484  -2.13429  -14.59786
+   F3b        kv31x1.3 per_type      sync_PVN  5    True  0.05037  0.03850 -0.01188 0.00163  -7.27923  -23.57936
+   F3b        kv31x1.3 per_type    bursts_PVP  5    True  0.08339  0.03463 -0.04876 0.00800  -6.09590  -58.47073
+   F3b        kv31x1.3 per_type    bursts_PVN  5    True  0.01579  0.00107 -0.01472 0.00185  -7.94126  -93.21459
+   F3b        kv31x1.3 per_type       num_PVP  5    True  9.71632  7.57135 -2.14498 0.35629  -6.02025  -22.07601
+   F3b        kv31x1.3 per_type       num_PVN  5    True  5.45642  3.87283 -1.58359 0.11526 -13.73966  -29.02251
+   F3b        kv31x1.5 per_type norm_beta_PVP  5    True  0.23628  0.34012  0.10383 0.03898   2.66388   43.94413
+   F3b        kv31x1.5 per_type norm_beta_PVN  5    True  0.32695  0.41518  0.08823 0.02102   4.19803   26.98477
+   F3b        kv31x1.5 per_type       ppc_PVP  5   False  0.21865  0.31654  0.09788 0.04351   2.24970   44.76558
+   F3b        kv31x1.5 per_type       ppc_PVN  5   False  0.29445  0.40704  0.11258 0.02188   5.14453   38.23506
+   F3b        kv31x1.5 per_type beta_frac_PVP  5    True  0.39316  0.36194 -0.03122 0.00782  -3.99260   -7.94084
+   F3b        kv31x1.5 per_type beta_frac_PVN  5    True  0.53324  0.45327 -0.07997 0.01238  -6.46068  -14.99792
+   F3b        kv31x1.5 per_type      sync_PVP  5    True  0.07079  0.05210 -0.01869 0.01009  -1.85287  -26.40596
+   F3b        kv31x1.5 per_type      sync_PVN  5    True  0.05037  0.03062 -0.01975 0.00160 -12.36231  -39.20676
+   F3b        kv31x1.5 per_type    bursts_PVP  5    True  0.08339  0.00000 -0.08339 0.00415 -20.10666 -100.00000
+   F3b        kv31x1.5 per_type    bursts_PVN  5    True  0.01579  0.00000 -0.01579 0.00245  -6.45263 -100.00000
+   F3b        kv31x1.5 per_type       num_PVP  5    True  9.71632  6.19994 -3.51638 0.46113  -7.62557  -36.19047
+   F3b        kv31x1.5 per_type       num_PVN  5    True  5.45642  3.09814 -2.35828 0.14453 -16.31635  -43.22020
+   F3b hcn0.5_kv31x1.3 per_type norm_beta_PVP  5    True  0.23628  0.29776  0.06148 0.02529   2.43116   26.01765
+   F3b hcn0.5_kv31x1.3 per_type norm_beta_PVN  5    True  0.32695  0.35724  0.03029 0.01226   2.47125    9.26423
+   F3b hcn0.5_kv31x1.3 per_type       ppc_PVP  5   False  0.21865  0.27695  0.05830 0.03219   1.81111   26.66317
+   F3b hcn0.5_kv31x1.3 per_type       ppc_PVN  5   False  0.29445  0.32983  0.03538 0.01052   3.36463   12.01562
+   F3b hcn0.5_kv31x1.3 per_type beta_frac_PVP  5    True  0.39316  0.37705 -0.01611 0.00282  -5.71553   -4.09676
+   F3b hcn0.5_kv31x1.3 per_type beta_frac_PVN  5    True  0.53324  0.48385 -0.04939 0.01203  -4.10640   -9.26193
+   F3b hcn0.5_kv31x1.3 per_type      sync_PVP  5    True  0.07079  0.05795 -0.01284 0.00515  -2.49497  -18.14320
+   F3b hcn0.5_kv31x1.3 per_type      sync_PVN  5    True  0.05037  0.03837 -0.01200 0.00171  -7.02437  -23.82320
+   F3b hcn0.5_kv31x1.3 per_type    bursts_PVP  5    True  0.08339  0.03543 -0.04796 0.00934  -5.13254  -57.50981
+   F3b hcn0.5_kv31x1.3 per_type    bursts_PVN  5    True  0.01579  0.00103 -0.01476 0.00187  -7.89672  -93.49345
+   F3b hcn0.5_kv31x1.3 per_type       num_PVP  5    True  9.71632  7.64781 -2.06851 0.33925  -6.09737  -21.28900
+   F3b hcn0.5_kv31x1.3 per_type       num_PVN  5    True  5.45642  3.96888 -1.48754 0.11597 -12.82722  -27.26220
+   F3b cat0.9_kv31x1.3 per_type norm_beta_PVP  5    True  0.23628  0.34548  0.10919 0.04913   2.22252   46.21201
+   F3b cat0.9_kv31x1.3 per_type norm_beta_PVN  5    True  0.32695  0.41456  0.08761 0.01682   5.20794   26.79512
+   F3b cat0.9_kv31x1.3 per_type       ppc_PVP  5   False  0.21865  0.31684  0.09819 0.04380   2.24167   44.90673
+   F3b cat0.9_kv31x1.3 per_type       ppc_PVN  5   False  0.29445  0.39415  0.09970 0.02055   4.85251   33.85840
+   F3b cat0.9_kv31x1.3 per_type beta_frac_PVP  5    True  0.39316  0.36950 -0.02366 0.01236  -1.91310   -6.01670
+   F3b cat0.9_kv31x1.3 per_type beta_frac_PVN  5    True  0.53324  0.45216 -0.08108 0.01326  -6.11383  -15.20433
+   F3b cat0.9_kv31x1.3 per_type      sync_PVP  5    True  0.07079  0.05507 -0.01572 0.00927  -1.69604  -22.20775
+   F3b cat0.9_kv31x1.3 per_type      sync_PVN  5    True  0.05037  0.03237 -0.01801 0.00177 -10.18428  -35.74749
+   F3b cat0.9_kv31x1.3 per_type    bursts_PVP  5    True  0.08339  0.01006 -0.07333 0.00712 -10.30010  -87.93774
+   F3b cat0.9_kv31x1.3 per_type    bursts_PVN  5    True  0.01579  0.00136 -0.01443 0.00177  -8.14463  -91.36403
+   F3b cat0.9_kv31x1.3 per_type       num_PVP  5    True  9.71632  6.46194 -3.25439 0.51181  -6.35861  -33.49401
+   F3b cat0.9_kv31x1.3 per_type       num_PVN  5    True  5.45642  3.19727 -2.25915 0.13450 -16.79661  -41.40352
+   F3b kir0.8_kv31x1.3 per_type norm_beta_PVP  5    True  0.23628  0.31700  0.08072 0.02887   2.79571   34.16120
+   F3b kir0.8_kv31x1.3 per_type norm_beta_PVN  5    True  0.32695  0.36888  0.04193 0.01501   2.79402   12.82503
+   F3b kir0.8_kv31x1.3 per_type       ppc_PVP  5   False  0.21865  0.29056  0.07191 0.03116   2.30776   32.88644
+   F3b kir0.8_kv31x1.3 per_type       ppc_PVN  5   False  0.29445  0.34815  0.05369 0.00766   7.00726   18.23542
+   F3b kir0.8_kv31x1.3 per_type beta_frac_PVP  5    True  0.39316  0.38397 -0.00919 0.00700  -1.31192   -2.33727
+   F3b kir0.8_kv31x1.3 per_type beta_frac_PVN  5    True  0.53324  0.49008 -0.04316 0.01586  -2.72140   -8.09419
+   F3b kir0.8_kv31x1.3 per_type      sync_PVP  5    True  0.07079  0.06177 -0.00902 0.00540  -1.67020  -12.74148
+   F3b kir0.8_kv31x1.3 per_type      sync_PVN  5    True  0.05037  0.04125 -0.00912 0.00123  -7.42424  -18.10808
+   F3b kir0.8_kv31x1.3 per_type    bursts_PVP  5    True  0.08339  0.03880 -0.04459 0.00809  -5.50954  -53.47046
+   F3b kir0.8_kv31x1.3 per_type    bursts_PVN  5    True  0.01579  0.00211 -0.01368 0.00241  -5.66808  -86.60921
+   F3b kir0.8_kv31x1.3 per_type       num_PVP  5    True  9.71632  8.07039 -1.64593 0.40097  -4.10485  -16.93990
+   F3b kir0.8_kv31x1.3 per_type       num_PVN  5    True  5.45642  4.12311 -1.33331 0.11761 -11.33702  -24.43560
+                  gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                   
+F3b_PD_untreated         1339.99            13251.13         1343.75            13288.36
+cat0.8                   1339.99            13251.13         1343.75            13288.36
+cat0.9                   1339.99            13251.13         1343.75            13288.36
+cat0.9_kv31x1.3          1339.99            13251.13         1343.75            13288.36
+hcn0                     1339.99            13251.13         1343.75            13288.36
+hcn0.5                   1339.99            13251.13         1343.75            13288.36
+hcn0.5_kv31x1.3          1339.99            13251.13         1343.75            13288.36
+hcn0.75                  1339.99            13251.13         1343.75            13288.36
+kir0                     1339.99            13251.13         1343.75            13288.36
+kir0.5                   1339.99            13251.13         1343.75            13288.36
+kir0.8                   1339.99            13251.13         1343.75            13288.36
+kir0.8_kv31x1.3          1339.99            13251.13         1343.75            13288.36
+kv31x1.1                 1339.99            13251.13         1343.75            13288.36
+kv31x1.3                 1339.99            13251.13         1343.75            13288.36
+kv31x1.5                 1339.99            13251.13         1343.75            13288.36

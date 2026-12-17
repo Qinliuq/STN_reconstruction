@@ -1,0 +1,6 @@
+,gpe_arr_hz_PVP,gpe_arr_hz_PVP,gpe_g_nS_per_s_PVP,gpe_g_nS_per_s_PVP,gpe_arr_hz_PVN,gpe_arr_hz_PVN,gpe_g_nS_per_s_PVN,gpe_g_nS_per_s_PVN
+,mean,std,mean,std,mean,std,mean,std
+label,,,,,,,,
+F_PD,41.47,4.088,65.95,3.507,39.7,1.966,50.55,2.715
+F_healthy,99.44,8.582,109.4,5.665,95.21,5.057,83.76,4.791
+F_healthy20,,,,,,,,

@@ -1,0 +1,18 @@
+HEALTHY CHECK (n=8): E PV+ 40.59 PV- 19.67 all 24.00 | F PV+ 40.58 PV- 18.93 all 23.41 | change PV+ -0.0% PV- -3.7% all -2.4% (GPe 31.7 -> 33.7 Hz)
+STOP RULE (>10 %): not triggered
+PD/healthy rate PVP: 40.58 -> 47.78 Hz, ratio 1.178 +- 0.010 (Mallet 2008a: 2.0-2.5; control (13.8, 14.6), lesioned (29.5, 34.0) Hz)
+PD/healthy rate PVN: 18.93 -> 25.79 Hz, ratio 1.363 +- 0.014 (Mallet 2008a: 2.0-2.5; control (13.8, 14.6), lesioned (29.5, 34.0) Hz)
+PD/healthy rate all: 23.41 -> 30.34 Hz, ratio 1.297 +- 0.012 (Mallet 2008a: 2.0-2.5; control (13.8, 14.6), lesioned (29.5, 34.0) Hz)
+rat: rate median 29.0 [20.0, 42.3], range 7.9-103.5; CV 1.32
+    label type  n_cells  rate_median  rate_q25  rate_q75  rate_rat_pct  rate_p  rate_auc  cv_median  cv_q25  cv_q75  cv_rat_pct  cv_p  cv_auc  frac_in_rat_range
+E_healthy  all      464      20.8000   18.0000   25.6000       28.8889  0.0022    0.3618     0.6796  0.6039  0.7435      8.8889   0.0  0.0984                1.0
+E_healthy  PVP       96      41.0000   38.3000   42.4000       71.1111  0.0001    0.7106     0.5136  0.4699  0.5559      2.2222   0.0  0.0266                1.0
+E_healthy  PVN      368      19.2000   17.2000   22.0000       22.2222  0.0000    0.2708     0.7076  0.6546  0.7575     11.1111   0.0  0.1171                1.0
+F_healthy  all      464      19.6000   17.2000   25.2000       22.2222  0.0007    0.3465     0.6931  0.6210  0.7564      8.8889   0.0  0.1066                1.0
+F_healthy  PVP       96      40.4000   38.4000   42.5000       71.1111  0.0000    0.7155     0.5149  0.4821  0.5537      2.2222   0.0  0.0266                1.0
+F_healthy  PVN      368      18.8000   16.4000   20.8000       22.2222  0.0000    0.2502     0.7220  0.6730  0.7671     13.3333   0.0  0.1275                1.0
+     F_PD  all      464      26.6842   23.1579   32.9737       46.6667  0.9150    0.5048     0.6369  0.5710  0.6730      6.6667   0.0  0.0651                1.0
+     F_PD  PVP       96      47.7895   45.3947   49.5000       80.0000  0.0000    0.7961     0.4258  0.4047  0.4565      2.2222   0.0  0.0222                1.0
+     F_PD  PVN      368      24.8947   22.5263   28.7368       42.2222  0.1193    0.4289     0.6522  0.6167  0.6805      6.6667   0.0  0.0763                1.0
+STN PVP preferred phase after the GP-TI rate peak: 269 deg (across-seed consistency 0.93; mean within-seed vector length 0.057); Mallet 2008b: 207 deg (STN 244, GP-TI 37 re cortex)
+STN PVN preferred phase after the GP-TI rate peak: 270 deg (across-seed consistency 0.98; mean within-seed vector length 0.066); Mallet 2008b: 207 deg (STN 244, GP-TI 37 re cortex)

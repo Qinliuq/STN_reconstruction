@@ -1,0 +1,34 @@
+healthy PPC pooled over 8 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/8
+healthy PPC from F2c_healthy20: per-seed valid 8/8, mean 0.0005
+configuration(s): ['F2c']
+config        pd_state                 group      readout  n  paired  healthy       pd     diff      se        z   rel_pct reference
+   F2c F2c_PD_episodes               primary    norm_beta  8    True  0.01019  0.01000 -0.00019 0.00186 -0.10196  -1.86533       NaN
+   F2c F2c_PD_episodes               primary          ppc  8    True  0.00049  0.00337  0.00288 0.00143  2.02241 594.47277 healthy20
+   F2c F2c_PD_episodes               primary    beta_frac  8    True  0.17680  0.19028  0.01349 0.00938  1.43801   7.62958       NaN
+   F2c F2c_PD_episodes               primary         sync  8    True  0.01265  0.01468  0.00203 0.00151  1.34670  16.04342       NaN
+   F2c F2c_PD_episodes               primary       bursts  8    True  0.01125  0.00853 -0.00272 0.00227 -1.19953 -24.19692       NaN
+   F2c F2c_PD_episodes               primary     rate_PVP  8    True 29.95417 39.16447  9.21031 0.30047 30.65298  30.74800       NaN
+   F2c F2c_PD_episodes               primary     rate_PVN  8    True 10.17609 16.79119  6.61510 0.07626 86.74289  65.00635       NaN
+   F2c F2c_PD_episodes               primary          num  8    True  1.88207  2.96042  1.07835 0.25523  4.22493  57.29573       NaN
+   F2c F2c_PD_episodes raw (comparison only) raw_beta_pow  8    True  0.01693  0.02681  0.00988 0.00139  7.11638  58.38483       NaN
+   F2c F2c_PD_episodes raw (comparison only) raw_pair_all  8    True  0.00000  0.00000  0.00000 0.00000  4.94720 102.64254       NaN
+   F2c F2c_PD_episodes raw (comparison only) raw_pair_PVP  8    True  0.00001  0.00001 -0.00000 0.00000 -0.02534  -0.48370       NaN
+   F2c F2c_PD_episodes raw (comparison only) raw_pair_PVN  8    True  0.00000  0.00000  0.00000 0.00000  7.43570 230.06473       NaN
+config        pd_state    group       readout  n  paired  healthy      pd     diff      se        z   rel_pct reference
+   F2c F2c_PD_episodes per_type norm_beta_PVP  8    True  0.00917 0.00521 -0.00396 0.00189 -2.09303 -43.23470       NaN
+   F2c F2c_PD_episodes per_type norm_beta_PVN  8    True  0.01028 0.01212  0.00184 0.00264  0.69525  17.84640       NaN
+   F2c F2c_PD_episodes per_type       ppc_PVP  8    True -0.00083 0.00264  0.00347 0.00095  3.65098 416.18369 healthy20
+   F2c F2c_PD_episodes per_type       ppc_PVN  8    True  0.00083 0.00356  0.00273 0.00177  1.54038 328.34406 healthy20
+   F2c F2c_PD_episodes per_type beta_frac_PVP  8    True  0.14273 0.10323 -0.03950 0.00816 -4.83934 -27.67700       NaN
+   F2c F2c_PD_episodes per_type beta_frac_PVN  8    True  0.15711 0.19181  0.03470 0.00936  3.70564  22.08711       NaN
+   F2c F2c_PD_episodes per_type      sync_PVP  8    True  0.01077 0.01083  0.00006 0.00463  0.01369   0.58842       NaN
+   F2c F2c_PD_episodes per_type      sync_PVN  8    True  0.01362 0.01642  0.00280 0.00184  1.51949  20.55706       NaN
+   F2c F2c_PD_episodes per_type    bursts_PVP  8    True  0.00907 0.00210 -0.00696 0.00228 -3.06082 -76.80122       NaN
+   F2c F2c_PD_episodes per_type    bursts_PVN  8    True  0.01290 0.01244 -0.00046 0.00368 -0.12460  -3.55058       NaN
+   F2c F2c_PD_episodes per_type       num_PVP  8    True  3.65990 3.87027  0.21037 0.39373  0.53430   5.74808       NaN
+   F2c F2c_PD_episodes per_type       num_PVN  8    True  1.24616 2.55642  1.31027 0.28773  4.55373 105.14437       NaN
+                 gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                  
+F2c_PD_episodes         1340.25               65.73         1338.68               50.55
+F2c_healthy             3198.52              108.19         3201.40               83.37
+F2c_healthy20               NaN                 NaN             NaN                 NaN

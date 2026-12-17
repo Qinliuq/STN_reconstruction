@@ -1,0 +1,34 @@
+healthy PPC pooled over 5 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/5
+healthy PPC from F3b_healthy20: per-seed valid 5/5, mean -0.0003
+configuration(s): ['F3b']
+config         pd_state                 group      readout  n  paired  healthy       pd     diff      se         z     rel_pct reference
+   F3b F3b_PD_sustained               primary    norm_beta  5    True  0.02023  0.32815  0.30792 0.00624  49.34994  1522.00022       NaN
+   F3b F3b_PD_sustained               primary          ppc  5    True -0.00031  0.30047  0.30079 0.00228 132.07766 95818.84308 healthy20
+   F3b F3b_PD_sustained               primary    beta_frac  5    True  0.22855  0.61370  0.38514 0.01416  27.20713   168.51406       NaN
+   F3b F3b_PD_sustained               primary         sync  5    True  0.01091  0.05759  0.04668 0.00096  48.46518   427.77801       NaN
+   F3b F3b_PD_sustained               primary       bursts  5    True  0.05412  0.04334 -0.01078 0.00400  -2.69256   -19.92203       NaN
+   F3b F3b_PD_sustained               primary     rate_PVP  5    True 22.64667 13.91228 -8.73439 0.20964 -41.66366   -38.56809       NaN
+   F3b F3b_PD_sustained               primary     rate_PVN  5    True 10.55130  7.02700 -3.52430 0.08439 -41.76362   -33.40158       NaN
+   F3b F3b_PD_sustained               primary          num  5    True  2.58444  6.76402  4.17958 0.14754  28.32912   161.72070       NaN
+   F3b F3b_PD_sustained raw (comparison only) raw_beta_pow  5    True  0.02101  0.08205  0.06104 0.00214  28.50403   290.55307       NaN
+   F3b F3b_PD_sustained raw (comparison only) raw_pair_all  5    True  0.00000  0.00002  0.00002 0.00000  30.28972   624.94766       NaN
+   F3b F3b_PD_sustained raw (comparison only) raw_pair_PVP  5    True  0.00001  0.00005  0.00004 0.00000  19.68346   821.50001       NaN
+   F3b F3b_PD_sustained raw (comparison only) raw_pair_PVN  5    True  0.00000  0.00002  0.00001 0.00000  28.96839   588.43942       NaN
+config         pd_state    group       readout  n  paired  healthy      pd     diff      se        z       rel_pct reference
+   F3b F3b_PD_sustained per_type norm_beta_PVP  5    True  0.01094 0.24972  0.23878 0.00699 34.15265  2.183446e+03       NaN
+   F3b F3b_PD_sustained per_type norm_beta_PVN  5    True  0.02252 0.35265  0.33013 0.00929 35.53550  1.466008e+03       NaN
+   F3b F3b_PD_sustained per_type       ppc_PVP  5    True  0.00000 0.23287  0.23286 0.00598 38.95180  1.300013e+07 healthy20
+   F3b F3b_PD_sustained per_type       ppc_PVN  5    True -0.00040 0.31811  0.31851 0.00320 99.39754  8.037605e+04 healthy20
+   F3b F3b_PD_sustained per_type beta_frac_PVP  5    True  0.15134 0.40203  0.25069 0.01402 17.88484  1.656486e+02       NaN
+   F3b F3b_PD_sustained per_type beta_frac_PVN  5    True  0.21226 0.56005  0.34779 0.01039 33.46325  1.638475e+02       NaN
+   F3b F3b_PD_sustained per_type      sync_PVP  5    True  0.01603 0.07467  0.05863 0.00425 13.80542  3.656684e+02       NaN
+   F3b F3b_PD_sustained per_type      sync_PVN  5    True  0.01089 0.05352  0.04263 0.00150 28.47857  3.913486e+02       NaN
+   F3b F3b_PD_sustained per_type    bursts_PVP  5    True  0.09873 0.08441 -0.01432 0.00752 -1.90507 -1.450859e+01       NaN
+   F3b F3b_PD_sustained per_type    bursts_PVN  5    True  0.02911 0.02212 -0.00699 0.00379 -1.84274 -2.401650e+01       NaN
+   F3b F3b_PD_sustained per_type       num_PVP  5    True  3.17698 9.71889  6.54191 0.36610 17.86909  2.059159e+02       NaN
+   F3b F3b_PD_sustained per_type       num_PVN  5    True  2.18845 5.82900  3.64055 0.18129 20.08151  1.663525e+02       NaN
+                  gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                   
+F3b_PD_sustained         1340.27            13253.91         1340.90            13260.15
+F3b_healthy              3202.39            21840.28         3201.84            21836.56
+F3b_healthy20                NaN                 NaN             NaN                 NaN
