@@ -2,7 +2,8 @@
 
 **Status: complete. S1 (603 and 1206 cells, exact), S2, S3, the S2/S3 ratio, T3b (replaces S4) at 180 deg (main,
 physiological phase) and 0 deg (control), the composition x input-topography 2x2 with LFP, and the S2 LFP rerun.
-S4 (T3) stopped and not interpreted; S5 skipped (see below). Measured Pvalb at 1206 cells (S2 1206) done.** 3 seeds, 3 s, single wiring.
+S4 (T3) stopped and not interpreted; S5 skipped (see below). Measured Pvalb at 1206 cells (S2 1206) and its uniform-PV+ control done; placement seeds (3 placements) and the
+soft-boundary shell done.** 3 seeds, 3 s, single wiring.
 Model: F3b, GPe->STN PD synapse scale x1.0, scale-up rules of `sweeps/scaleup_common.py`. Nothing retuned.
 
 **Question.** Jeon et al. 2022 (Fig. S9) hypothesised that the cellular composition and connectivity of the dorsolateral
@@ -50,11 +51,20 @@ coordinates and relative to the PV+ density peak of the same condition.
   positions look set mostly by the field geometry, not by where the spikes carry most beta. Details in the LFP
   section below.
 - **(c') Measured Pvalb at 1206 cells: the maximum moves from 0.50 to 0.60 (0.60, 0.55, 0.60), still a flat interior
-  hump.** That is within placement noise (one fixed placement; no uniform control at 1206), so read it as "0.5-0.6",
-  not as a size effect. See S2 at 1206 cells.
+  hump.** The uniform-PV+ control at 1206 cells peaks at 0.50 (0.50, 0.50, 0.55); Pvalb / uniform rises monotonically
+  0.94 -> 1.07 ventral to dorsal, tracking the rate ratio (correlation 1.00). So the 0.60 is the geometric hump pushed
+  one bin dorsal by the same +-6% rate tilt as at 603 cells, not a PV+-density maximum. See S2 at 1206 cells.
 - **(g) Geometry caveat.** The total cell-density peak (0.40 at 603 cells, 0.55 at 1206) is sampling noise on a flat
   plateau (within 1% from 0.40 to 0.60), not discretisation. Maximum shifts of about +-0.1 between sizes are within
   that noise. See the caveat under S1.
+- **(h) Placement seeds (3 placements, LFP).** Spike beta maxima do not move with placement (S2 0.50-0.55, T3b-180
+  0.90-0.95). The T3b monopolar maximum stays at 0.70-0.80 in every seed; under S2 the above row always peaks at 0.70
+  and the mid row is a plateau. The monopolar position is geometric: uniform PV+ and Pvalb T1 also peak at 0.70. Which
+  bipolar end wins: dorsal under T3b in all 18 seed x row cases; under S2 it changes with placement (dorsal, both,
+  ventral). See "Placement seeds and soft boundary".
+- **(i) Soft boundary.** Extending the contact row 0.2 past both ends (no cells there) and adding a low-beta shell of
+  cells (a passive conductive region is not representable in the homogeneous line-source model), the dorsal-end
+  bipolar peak survives and does not move: it stays at the 0.9-1.0 pair, the last pair inside the beta-carrying cells.
 
 ## Measures (`analyze_sweetspot.py`)
 
@@ -229,11 +239,39 @@ window. The hump is as flat as before (max/mean 1.09), and the dorsal end is sli
 - All runs share one placement (`seeds['loc']` = 1). The three seeds vary cortical and GPe inputs only, so their
   agreement does not test placement noise. The geometry caveat (above) puts the sampled density peak anywhere in
   0.40-0.60 over placement seeds, so a 0.10 shift is within that noise.
-- There is no uniform-PV+ control at 1206 cells, so the geometric hump cannot be divided out here as S2/S3 does at
-  603 cells. At 603 cells the composition tilt is +-6%; a tilt that size on a hump this flat can move the maximum by
-  about 0.1.
+- (Originally there was no uniform-PV+ control at 1206 cells; it has now been run - see the next subsection.)
 
 So 0.50 vs 0.60 should be read as "an interior maximum near the middle, 0.5-0.6", not as a shift caused by size.
+
+### Uniform-PV+ control at 1206 cells: dividing the geometry out of the 0.5-0.6 hump (`sweeps/sweetspot_uniform1206.py`, no LFP)
+
+`N1200_{healthy,PD}_uniform_T1_s{1,2,3}`: same 1206 cells, same placement and connectivity seeds as S2 1206, PV+
+assigned uniformly. No silent cells, none < 1 Hz; healthy 12.5-12.6 Hz, PD 24.4-24.7 Hz (Pvalb 1206: 12.5-12.6 and
+24.5-24.8); PPC 0.17-0.18 in both; no bin with n_eff < 8.
+
+| measure (PD - healthy) | uniform PV+ 1206 | measured Pvalb 1206 |
+|---|---|---|
+| raw beta max (seeds) | **0.50** (0.50, 0.50, 0.55), interior, max/mean 1.064 | **0.60** (0.60, 0.55, 0.60), interior, max/mean 1.089 |
+| nu*m max (seeds) | 0.50 (0.45, 0.45, 0.55) | 0.55 (0.50, 0.50, 0.60) |
+| PD rate max | 0.45 | 0.65 |
+| total density / PV+ density peak | 0.50 / 0.40 | 0.45 / 0.65 |
+
+Ratio Pvalb / uniform, seed by seed (`ratios.md`, `fig_ratios.png`):
+
+| x | 0.05 | 0.15 | 0.25 | 0.35 | 0.45 | 0.55 | 0.65 | 0.75 | 0.85 | 0.95 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| raw beta ratio | 0.94 | 0.94 | 0.95 | 0.98 | 1.01 | 1.03 | 1.05 | 1.06 | 1.06 | 1.07 |
+| PD rate ratio | 0.94 | 0.94 | 0.95 | 0.97 | 1.00 | 1.02 | 1.04 | 1.05 | 1.05 | 1.05 |
+| raw beta ratio, 603 cells (S2/S3) | 0.93 | 0.95 | 0.97 | 1.00 | 1.02 | 1.03 | 1.04 | 1.05 | 1.06 | 1.05 |
+
+Plainly: **with the 1206 geometry divided out, the 0.5-0.6 hump leaves no interior maximum - only the same dorsal
+tilt as at 603 cells.** The ratio rises monotonically from 0.94 ventrally to 1.07 at the dorsal end (seed maxima
+0.70, 0.95, 0.95; dorsal/ventral 1.14; seed sd <= 0.014), levelling off from 0.70 onwards. It tracks the PD
+rate ratio exactly (correlation 1.00; rate dorsal/ventral 1.13), and peaks where PV+ *fraction* is highest (0.95), not
+at the PV+ density peak (0.65). The uniform hump itself sits at 0.50, so the measured-Pvalb maximum at 0.60 is the
+geometric hump (0.50) pushed one bin dorsal by a +-6% rate tilt - the same mechanism, and nearly the same numbers,
+as at 603 cells (0.93-1.06, dorsal/ventral 1.14). So the 1206-cell 0.60 maximum is not a size effect and not a
+PV+-density peak; composition alone still does not produce an interior maximum in 0.55-0.85 that is its own.
 
 ## S3 - uniform PV+
 

@@ -62,5 +62,45 @@
   "x_max_rate": 0.65,
   "x_max_m": 0.05,
   "x_max_nu_m": 0.6
+ },
+ {
+  "cond": "N1200_uniform_T1",
+  "seed": 1,
+  "x_pv": 0.4,
+  "x_max_rate": 0.5,
+  "x_max_m": 0.6,
+  "x_max_nu_m": 0.5
+ },
+ {
+  "cond": "N600_pvalb_T1_loc2_lfpx_shell",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.65,
+  "x_max_m": 0.3,
+  "x_max_nu_m": 0.5
+ },
+ {
+  "cond": "N600_pvalb_T3b_p180_loc3_lfpx",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.85,
+  "x_max_m": 0.95,
+  "x_max_nu_m": 0.9
+ },
+ {
+  "cond": "N600_pvalb_T1_loc2_lfpx",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.65,
+  "x_max_m": 0.3,
+  "x_max_nu_m": 0.5
+ },
+ {
+  "cond": "N600_pvalb_T1_loc3_lfpx",
+  "seed": 1,
+  "x_pv": 0.7,
+  "x_max_rate": 0.7,
+  "x_max_m": 0.35,
+  "x_max_nu_m": 0.5
  }
 ]

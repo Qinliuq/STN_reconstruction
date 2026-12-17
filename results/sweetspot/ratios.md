@@ -12,3 +12,4 @@ Ratio > 1 where the numerator condition emits more beta-modulated output than th
 | T3b 0 control / S2-LFP (Pvalb) | 3 | 0.05 (edge) | -0.65 (PV+ density peak 0.70; PV+ fraction peak 0.80) | 0.95, 0.05, 0.05 | 0.08-0.90 | 0.94 | 0.05 | 0.96 | 0.84 |
 | Pvalb / uniform at T3b 180 | 3 | 0.90 (interior) | +0.20 (PV+ density peak 0.70; PV+ fraction peak 0.80) | 0.85, 0.80, 0.95 | 0.95-1.05 | 1.11 | 0.90 | 1.11 | 0.99 |
 | Pvalb / uniform at T1 (LFP reruns) | 3 | 0.90 (interior) | +0.20 (PV+ density peak 0.70; PV+ fraction peak 0.80) | 0.95, 0.85, 0.95 | 0.92-1.06 | 1.15 | 0.95 | 1.14 | 0.97 |
+| Pvalb / uniform at 1206 (S2 / S3) | 3 | 0.95 (edge) | +0.30 (PV+ density peak 0.65; PV+ fraction peak 0.95) | 0.70, 0.95, 0.95 | 0.94-1.07 | 1.14 | 0.95 | 1.13 | 1.00 |
