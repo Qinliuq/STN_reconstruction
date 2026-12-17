@@ -21,7 +21,7 @@ Readouts per run (t >= metrics_t0 = 500 ms):
 Pass (per package, vs the matched healthy of the same seed): rate, burst_rate, burst_frac, norm_beta and sync all up in
 every seed. Sizes are reported, not gated.
 
-Usage: python results/pd_direction/analyze.py
+Usage: python results/pd_direction/analyze_direction.py
 Outputs (results/pd_direction/): per_seed.csv, directions.csv, packages.csv, fig_directions.png
 """
 import json
