@@ -139,3 +139,29 @@ up 5/5; no cell below 1 Hz (lowest 12.4 Hz). K_ATP lowers the PD rate by about 5
 ## Step 3b: minimal set (G1 + C1 correlation)
 
 Running.
+
+## Step 4: closed loop (3 seeds)
+
+The open-loop GPe trains are replaced by the feedback generator (src/gpe_openloop.py: fb_gain 0.5, fb_ref_hz 13.05 =
+the open-loop healthy STN rate, fb_tau_s 0.02): the GPe rate rises with the population STN rate above the reference.
+Healthy keeps its open-loop settings otherwise; PD = G1+G2+G3+C2+C1 at c = 0.2. Nothing else changed.
+
+| | healthy (closed loop) | PD (closed loop) | PD / healthy per seed |
+|---|---|---|---|
+| STN rate (Hz) | 13.56 | 20.02 | x1.46-1.49 |
+| GPe rate (Hz) | 34.0 | 17.6 | |
+| burst rate (bursts/s/cell) | 0.195 | 2.14 | x9.5-13.2 |
+| burst fraction | 0.047 | 0.339 | x6.3-8.4 |
+| normalised beta | 0.057 | 0.241 | x3.9-4.9 |
+| synchrony | 0.017 | 0.089 | x4.9-5.7 |
+| g GPe (nS) | 8.70 | 13.34 | x1.53 |
+| g cortex (nS) | 5.99 | 4.17 | x0.70 |
+
+**Passes in 3/3 seeds**, no silent cell and none below 1 Hz. Healthy stays in 8-20 Hz (13.56 Hz). Closing the loop
+keeps every direction; the healthy normalised beta is higher than open loop (0.057 vs 0.020), probably because the feedback lets
+STN fluctuations reach the GPe and come back, but PD is still about 4x above it.
+
+## Step 5: 603-cell confirmation
+
+Done as part of the full-PD sweet-spot rerun (results/sweetspot_fullPD): F-P there is exactly this package at 603 cells,
+3 seeds, against the existing 603-cell healthy runs. See results/sweetspot_fullPD/summary.md, direction check.
