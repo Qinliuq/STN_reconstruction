@@ -58,7 +58,7 @@ class GPeInputGenerator(gpe_feedback_v3.GPeInputGenerator):
 
     def __init__(self, n_stn, dt_s, stn_axis, rate_hz=33.7, locked_fraction=0.0, beta_depth=0.0, beta_hz=20.5,
                  phase_sd_rad=0.0, episode_rate_hz=0.0, episode_mean_s=0.0, episode_min_s=0.0, n_trains=None,
-                 duty='episodes', **kw):
+                 duty='episodes', pause_deg=0.0, fb_gain=0.0, fb_ref_hz=13.0, fb_tau_s=0.020, **kw):
         for k in ('stn_to_gpe_gain', 'gpe_baseline_hz', 'beta_modulation', 'burst_rate_hz', 'burst_duration_s'):
             if k in kw:
                 raise ValueError(f'{k} is not used by the open-loop GPe (gpe_openloop.py)')
@@ -106,6 +106,23 @@ class GPeInputGenerator(gpe_feedback_v3.GPeInputGenerator):
         self.beta_phase = np.zeros(self.n_groups)  # common phase reference (logged by stn_inputs.GPeFeedback)
         self.in_burst = False
         self.episodes = []  # (start step, length in steps)
+        # pause structure (results/pd_direction, step 2; off at 0): during beta, a locked train is silent for pause_deg
+        # of each beta cycle, centred on the phase where the sinusoidal modulation has its minimum, and fires at
+        # rate / (1 - pause_deg/360) for the rest, so its mean rate is kept (replaces the sinusoid; needs n_trains)
+        if not 0 <= pause_deg < 360:
+            raise ValueError('pause_deg must be in [0, 360)')
+        if pause_deg > 0 and n_trains is None:
+            raise ValueError('pause_deg needs n_trains (configuration F2 layout)')
+        self.pause_frac = pause_deg / 360.0
+        # STN -> GPe feedback (results/pd_direction, step 4; off at 0): every GP-TI train's rate is
+        # rate_hz + fb_gain x (delayed STN population rate - fb_ref_hz), low-pass filtered with fb_tau_s, clipped at 0;
+        # delay = the v3 feedback_delay_s. Global (no topography: the F2 trains have none). Needs n_trains
+        if fb_gain and n_trains is None:
+            raise ValueError('fb_gain needs n_trains (configuration F2 layout)')
+        self.fb_gain, self.fb_ref_hz, self.fb_tau_s = float(fb_gain), float(fb_ref_hz), float(fb_tau_s)
+        self.fb_rate_hz = float(rate_hz)
+        self.fb_hist = np.full(self.delay_steps + 1, self.fb_ref_hz)
+        self.fb_log = []
 
     def step(self, stn_spiked_ids):
         if self.steps_left == 0 and self.onset_prob > 0 and (self.onset_prob >= 1.0 or self.rng_ol.random() < self.onset_prob):
@@ -119,15 +136,27 @@ class GPeInputGenerator(gpe_feedback_v3.GPeInputGenerator):
             self.steps_left -= 1
         t = self.step_index * self.dt_s
         p0 = self.open_rate_hz * self.dt_s
+        if self.fb_gain:
+            ids = np.asarray(stn_spiked_ids)
+            self.fb_hist[self.step_index % len(self.fb_hist)] = len(ids) / self.n_stn / self.dt_s
+            delayed = self.fb_hist[(self.step_index - self.delay_steps) % len(self.fb_hist)] if self.step_index >= self.delay_steps else self.fb_ref_hz
+            target = max(0.0, self.open_rate_hz + self.fb_gain * (delayed - self.fb_ref_hz))
+            self.fb_rate_hz += (1.0 - np.exp(-self.dt_s / self.fb_tau_s)) * (target - self.fb_rate_hz)
+            self.fb_log.append(self.fb_rate_hz)
+            p0 = self.fb_rate_hz * self.dt_s
         if self.n_trains_per_cell is not None:
-            if self.in_burst:
+            if self.in_burst and self.pause_frac > 0:
+                th = 2 * np.pi * self.beta_hz * t + self.phi_ep + self.psi_m
+                inPause = np.cos(th) < -np.cos(np.pi * self.pause_frac)
+                lam = np.where(self.locked_m, np.where(inPause, 0.0, p0 / (1.0 - self.pause_frac)), p0)
+            elif self.in_burst:
                 lam = np.where(self.locked_m, p0 * (1.0 + self.beta_depth_ol * np.cos(2 * np.pi * self.beta_hz * t + self.phi_ep + self.psi_m)), p0)
             else:
                 lam = np.full(self.locked_m.shape, p0)
             countsTC = self.rng.poisson(lam)  # arrivals per (train, cell)
             self.last_counts_tc = countsTC   # read by stn_inputs for per-connection synapses (cfg.gpe_per_train)
             counts = countsTC.sum(axis=0)    # arrivals per cell (trains summed)
-            self.emitted_rate_hz = np.full(self.n_groups, self.open_rate_hz)
+            self.emitted_rate_hz = np.full(self.n_groups, p0 / self.dt_s)
             self.rate_hz = self.emitted_rate_hz
             self.step_index += 1
             return np.repeat(np.arange(self.n_stn, dtype=np.int32), counts)
