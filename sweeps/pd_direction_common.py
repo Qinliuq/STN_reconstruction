@@ -19,7 +19,10 @@ T3B = {'depth_mean': 0.2, 'phase_deg': 180.0}
 HEALTHY = {**configs.overrides('F3b'), 'gpe_state': 'healthy'}
 
 
-def package(*comps, c=0.2, base='F3b', extra=None):
+PD_GPE = {'gpe_state': 'parkinsonian', 'gpe_duty': 'sustained', 'gpe_params': {'beta_depth': configs.F2C_PD_DEPTH}}
+
+
+def package(*comps, c=0.2, base='F3b', extra=None, c1_beta=True, c1_corr=True):
     """PD cfg for a set of component keys ('G1', 'G2', 'G3', 'C1', 'C2', 'C3', 'I1'). G1 is the PD GPe and is needed
     for every PD package (the GPe state switch); without it the GPe stays healthy."""
     comps = set(comps)
@@ -30,19 +33,19 @@ def package(*comps, c=0.2, base='F3b', extra=None):
     if 'G1' in comps:
         cfg.update({'gpe_state': 'parkinsonian', 'gpe_duty': 'sustained',
                     'gpe_params': {'beta_depth': configs.F2C_PD_DEPTH, 'synapse_scale': G2_SCALE if 'G2' in comps else 1.0}})
-    elif 'G2' in comps:
-        raise ValueError('G2 is defined on the PD GPe (G1)')
-    else:
+    else:  # healthy GPe (rate, pattern); G2 then scales the healthy GPe's synapses
         cfg['gpe_state'] = 'healthy'
+        if 'G2' in comps:
+            cfg['gpe_params'] = {'synapse_scale': G2_SCALE}
     if 'G3' in comps:
         cfg['gpe_release_scale'] = G3_SCALE
     if 'C2' in comps:
         cfg['ctx_syn_scale'] = C2_SCALE
-    if 'C1' in comps:
-        if 'G1' not in comps:
-            raise ValueError('C1 is phase-locked to the PD GPe beta (G1)')
-        cfg['ctx_motor_beta'] = dict(T3B)
-        cfg['ctx_corr'] = {'c': c}
+    if 'C1' in comps:  # c1_beta / c1_corr: the two parts of C1 (leave-one-out)
+        if c1_beta:
+            cfg['ctx_motor_beta'] = dict(T3B) if 'G1' in comps else {**T3B, 'clock': PD_GPE}  # PD beta clock without G1
+        if c1_corr:
+            cfg['ctx_corr'] = {'c': c}
     return {**cfg, **(extra or {})}
 
 

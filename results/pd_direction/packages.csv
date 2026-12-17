@@ -1,0 +1,8 @@
+step,package,n,passes,rate_up,burst_rate_up,burst_frac_up,norm_beta_up,sync_up,rate_h,rate_pd,burst_rate_h,burst_rate_pd,burst_frac_h,burst_frac_pd,norm_beta_h,norm_beta_pd,sync_h,sync_pd,g_gpe_h,g_gpe_pd,g_ctx_h,g_ctx_pd,flags
+1,G1,5,True,True,True,True,True,True,13.05,25.11,0.2138,0.5628,0.05412,0.07688,0.02023,0.1799,0.01091,0.1124,8.757,8.257,5.98,5.98,
+1,G1+G2,5,False,False,False,False,True,True,13.05,8.381,0.2138,0.1048,0.05412,0.03954,0.02023,0.3046,0.01091,0.05445,8.757,11.97,5.98,5.98,
+1,G1+G2+G3,5,False,False,False,False,True,True,13.05,7.548,0.2138,0.09931,0.05412,0.0411,0.02023,0.3164,0.01091,0.04907,8.757,12.38,5.98,5.98,
+1,G1+G2+G3+C2,5,False,False,False,False,True,True,13.05,2.487,0.2138,0.02897,0.05412,0.0367,0.02023,0.3481,0.01091,0.01768,8.757,12.38,5.98,4.186,"G1+G2+G3+C2 s1: 1 silent, 8 < 1 Hz; G1+G2+G3+C2 s2: 0 silent, 8 < 1 Hz; G1+G2+G3+C2 s3: 2 silent, 9 < 1 Hz; G1+G2+G3+C2 s4: 0 silent, 13 < 1 Hz; G1+G2+G3+C2 s5: 0 silent, 9 < 1 Hz"
+1,G1+G2+G3+C2+C1_c0.1,5,True,True,True,True,True,True,13.05,15.12,0.2138,1.215,0.05412,0.2585,0.02023,0.184,0.01091,0.05569,8.757,12.38,5.98,4.163,
+1,G1+G2+G3+C2+C1_c0.2,5,True,True,True,True,True,True,13.05,20.92,0.2138,2.37,0.05412,0.3712,0.02023,0.1169,0.01091,0.04701,8.757,12.38,5.98,4.162,
+1,G1+G2+G3+C2+C1_c0.4,5,True,True,True,True,True,True,13.05,27.79,0.2138,3.828,0.05412,0.4727,0.02023,0.06789,0.01091,0.03456,8.757,12.38,5.98,4.147,

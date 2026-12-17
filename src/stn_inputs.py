@@ -189,12 +189,20 @@ def motor_beta_setup(cfg, axis, nSTN):
     if d.max() > 1:
         raise ValueError(f'T3b depth exceeds 1 (max {d.max():.2f})')
     sp = {**gpe_openloop.STATES[cfg.gpe_state], **cfg.gpe_params}
+    duty = getattr(cfg, 'gpe_duty', 'episodes')
+    # spec['clock'] (results/pd_direction leave-one-out; off by default): take the beta phase schedule from another GPe
+    # state, e.g. {'gpe_state': 'parkinsonian', 'gpe_duty': 'sustained', 'gpe_params': {...}}, when the simulated GPe has
+    # none (healthy GPe). The schedule then cannot be checked against the live generator.
+    clock = spec.get('clock')
+    if clock:
+        sp = {**gpe_openloop.STATES[clock['gpe_state']], **clock.get('gpe_params', {})}
+        duty = clock.get('gpe_duty', 'episodes')
     nSteps = int(np.ceil(cfg.duration / 1000 / cfg.gpe_dt)) + 2
     inB, phi, episodes, fb = gpe_openloop.common_phase_schedule(
-        nSTN, nSteps, cfg.gpe_dt, cfg.gpe_seed, getattr(cfg, 'gpe_n_trains', None),
-        duty=getattr(cfg, 'gpe_duty', 'episodes'), **sp)
+        nSTN, nSteps, cfg.gpe_dt, cfg.gpe_seed, getattr(cfg, 'gpe_n_trains', None), duty=duty, **sp)
     MOTOR_BETA_SCHEDULE.clear()
     MOTOR_BETA_SCHEDULE['episodes'] = episodes
+    MOTOR_BETA_SCHEDULE['own_clock'] = bool(clock)
     # bin k of the arrival generator (left edge k * ctx_dt) uses the GPe's phase at step k (time k * gpe_dt)
     # spec['phase_deg'] (default 0): cortical phase relative to the GPe rate oscillation. At 0 the cortical excitation
     # peaks when the GPe inhibition peaks (the literal 'same common phase'); 180 puts it at the GPe trough.
@@ -718,7 +726,9 @@ class GPeFeedback:
 
     def save(self):
         # call after sim.gatherData(); stored in the saved simulation data
-        if MOTOR_BETA_SCHEDULE:  # T3b: the cortical motor beta must have used the live GPe episodes and phases
+        if MOTOR_BETA_SCHEDULE and MOTOR_BETA_SCHEDULE.get('own_clock'):
+            print('T3b phase check: skipped (cortical beta on its own clock, cfg.ctx_motor_beta clock)')
+        elif MOTOR_BETA_SCHEDULE:  # T3b: the cortical motor beta must have used the live GPe episodes and phases
             live = [tuple(e) for e in self.generator.episodes]
             pred = [tuple(e) for e in MOTOR_BETA_SCHEDULE['episodes']][:len(live)]
             ok = live == pred
