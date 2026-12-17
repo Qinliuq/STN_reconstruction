@@ -15,4 +15,6 @@ step,package,n,passes,rate_up,burst_rate_up,burst_frac_up,norm_beta_up,sync_up,r
 3,full_c0.2-C1beta,5,True,True,True,True,True,True,13.05,20.05,0.2138,2.292,0.05412,0.3794,0.02023,0.05736,0.01091,0.02474,8.757,12.38,5.98,4.166,
 3,full_c0.2-C1corr,5,False,False,False,False,True,True,13.05,4.201,0.2138,0.04,0.05412,0.02919,0.02023,0.5021,0.01091,0.04262,8.757,12.38,5.98,4.178,"full_c0.2-C1corr s1: 0 silent, 5 < 1 Hz; full_c0.2-C1corr s2: 0 silent, 4 < 1 Hz; full_c0.2-C1corr s3: 1 silent, 6 < 1 Hz; full_c0.2-C1corr s4: 0 silent, 6 < 1 Hz; full_c0.2-C1corr s5: 0 silent, 3 < 1 Hz"
 3,full_c0.2+I1,5,True,True,True,True,True,True,13.05,19.84,0.2138,2.217,0.05412,0.3645,0.02023,0.1152,0.01091,0.04427,8.757,12.38,5.98,4.162,
+3b,G1+C1corr_c0.2,5,False,True,True,True,False,True,13.05,43.57,0.2138,4.854,0.05412,0.4593,0.02023,0.01853,0.01091,0.02048,8.757,8.257,5.98,5.951,
+3b,G1+C1_c0.2,5,True,True,True,True,True,True,13.05,44.03,0.2138,5.153,0.05412,0.4689,0.02023,0.05215,0.01091,0.05435,8.757,8.257,5.98,5.946,
 4,G1+G2+G3+C2+C1_c0.2_cl,3,True,True,True,True,True,True,13.56,20.02,0.1954,2.143,0.04731,0.3392,0.05686,0.2409,0.01712,0.08887,8.696,13.34,5.987,4.171,

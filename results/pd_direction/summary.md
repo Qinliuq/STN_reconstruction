@@ -5,6 +5,12 @@ measured dopamine-loss synaptic changes included. Normalised beta and synchrony 
 **Pass** = rate, burst rate, burst fraction, normalised beta and synchrony all up in every seed, against the matched
 healthy run (same input seeds). Sizes are reported, not gated. Nothing in the healthy state was retuned.
 
+**Result.** The full package **G1+G2+G3+C2+C1 at c = 0.2 passes in 5/5 seeds** (rate 13.05 -> 20.9 Hz, burst rate
+x10-13, burst fraction x6-8, normalised beta and synchrony up). The **minimal passing set is G1 + C1** (GPe PD pattern +
+correlated beta cortex); it overshoots (44 Hz), and G2, G3 and C2 set the size. The pass survives the K_ATP stress
+test (I1) and the closed loop (3/3 seeds); the 603-cell check is in results/sweetspot_fullPD. Healthy is untouched
+and stays at 13.05 Hz. Delivered conductance healthy -> PD: GPe 8.76 -> 12.38 nS, cortex 5.98 -> 4.16 nS (mean).
+
 **Model.** F3b (`src/configs.py`), open-loop GPe, 58 cells, 3 s, seeds 1-5 (input seeds: cortex s, GPe 100 + s).
 Healthy = F3b healthy, all PD components off: 13.05 Hz (inside 8-20 Hz), burst fraction 0.054.
 
@@ -138,7 +144,20 @@ up 5/5; no cell below 1 Hz (lowest 12.4 Hz). K_ATP lowers the PD rate by about 5
 
 ## Step 3b: minimal set (G1 + C1 correlation)
 
-Running.
+| package (5 seeds) | rate (Hz) | burst rate | burst fraction | norm beta | sync | g GPe | g ctx | pass |
+|---|---|---|---|---|---|---|---|---|
+| healthy | 13.05 | 0.21 | 0.054 | 0.020 | 0.011 | 8.76 | 5.98 | |
+| G1 + C1 correlation only | 43.6 (5/5 up) | 4.85 (5/5) | 0.459 (5/5) | **0.019 (0/5 up)** | 0.020 (5/5) | 8.26 | 5.95 | no |
+| G1 + C1 (correlation + T3b beta) | 44.0 (5/5) | 5.15 (5/5) | 0.469 (5/5) | 0.052 (5/5) | 0.054 (5/5) | 8.26 | 5.95 | **yes** |
+
+- **The minimal passing set is G1 + C1 (both parts).** With the correlation alone the rate and bursting go up, but the
+  normalised beta does not (x0.92), probably because the extra correlated cortical events raise rate and power outside the beta band. The
+  cortical beta (T3b) puts it back.
+- **The minimal set overshoots.** Without G2, G3 and C2 the PD rate is 44 Hz (x3.4 healthy) and 47% of spikes are in
+  bursts. G2+G3 (stronger, more depressing GPe synapse: g GPe x1.4) and C2 (weaker cortical synapse: g ctx x0.7) bring
+  it down to 20.9 Hz (x1.6) and 37%. They are not needed for the direction, but they
+  set the size.
+- No silent cells, none below 1 Hz.
 
 ## Step 4: closed loop (3 seeds)
 
