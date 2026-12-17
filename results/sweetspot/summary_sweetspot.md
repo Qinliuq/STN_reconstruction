@@ -256,7 +256,7 @@ assigned uniformly. No silent cells, none < 1 Hz; healthy 12.5-12.6 Hz, PD 24.4-
 | PD rate max | 0.45 | 0.65 |
 | total density / PV+ density peak | 0.50 / 0.40 | 0.45 / 0.65 |
 
-Ratio Pvalb / uniform, seed by seed (`ratios.md`, `fig_ratios.png`):
+Ratio Pvalb / uniform, seed by seed (`ratios.md`, `fig_ratio.png`):
 
 | x | 0.05 | 0.15 | 0.25 | 0.35 | 0.45 | 0.55 | 0.65 | 0.75 | 0.85 | 0.95 |
 |---|---|---|---|---|---|---|---|---|---|---|
