@@ -92,3 +92,8 @@ CONFIGS['F3b_nostd_matched'] = {**CONFIGS['F3b'], 'gpe_std': None, 'gpe_unitary_
 # arrival rate scaled by max(T_motor(x), 0.3), Plantinga 2018 motor territory, mean 1 over the model cells, same in
 # healthy and PD) in place of T1 (uniform). Nothing else changed, nothing retuned.
 CONFIGS['F3b_T3'] = {**CONFIGS['F3b'], 'ctx_topo_variant': 'T3'}
+# PD direction (results/pd_direction): stress test I1 (K_ATP, as results/pd_state_E phase C: 6.5e-6 S/cm2, k_Ca 20 uM,
+# PD only via katp_state) and sensitivity C3 (cortical arrival rate x1.3); every other PD component is a cfg switch
+# outside the configuration check (cfg.gpe_release_scale, cfg.ctx_corr, cfg.ctx_syn_scale, cfg.ctx_motor_beta, ...)
+CONFIGS['F3b_I1'] = {**CONFIGS['F3b'], 'katp_gbar': 6.5e-6, 'katp_kca': 0.02, 'katp_state': 'parkinsonian'}
+CONFIGS['F3b_C3'] = {**CONFIGS['F3b'], 'ctx_rate_scale': F3B_CTX_RATE_SCALE * 1.3}

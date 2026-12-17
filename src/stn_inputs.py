@@ -212,6 +212,34 @@ def motor_beta_setup(cfg, axis, nSTN):
     return d, mod, 1.0 + d.max()
 
 
+def ctx_corr_c(cfg, nTrains):
+    """C1 (results/pd_direction; cfg.ctx_corr, default None = off): pairwise correlation c of the cortical trains one
+    STN cell receives, e.g. {'c': 0.2}. Needs cfg.ctx_n_trains with c * n_trains >= 1."""
+    spec = getattr(cfg, 'ctx_corr', None)
+    if not spec:
+        return None
+    c = float(spec['c'])
+    if not nTrains:
+        raise ValueError('cfg.ctx_corr needs cfg.ctx_n_trains')
+    if not 0 < c <= 1 or c * nTrains < 1:
+        raise ValueError(f'cfg.ctx_corr c = {c} needs 0 < c <= 1 and c x n_trains >= 1')
+    return c
+
+
+def mip_trains(tt, nT, c, rng):
+    """Multiple-interaction process (Kuhn et al. 2003) built from a cell's arrival stream tt (ms, sorted): each arrival
+    becomes a mother event with probability 1/(nT c) (thinning keeps the stream's time course: beta modulation, shared
+    assembly events), and each mother event is copied, at the same time, to Binomial(nT, c) distinct trains. Every train
+    keeps its mean rate (the cell's total in expectation) and any two trains have zero-lag count correlation c.
+    Returns (times, train index), sorted by time."""
+    mothers = tt[rng.random(len(tt)) < 1.0 / (nT * c)]
+    k = rng.binomial(nT, c, size=len(mothers))
+    times = np.repeat(mothers, k)
+    trains = np.concatenate([rng.choice(nT, kk, replace=False) for kk in k]) if len(k) else np.empty(0, int)
+    order = np.argsort(times, kind='stable')
+    return times[order], trains[order].astype(int)
+
+
 def add_cortical_input(netParams, cfg, cellLocsPerPop):
     # cellLocsPerPop: {pop: cellsList with 'xnorm'/'ynorm'}, in STN index order (PVP_pop, PVN_pop)
     ctxModel, _ = input_models(cfg)
@@ -233,6 +261,11 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
             raise ValueError('cfg.ctx_n_trains sets the unitary conductance (cfg.ctx_unitary_nS); leave ctx_drive_scale at 1')
         params = dataclasses.replace(params, conductance_nS=float(cfg.ctx_unitary_nS),
                                      rate_hz=params.rate_hz * float(getattr(cfg, 'ctx_rate_scale', 1.0)))
+    # C2 (results/pd_direction; cfg.ctx_syn_scale, default 1.0 = off): cortico-STN synapse loss as a factor on the
+    # conductance per arrival, applied in whatever state it is set (set in PD conditions only; Chu et al. 2017)
+    synS = float(getattr(cfg, 'ctx_syn_scale', 1.0))
+    if synS != 1.0:
+        params = dataclasses.replace(params, conductance_nS=params.conductance_nS * synS)
     pdG = getattr(cfg, 'ctx_pd_gscale', 1.0)
     if cfg.ctx_state == 'parkinsonian' and pdG != 1.0:
         params = dataclasses.replace(params, conductance_nS=params.conductance_nS * pdG)
@@ -279,6 +312,8 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     # F3 (cfg.ctx_placement, off by default = one somatic synapse): each cortical arrival goes to a site drawn from the
     # anatomical placement spec (synapse_sites), one VecStim population per site section
     ctxPlace = getattr(cfg, 'ctx_placement', None)
+    corrC = ctx_corr_c(cfg, nCtxTrains)
+    delivered = np.bincount(neuron_id, minlength=nSTN).astype(float)  # arrivals per cell actually delivered (log)
     if ctxPlace:
         info = section_info(None)
         placeRng = np.random.default_rng([cfg.ctx_seed, 2])
@@ -292,7 +327,11 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
                 tt = time_ms[neuron_id == first + i]
                 if nCtxTrains:
                     trainSites = np.array(synapse_sites(info, ctxPlace, int(nCtxTrains), placeRng, kind='ctx'))
-                    sites = trainSites[np.random.default_rng([cfg.ctx_seed, 3, first + i]).integers(int(nCtxTrains), size=len(tt))]
+                    trainIdx = np.random.default_rng([cfg.ctx_seed, 3, first + i]).integers(int(nCtxTrains), size=len(tt))
+                    if corrC:  # C1: correlated trains within the cell (MIP), same mean rate per train
+                        tt, trainIdx = mip_trains(tt, int(nCtxTrains), corrC, np.random.default_rng([cfg.ctx_seed, 5, first + i]))
+                    sites = trainSites[trainIdx]
+                    delivered[first + i] = len(tt)
                 else:
                     sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
                 for s in np.unique(sites):
@@ -311,6 +350,8 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
                                                'weight': weight, 'delay': cfg.ctx_delay,
                                                'sec': 'soma', 'loc': 0.5}
         first += n
+    CTX_SIGNALS['ctx_unitary_nS'] = np.array([params.conductance_nS], dtype=np.float64)  # per arrival, after C2 (log)
+    CTX_SIGNALS['ctx_delivered_hz_cell'] = (delivered / (cfg.duration / 1000)).astype(np.float32)
     CTX_SIGNALS['ctx_rate'] = (np.histogram(time_ms, bins=np.arange(0, cfg.duration + 1, 1.0))[0] / nSTN * 1000).astype(np.float32)
     rates = np.bincount(neuron_id, minlength=nSTN) / (cfg.duration / 1000)
     print(f"Cortical input (v{cfg.input_version}, {cfg.ctx_state}): {len(time_ms)} arrivals to {nSTN} STN cells "
@@ -557,6 +598,14 @@ class GPeFeedback:
             nT = int(self.generator.n_trains_per_cell)
             std = getattr(cfg, 'gpe_std', None) or {}
             U, tauRec = float(std.get('U', 0.0)), float(std.get('tau_rec_ms', 1e9))
+            # G3 (results/pd_direction; cfg.gpe_release_scale, default 1.0 = off): release probability x f (loss of
+            # presynaptic D2 inhibition, Baufreton & Bevan 2008). The rested event amplitude is proportional to release
+            # probability, so the unitary (rested) conductance is scaled by f too; set in PD conditions only
+            relS = float(getattr(cfg, 'gpe_release_scale', 1.0))
+            if relS != 1.0:
+                if U <= 0 or U * relS > 1:
+                    raise ValueError(f'cfg.gpe_release_scale {relS} needs depression with U x scale <= 1 (U = {U})')
+                U = U * relS
             rate = float(self.generator.open_rate_hz)
             R0 = 1.0 / (1.0 + U * rate * tauRec / 1000.0) if U > 0 else 1.0  # Poisson steady state at the train rate
             kin = {'e': synMech['e'], 'tau1': synMech['tau1'], 'tau2': synMech['tau2'], **(getattr(cfg, 'gpe_kinetics', None) or {})}
@@ -570,7 +619,7 @@ class GPeFeedback:
                 if unitary is None:
                     w = cfg.gpe_conductance_nS * synapseScale * gabaScale[cell.tags['cellType']] * 1e-3 * (1.0 if covF is None else covF[k])
                 else:
-                    w = float(unitary) * synapseScale * 1e-3
+                    w = float(unitary) * synapseScale * relS * 1e-3
                 sites = synapse_sites(cell, placement, nT, placeRng, kind='gpe')
                 synBySec, ncs = {}, []
                 for sec in sites:
