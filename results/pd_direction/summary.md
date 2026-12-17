@@ -91,4 +91,51 @@ off and untested.
 
 ## Step 3: leave-one-out on G1+G2+G3+C2+C1 (c = 0.2)
 
+Passing package: **G1+G2+G3+C2+C1, c = 0.2** (the middle of the c range; c = 0.1 also passes, with less margin on
+rate). C1 is split into its two parts: the cortical beta (`ctx_motor_beta`) and the within-cell correlation
+(`ctx_corr`). Dropping G1 keeps the healthy GPe (33.7 Hz, no beta), applies G2 and G3 to it, and runs the cortical beta
+on the PD GPe's phase schedule (`ctx_motor_beta['clock']`; its phase check is skipped). 5 seeds; PD / healthy
+per seed (min-max) and seeds up for the five criteria.
+
+| package | rate | burst rate | burst frac | norm beta | sync | g GPe / g ctx (nS) | pass |
+|---|---|---|---|---|---|---|---|
+| full (c = 0.2) | x1.56-1.63 (5/5) | x9.8-12.7 (5/5) | x6.0-8.1 (5/5) | x4.2-6.8 (5/5) | x3.3-5.1 (5/5) | 12.38 / 4.16 | **yes** |
+| - G1 | x1.24-1.30 (5/5) | x6.9-9.7 (5/5) | x5.4-7.5 (5/5) | x0.65-1.30 (**3/5**) | x0.49-1.19 (**1/5**) | 12.89 / 4.16 | no (beta, sync) |
+| - G2 | x2.30-2.46 (5/5) | x17-24 (5/5) | x7.5-10.8 (5/5) | x2.7-4.2 (5/5) | x3.9-5.2 (5/5) | 8.54 / 4.16 | yes |
+| - G3 | x1.62-1.69 (5/5) | x10.3-13.4 (5/5) | x6.1-8.2 (5/5) | x4.1-6.6 (5/5) | x3.5-5.2 (5/5) | 11.97 / 4.16 | yes |
+| - C2 | x2.17-2.32 (5/5) | x13.6-19.3 (5/5) | x6.1-8.8 (5/5) | x3.6-5.6 (5/5) | x4.5-6.1 (5/5) | 12.38 / 5.95 | yes |
+| - C1 (both parts) | x0.18-0.20 (0/5) | x0.09-0.17 (0/5) | x0.46-0.86 (0/5) | x15-23 (5/5) | x1.3-2.0 (5/5) | 12.38 / 4.19 | no; 8-13 cells < 1 Hz |
+| - C1 beta only | x1.46-1.58 (5/5) | x8.9-13.0 (5/5) | x5.9-8.3 (5/5) | x2.5-3.2 (5/5) | x1.9-3.1 (5/5) | 12.38 / 4.17 | yes |
+| - C1 correlation only | x0.30-0.34 (0/5) | x0.11-0.26 (0/5) | x0.35-0.77 (0/5) | x20-31 (5/5) | x3.0-4.6 (5/5) | 12.38 / 4.18 | no; 3-6 cells < 1 Hz |
+| full + I1 (stress) | x1.48-1.56 (5/5) | x9.1-11.6 (5/5) | x5.8-7.8 (5/5) | x4.4-6.8 (5/5) | x3.4-4.7 (5/5) | 12.38 / 4.16 | **yes** |
+
+**Which components are necessary.**
+- **For the rate and burst direction, only the within-cell cortical correlation is necessary.** Dropping it fails
+  (rate x0.30-0.34, cells below 1 Hz). Dropping the cortical beta part costs little: rate x1.46-1.58, bursting nearly
+  unchanged. So the cortical *beta* is not what lifts rate and bursting; the correlated volleys are.
+- **For the beta/synchrony constraint, G1 is necessary.** Without the PD GPe pattern, rate and bursting still rise in
+  every seed, but normalised beta rises in only 3/5 seeds and synchrony in 1/5. The cortical beta alone (mean depth
+  0.2) is too weak to carry the population beta. Dropping the C1 beta part leaves both up (5/5), at about half the size.
+- **G2, G3 and C2 are not necessary for any direction.** They are the measured changes that push rate *down*. Dropping
+  G2 or C2 raises rate (x2.3 / x2.2 instead of x1.6), and dropping G3 changes almost nothing. The package passes with
+  all three in.
+- So the leave-one-out points to a minimal set of **G1 + the C1 correlation**. Step 3b tests that set on its own.
+
+**Delivered conductance, passing package (mean per cell, nS).**
+
+| | healthy | PD (full, c = 0.2) | PD / healthy |
+|---|---|---|---|
+| GPe (after depression) | 8.76 | 12.38 | x1.41 |
+| cortex (mean) | 5.98 | 4.16 | x0.70 |
+| cortex (fluctuation SD, shot-noise estimate) | 1 | x4.6 x sqrt(0.7) | about x3.8 |
+
+PD rate rises against 1.4x the healthy inhibition and 0.7x the mean excitation. The correlation multiplies the
+cortical conductance variance by 1 + (N - 1) c = 20.8 at c = 0.2. With the x0.7 weight (variance x0.49 per event) and
+the same arrival rate, the SD is about 3.8x healthy.
+
+**I1 stress test (K_ATP on top, report only).** The pass survives: rate x1.48-1.56, burst rate x9.1-11.6, beta and sync
+up 5/5; no cell below 1 Hz (lowest 12.4 Hz). K_ATP lowers the PD rate by about 5% (20.9 -> 19.8 Hz).
+
+## Step 3b: minimal set (G1 + C1 correlation)
+
 Running.
