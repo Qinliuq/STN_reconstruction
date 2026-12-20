@@ -6,11 +6,23 @@ Same analysis as results/sweetspot/lfp_analysis.py and lfp_placement.py (their u
 
 | condition | row | monopolar max: reduced | full PD (seeds) | bipolar max: reduced | full PD (seeds) | bipolar max where: reduced (seeds) | full PD (seeds) | dorsal end / interior max: reduced | full PD | interior max: reduced | full PD | cancellation (interior): reduced | full PD |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F-P (Pvalb, T3b 180) | mid | 0.70 | 0.70 (0.70, 0.70, 0.70) | 0.95 | 0.95 (0.95, 0.95, 0.95) | dorsal end (dorsal end, dorsal end, dorsal end) | dorsal end (dorsal end, dorsal end, dorsal end) | 2.96 | 2.51 | 0.65 | 0.65 | 0.89 | 0.85 |
+| F-P (Pvalb, T3b 180) | above | 0.80 | 0.80 (0.80, 0.80, 0.70) | 0.95 | 0.95 (0.95, 0.95, 0.95) | dorsal end (dorsal end, dorsal end, dorsal end) | dorsal end (dorsal end, dorsal end, dorsal end) | 2.02 | 1.95 | 0.85 | 0.85 | 0.90 | 0.92 |
+| F-U (uniform, T3b 180) | mid | 0.70 | 0.70 (0.70, 0.70, 0.70) | 0.95 | 0.95 (0.95, 0.95, 0.95) | dorsal end (dorsal end, dorsal end, dorsal end) | dorsal end (dorsal end, dorsal end, dorsal end) | 2.16 | 1.75 | 0.65 | 0.65 | 0.91 | 0.85 |
+| F-U (uniform, T3b 180) | above | 0.80 | 0.80 (0.80, 0.70, 0.80) | 0.95 | 0.95 (0.95, 0.95, 0.95) | dorsal end (dorsal end, dorsal end, dorsal end) | dorsal end (dorsal end, dorsal end, dorsal end) | 2.10 | 1.93 | 0.55 | 0.55 | 0.92 | 0.92 |
+| F-PT1 (Pvalb, no ctx beta) | mid | 0.70 | 0.30 (0.30, 0.60, 0.30) | 0.95 | 0.25 (0.25, 0.15, 0.25) | dorsal end (interior, dorsal end, dorsal end) | interior (interior, interior, interior) | 1.10 | 0.63 | 0.15 | 0.25 | 0.92 | 0.81 |
+| F-PT1 (Pvalb, no ctx beta) | above | 0.70 | 0.70 (0.70, 0.70, 0.70) | 0.95 | 0.15 (0.15, 0.15, 0.05) | dorsal end (interior, dorsal end, dorsal end) | interior (interior, interior, ventral end) | 1.09 | 0.85 | 0.15 | 0.15 | 0.96 | 0.94 |
 
 ## Absolute size (PD - healthy, seed mean, uV^2): maximum of each profile
 
 | condition | row | monopolar: reduced | full PD | bipolar: reduced | full PD |
 |---|---|---|---|---|---|
+| F-P (Pvalb, T3b 180) | mid | 234 | 145 | 55.3 | 36.5 |
+| F-P (Pvalb, T3b 180) | above | 24.1 | 15.1 | 3.35 | 1.96 |
+| F-U (uniform, T3b 180) | mid | 225 | 146 | 49.4 | 30.9 |
+| F-U (uniform, T3b 180) | above | 21.6 | 14.7 | 3.04 | 1.98 |
+| F-PT1 (Pvalb, no ctx beta) | mid | 24.2 | 24.6 | 5.5 | 9.9 |
+| F-PT1 (Pvalb, no ctx beta) | above | 2.52 | 2.59 | 0.269 | 0.307 |
 
 ## Placements and the shell (placement 2, extended contacts -0.2 ... 1.2)
 

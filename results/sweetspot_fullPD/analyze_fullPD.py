@@ -223,7 +223,9 @@ def spike_profiles(df, profs):
                                  max_over_mean=st['max_over_mean'], x_pv_density_peak=pv,
                                  n_eff_below_8_at=POS[neff < A.FLAG].tolist()))
             g = df[(df.cond == c) & (df.state == 'PD') & df.seed.isin(ss)]
-            rows[-1]['population_raw_beta_PD'] = float(g.raw_beta_all.mean())
+            for r in rows:
+                if r['cond'] == c:
+                    r['population_raw_beta_PD'] = float(g.raw_beta_all.mean())
     K = pd.DataFrame(rows)
     K.to_csv(os.path.join(HERE, 'peaks.csv'), index=False)
     # claims: F-P dorsal gradient per measure (per spike and absolute output)
@@ -236,8 +238,8 @@ def spike_profiles(df, profs):
         up = o.dorsal_over_ventral > 1
         s = status(up, [x > 1 for x in n.dv_by_seed] + [n.dorsal_over_ventral > 1], o.x_max, n.x_max,
                    np.log(o.dorsal_over_ventral), np.log(n.dorsal_over_ventral), edge(o.x_max), edge(n.x_max))
-        claims.append(dict(claim=f'F-P spike profile: {label}', old=f"max {o.x_max:.2f} ({o.where}), d/v {o.dorsal_over_ventral:.2f}",
-                           new=f"max {n.x_max:.2f} ({n.where}; seeds {', '.join(f'{x:.2f}' for x in n.seed_argmax)}), "
+        claims.append(dict(claim=f'F-P spike profile: {label}', old=f"max {o.x_max:.2f} ({o['where']}), d/v {o.dorsal_over_ventral:.2f}",
+                           new=f"max {n.x_max:.2f} ({n['where']}; seeds {', '.join(f'{x:.2f}' for x in n.seed_argmax)}), "
                                f"d/v {n.dorsal_over_ventral:.2f} ({', '.join(f'{x:.2f}' for x in n.dv_by_seed)})",
                            status=s))
     return K, claims
