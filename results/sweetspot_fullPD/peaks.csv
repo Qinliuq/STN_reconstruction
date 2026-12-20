@@ -71,12 +71,12 @@ F-P placement 3,reduced,N600_pvalb_T3b_p180_loc3_lfpx,"nu*m, PD (Hz)",3,0.9,inte
 F-P placement 3,reduced,N600_pvalb_T3b_p180_loc3_lfpx,"normalised beta, PD",3,0.95,edge,"[0.95, 0.95, 0.95]",2.5531103172958995,"[2.5, 2.582, 2.58]",1.413550515490896,0.7,[],297.58140285572443
 F-P placement 3,reduced,N600_pvalb_T3b_p180_loc3_lfpx,"PPC, PD",3,0.95,edge,"[0.95, 0.95, 0.95]",2.4455574018441215,"[2.389, 2.469, 2.479]",1.39512464804491,0.7,[],297.58140285572443
 F-P placement 3,reduced,N600_pvalb_T3b_p180_loc3_lfpx,"rate, PD (Hz)",3,0.85,interior,"[0.85, 0.85, 0.9]",1.5110689581941954,"[1.503, 1.532, 1.499]",1.1699663445540271,0.7,[],297.58140285572443
-F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"raw beta, PD - healthy (Hz^2)",2,0.95,edge,"[0.95, 0.95]",5.2777347956282235,"[5.081, 5.491]",1.7990034437425426,0.7,[],51.87219552686793
-F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"raw beta, PD (Hz^2)",2,0.95,edge,"[0.95, 0.95]",5.143682339036378,"[5.021, 5.273]",1.7831300357151767,0.7,[],51.87219552686793
-F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"nu*m, PD (Hz)",2,0.95,edge,"[0.95, 0.95]",2.254701783706384,"[2.23, 2.28]",1.3873922573627424,0.7,[],51.87219552686793
-F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"normalised beta, PD",2,0.95,edge,"[0.95, 0.95]",3.8113846749573486,"[3.763, 3.863]",1.6587901789054535,0.7,[],51.87219552686793
-F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"PPC, PD",2,0.95,edge,"[0.95, 0.95]",3.847910811961775,"[4.052, 3.67]",1.680410166133843,0.7,[],51.87219552686793
-F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"rate, PD (Hz)",2,0.85,interior,"[0.95, 0.8]",1.1696124918598718,"[1.166, 1.173]",1.0658253963230482,0.7,[],51.87219552686793
+F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"raw beta, PD - healthy (Hz^2)",3,0.95,edge,"[0.95, 0.95, 0.95]",4.980461766321154,"[5.081, 5.491, 4.482]",1.7798996868443961,0.7,[],52.62686362265537
+F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"raw beta, PD (Hz^2)",3,0.95,edge,"[0.95, 0.95, 0.95]",4.865447330756276,"[5.021, 5.273, 4.393]",1.7684691655608507,0.7,[],52.62686362265537
+F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"nu*m, PD (Hz)",3,0.95,edge,"[0.95, 0.95, 0.95]",2.2007221971237136,"[2.23, 2.28, 2.1]",1.3792525988088506,0.7,[],52.62686362265537
+F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"normalised beta, PD",3,0.95,edge,"[0.95, 0.95, 0.95]",3.640886370767027,"[3.763, 3.863, 3.346]",1.649624424981637,0.7,[],52.62686362265537
+F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"PPC, PD",3,0.95,edge,"[0.95, 0.95, 0.95]",3.6891054675287718,"[4.052, 3.67, 3.415]",1.6527355557192933,0.7,[],52.62686362265537
+F-P placement 2 + shell,full PD,N600_pvalb_T3b_p180_full_loc2_lfpx_shell,"rate, PD (Hz)",3,0.85,interior,"[0.95, 0.8, 0.8]",1.1643668531607514,"[1.166, 1.173, 1.154]",1.064403654694046,0.7,[],52.62686362265537
 F-P placement 2 + shell,reduced,N600_pvalb_T3b_p180_loc2_lfpx_shell,"raw beta, PD - healthy (Hz^2)",3,0.95,edge,"[0.95, 0.95, 0.95]",6.136001228907034,"[5.997, 6.762, 5.752]",1.723759932517003,0.7,[],296.25069666448957
 F-P placement 2 + shell,reduced,N600_pvalb_T3b_p180_loc2_lfpx_shell,"raw beta, PD (Hz^2)",3,0.95,edge,"[0.95, 0.95, 0.95]",6.102773745921354,"[5.981, 6.696, 5.725]",1.7218423998566896,0.7,[],296.25069666448957
 F-P placement 2 + shell,reduced,N600_pvalb_T3b_p180_loc2_lfpx_shell,"nu*m, PD (Hz)",3,0.95,edge,"[0.95, 0.95, 0.95]",2.4776263388469153,"[2.448, 2.598, 2.396]",1.3690417681707974,0.7,[],296.25069666448957

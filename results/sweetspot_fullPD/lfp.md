@@ -43,6 +43,6 @@ Same analysis as results/sweetspot/lfp_analysis.py and lfp_placement.py (their u
 | F-P placement 2 + shell | reduced | 3 | mid | 0.95 | 0.80 | dorsal end (dorsal end, dorsal end, dorsal end) | 1.67 | 0.95, 0.95, 0.95 | 1.67 | 0.06 |
 | F-P placement 2 + shell | reduced | 3 | above | 0.95 | 0.80 | dorsal end (dorsal end, dorsal end, dorsal end) | 2.01 | 0.95, 0.95, 0.95 | 2.01 | 0.14 |
 |  | reduced shell cells | | | PD 10.1 Hz, healthy 9.2 Hz | | | | | | |
-| F-P placement 2 + shell | full PD | 2 | mid | 0.95 | 0.80 | dorsal end (dorsal end, dorsal end) | 1.25 | 0.95, 0.95 | 1.25 | 0.13 |
-| F-P placement 2 + shell | full PD | 2 | above | 0.95 | 0.70 | dorsal end (dorsal end, dorsal end) | 1.79 | 0.95, 0.95 | 1.79 | 0.26 |
-|  | full PD shell cells | | | PD 9.6 Hz, healthy 9.1 Hz | | | | | | |
+| F-P placement 2 + shell | full PD | 3 | mid | 0.95 | 0.80 | dorsal end (dorsal end, dorsal end, dorsal end) | 1.35 | 0.95, 0.95, 0.95 | 1.35 | 0.15 |
+| F-P placement 2 + shell | full PD | 3 | above | 0.95 | 0.70 | dorsal end (dorsal end, dorsal end, dorsal end) | 1.84 | 0.95, 0.95, 0.95 | 1.84 | 0.28 |
+|  | full PD shell cells | | | PD 9.7 Hz, healthy 9.2 Hz | | | | | | |

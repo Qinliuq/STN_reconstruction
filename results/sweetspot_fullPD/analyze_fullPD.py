@@ -346,10 +346,13 @@ def phase(df, profs):
         o, n = out['reduced'], out['full PD']
         s = status(o['interior_min'], n['seed_interior'] + [n['interior_min']], o['x_min'], n['x_min'],
                    edge_old=edge(o['x_min']), edge_new=edge(n['x_min']))
+        # U shape also needs both ends high (>= 0.5 of max); an interior minimum with one low end is a J, not a U
+        if s == 'holds' and min(o['ends']) >= 0.5 and min(n['ends']) < 0.5:
+            s = 'weakens'
         claims.append(dict(claim='Phase control F-P0: U-shaped PD - healthy raw beta (interior minimum)',
-                           old=f"min at {o['x_min']:.2f} ({o['min_over_max']:.2f} of max), ends {o['ends'][0]:.2f} / {o['ends'][1]:.2f} of max",
+                           old=f"min at {o['x_min']:.2f} ({o['min_over_max']:.2f} of max), ends (ventral / dorsal) {o['ends'][0]:.2f} / {o['ends'][1]:.2f} of max",
                            new=f"min at {n['x_min']:.2f} (seeds {', '.join(f'{x:.2f}' for x in n['seed_x_min'])}; "
-                               f"{n['min_over_max']:.2f} of max), ends {n['ends'][0]:.2f} / {n['ends'][1]:.2f} of max",
+                               f"{n['min_over_max']:.2f} of max), ends (ventral / dorsal) {n['ends'][0]:.2f} / {n['ends'][1]:.2f} of max",
                            status=s))
         lo, ln = np.log(o['pop'] / o['pop_ref']), np.log(n['pop'] / n['pop_ref'])
         claims.append(dict(claim='Phase control F-P0: population beta far below F-P (180 deg)',

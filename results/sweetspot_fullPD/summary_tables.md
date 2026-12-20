@@ -16,7 +16,7 @@
 | F-P spike profile: rate, PD (Hz) | max 0.90 (interior), d/v 1.51 | max 0.80 (interior; seeds 0.85, 0.70, 0.85), d/v 1.15 (1.15, 1.13, 1.16) | **weakens** |
 | Topography ratio F-P / F-PT1 (cortical beta topography) | 1.1 -> 5.9, max 0.95 | 1.0 -> 5.6, max 0.95 (seeds 0.95, 0.95, 0.95); d/v by seed 6.1, 4.3, 7.0 | **holds** |
 | Composition F-P / F-U: small and follows the rate ratio | range 0.95-1.05, d/v 1.11, r 0.99 (0.90, 0.94, 0.97) | range 0.91-1.03, d/v 1.08 (rate 1.05), r 0.76 (0.43, -0.36, 0.82); largest deviation 9% vs 5% | **fails** |
-| Phase control F-P0: U-shaped PD - healthy raw beta (interior minimum) | min at 0.55 (0.11 of max), ends 0.96 / 1.00 of max | min at 0.65 (seeds 0.65, 0.65, 0.65; 0.09 of max), ends 1.00 / 0.20 of max | **holds** |
+| Phase control F-P0: U-shaped PD - healthy raw beta (interior minimum) | min at 0.55 (0.11 of max), ends (ventral / dorsal) 0.96 / 1.00 of max | min at 0.65 (seeds 0.65, 0.65, 0.65; 0.09 of max), ends (ventral / dorsal) 1.00 / 0.20 of max | **weakens** |
 | Phase control F-P0: population beta far below F-P (180 deg) | 10 vs 296 Hz^2 (x0.03) | 5 vs 52 Hz^2 (x0.10; seeds 0.11, 0.10, 0.08) | **holds** |
 | LFP monopolar max, F-P, mid row | 0.70 | 0.70 (0.70, 0.70, 0.70) | **holds** |
 | LFP monopolar max, F-P, above row | 0.80 | 0.80 (0.80, 0.80, 0.70) | **holds** |
@@ -26,8 +26,8 @@
 | LFP F-P placement 2, above row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.99; seeds 3 | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.82; extended max by seed 0.95, 0.95, 0.95; seeds 3 | **holds** |
 | LFP F-P placement 3, mid row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.57; seeds 3 | dorsal end (dorsal end); 0.95/inner 1.24; extended max by seed 0.95; seeds 1 | **holds** |
 | LFP F-P placement 3, above row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 2.16; seeds 3 | dorsal end (dorsal end); 0.95/inner 1.59; extended max by seed 0.95; seeds 1 | **holds** |
-| LFP F-P placement 2 + shell, mid row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.67; seeds 3 | dorsal end (dorsal end, dorsal end); 0.95/inner 1.25; extended max by seed 0.95, 0.95; seeds 2 | **holds** |
-| LFP F-P placement 2 + shell, above row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 2.01; seeds 3 | dorsal end (dorsal end, dorsal end); 0.95/inner 1.79; extended max by seed 0.95, 0.95; seeds 2 | **holds** |
+| LFP F-P placement 2 + shell, mid row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.67; seeds 3 | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.35; extended max by seed 0.95, 0.95, 0.95; seeds 3 | **holds** |
+| LFP F-P placement 2 + shell, above row: bipolar max (core contacts), extended pair 0.95 / interior max | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 2.01; seeds 3 | dorsal end (dorsal end, dorsal end, dorsal end); 0.95/inner 1.84; extended max by seed 0.95, 0.95, 0.95; seeds 3 | **holds** |
 
 ## Direction check at 603 cells (PD vs matched healthy, per seed)
 
@@ -45,7 +45,7 @@
 | F-P placement 2 | reduced | 3 | 12.6 -> 29.6 (x2.34-2.37; 3/3) | 0.211 -> 0.972 (x4.14-4.92; 3/3) | 0.0552 -> 0.105 (x1.74-2.03; 3/3) | 0.00391 -> 0.327 (x33.56-569.55; 3/3) | 0.00144 -> 0.25 (x78.51-446.88; 3/3) | 0.782 -> 0.677 (x0.86-0.87; 0/3) | 8.76 -> 8.25 | nan -> nan | none |
 | F-P placement 3 | full PD | 1 | 12.6 -> 21 (x1.66-1.66; 1/1) | 0.22 -> 2.41 (x10.95-10.95; 1/1) | 0.0572 -> 0.376 (x6.58-6.58; 1/1) | 0.00131 -> 0.119 (x91.02-91.02; 1/1) | 0.000845 -> 0.0463 (x54.77-54.77; 1/1) | 0.781 -> 1.08 (x1.38-1.38; 1/1) | 8.76 -> 12.37 | nan -> 4.17 | none |
 | F-P placement 3 | reduced | 3 | 12.6 -> 29.5 (x2.33-2.36; 3/3) | 0.208 -> 0.974 (x4.22-4.96; 3/3) | 0.0542 -> 0.106 (x1.76-2.06; 3/3) | 0.00402 -> 0.33 (x32.71-405.55; 3/3) | 0.00157 -> 0.251 (x78.95-348.73; 3/3) | 0.779 -> 0.675 (x0.86-0.88; 0/3) | 8.76 -> 8.25 | nan -> nan | none |
-| F-P placement 2 + shell | full PD | 2 | 12.5 -> 21 (x1.66-1.69; 2/2) | 0.212 -> 2.44 (x10.50-12.84; 2/2) | 0.0554 -> 0.384 (x6.37-7.60; 2/2) | 0.00557 -> 0.115 (x11.76-70.15; 2/2) | 0.00188 -> 0.0447 (x14.00-69.46; 2/2) | 0.782 -> 1.08 (x1.38-1.38; 2/2) | 8.76 -> 12.38 | nan -> 4.18 | none |
+| F-P placement 2 + shell | full PD | 3 | 12.6 -> 21 (x1.66-1.69; 3/3) | 0.211 -> 2.43 (x10.50-12.84; 3/3) | 0.0552 -> 0.382 (x6.37-7.60; 3/3) | 0.00391 -> 0.116 (x11.76-207.56; 3/3) | 0.00144 -> 0.0453 (x14.00-82.52; 3/3) | 0.782 -> 1.08 (x1.37-1.38; 3/3) | 8.76 -> 12.38 | nan -> 4.18 | none |
 | F-P placement 2 + shell | reduced | 3 | 12.6 -> 29.6 (x2.34-2.37; 3/3) | 0.211 -> 0.972 (x4.14-4.92; 3/3) | 0.0552 -> 0.105 (x1.74-2.03; 3/3) | 0.00391 -> 0.327 (x33.56-569.55; 3/3) | 0.00144 -> 0.25 (x78.51-446.88; 3/3) | 0.782 -> 0.677 (x0.86-0.87; 0/3) | 8.76 -> 8.25 | nan -> nan | none |
 
 ## Population numbers (PD, seed mean)
@@ -65,4 +65,4 @@
 | F-P placement 3 | reduced | 29.53 | 297.6 | 0.3299 |
 | F-P placement 3 | full PD | 20.99 | 53.8 | 0.1193 |
 | F-P placement 2 + shell | reduced | 29.57 | 296.3 | 0.3274 |
-| F-P placement 2 + shell | full PD | 20.99 | 51.9 | 0.1148 |
+| F-P placement 2 + shell | full PD | 21.01 | 52.6 | 0.1164 |
