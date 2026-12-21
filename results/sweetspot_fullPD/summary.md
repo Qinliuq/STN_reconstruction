@@ -37,7 +37,8 @@ In every figure the reduced-state curves are drawn faint and dashed.
 | F-P PPC | max 0.95, d/v 2.49 | max 0.95 in all seeds, d/v 3.60 | **holds** (stronger) |
 | F-P rate | max 0.90 (interior), d/v 1.51 | max 0.80 (seeds 0.85, 0.70, 0.85), d/v 1.15 | **weakens** |
 | Topography F-P/F-PT1 | 1.1 → 5.9, max 0.95 | 1.0 → 5.6, max 0.95 in all seeds | **holds** |
-| Composition F-P/F-U: small and follows rate | 0.95–1.05, r 0.99 (0.90–0.97) | 0.91–1.03, r 0.76 (0.43, −0.36, 0.82) | **fails** |
+| Composition F-P/F-U: small and follows rate | 0.95–1.05, r 0.99 (0.90–0.97) | 3 seeds: 0.91–1.03, r 0.76 (0.43, −0.36, 0.82) | **fails** (3 seeds) |
+| Composition, 6 seeds vs placement noise floor (§5) | — | 0.90–1.01; inside the noise band at 19/19 positions; global p = 0.062 | **no measurable effect** |
 | Phase control F-P0: U shape | min 0.55; ends 0.96 / 1.00 of max | min 0.65 in all seeds; ends 1.00 / 0.20 (ventral / dorsal) | **weakens** |
 | Phase control F-P0: population beta far below F-P | ×0.03 (10 vs 296 Hz²) | ×0.10 (5 vs 52 Hz²; seeds 0.08–0.11) | **holds** |
 | LFP monopolar max, mid / above row | 0.70 / 0.80 | 0.70 / 0.80 | **holds** |
@@ -90,9 +91,43 @@ The full PD state fixes the two things the reduced state got wrong:
 5. **The rate peak moves inward** (0.90 → 0.80) and flattens (d/v 1.51 → 1.15).
    The beta topography no longer comes from a rate topography. It comes from phase-locking (PPC d/v 3.6).
 
-## 4. The one rerun to do next
+## 4. The one rerun to do next (done: see §5)
 
 **F-P and F-U, seeds 4-6** (6 runs, about 3 h with LFP; about 1.5 h without).
 Composition is the only claim that fails, and the failure looks like noise on a near-flat ratio (seeds r = 0.43, −0.36, 0.82).
 Six seeds would show whether "composition follows rate" is truly gone in the full PD state, or only too small to measure at n = 3.
 No other claim depends on more seeds. Placement 3 seeds 2-3 can come later if a full 3-seed table is wanted.
+
+## 5. Composition with 6 seeds and a placement noise floor
+
+Details: `composition/composition.md`, `composition/fig_composition.png`, `composition/profiles.csv`,
+`composition/per_seed.csv`. Runs: `sweeps/sweetspot_fullPD_comp.py`, 30 runs with LFP off.
+
+**Design.**
+- F-P and F-U at placement 1, seeds 1–6.
+- Noise floor = F-U2/F-U: uniform PV+ at placement 2 vs placement 1, seed matched. This is a like-for-like floor, because Pvalb and uniform runs already differ in cell positions and wiring.
+- Noise band = 1 × exp(±2 RMS of log F-U2/F-U across seeds) at each position.
+- The decision rule is in the script header. It was fixed before seeds 4–6 were analysed.
+
+**Verdict by the rule: no measurable composition effect in the full PD state.**
+
+1. **Different from 1?**
+   - The seed mean runs from 0.90 to 1.01. The SD across seeds is 2–11% (log).
+   - The ratio dips about 10% ventrally (0.15–0.25), where the uncorrected pointwise 95% interval excludes 1.
+   - The global sign-flip test over all 19 positions gives p = 0.062. The smallest possible p with 6 seeds is 0.031.
+   - Dorsally, 0.45–0.95, the ratio is 0.99–1.01.
+2. **Consistent shape?** Only partly.
+   - Mean pairwise r of the seed profiles is 0.21 (−0.80 to 0.90). Five of the six seeds share the ventral dip (leave-one-out r 0.5–0.8); seed 2 doesn't (−0.58).
+   - The floor's pairwise r is −0.05.
+3. **Against the noise floor.**
+   - The seed mean sits inside the band at 19/19 positions.
+   - Per seed curves, 74–100% of positions fall inside.
+   - RMS |log ratio| is 0.070 for composition vs 0.053 for the floor (paired p = 0.44).
+4. **Beta–rate correlation (not gated).** r = 0.88 for the seed-mean profile; by seed 0.44, −0.34, 0.82, 0.18, 0.80, 0.89. The rate ratio spans only 0.970–1.017.
+5. **Cross-check.** The composition ratio from the LFP-recorded pairs and the non-LFP pairs at seeds 1–3 is the same (RMS difference in log 0.001). The LFP's effect on spikes is negligible for this measure.
+
+**Reading.**
+- The stronger form of the old claim holds. In the full PD state, swapping measured Pvalb for uniform PV+ changes the beta profile no more than redrawing the network does.
+- What's left is a possible ventral reduction of about 10%, which tracks the 3% lower ventral rate (r 0.88 at the mean). It sits at the edge of detectability with 6 seeds (p = 0.06).
+- The dorsal tilt of the reduced state, about +5% at 0.95, is gone: 0.99 now.
+- The 3-seed "fails" above was noise, as suspected. With 6 seeds the beta–rate correlation comes back at the seed-mean level, but it is still unstable seed by seed.
