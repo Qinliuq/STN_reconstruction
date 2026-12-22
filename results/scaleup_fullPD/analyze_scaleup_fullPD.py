@@ -75,7 +75,12 @@ def readouts(lab, s, ref_lab=None):
     os.makedirs(CACHE, exist_ok=True)
     cf = os.path.join(CACHE, f'{lab}_s{s}.json')
     if os.path.exists(cf) and os.path.getmtime(cf) > os.path.getmtime(os.path.join(p, 'model_output_metrics.json')):
-        return json.load(open(cf))
+        c = json.load(open(cf))
+        v = c.get('ppc') if isinstance(c, dict) else None
+        # a healthy run cached before its PD reference existed has no PPC: recompute once the reference is there
+        stale = ref_lab and not np.isfinite(v if v is not None else np.nan) and done(os.path.join(RUNS, f'{ref_lab}_s{s}'))
+        if not stale:
+            return c
     print('analysing', lab, s, flush=True)
     d = dict(np.load(os.path.join(p, 'model_output_spikes.npz'), allow_pickle=True))
     m = json.load(open(os.path.join(p, 'model_output_metrics.json')))
