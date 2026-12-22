@@ -148,9 +148,10 @@ def figure(Dr):
             M[i, j] = r.seeds_up / r.n
             txt = f'{r.seeds_up}/{r.n} up\n{r.healthy:.3g} -> {r.pd:.3g}'
             rr = red[(red.N == {603: 600, 1206: 1200}.get(n, n)) & (red.f == f)]
-            if len(rr):
-                txt += f'\nreduced: {rr.iloc[0].healthy:.3g} -> {rr.iloc[0].pd:.3g}'
-            ax.text(j, i, txt, ha='center', va='center', fontsize=7)
+            ax.text(j, i + 0.08, txt, ha='center', va='bottom' if len(rr) else 'center', fontsize=7)
+            if len(rr):  # reduced state, drawn faintly
+                ax.text(j, i + 0.12, f'reduced: {rr.iloc[0].healthy:.3g} -> {rr.iloc[0].pd:.3g}', ha='center', va='top',
+                        fontsize=7, color='0.45', style='italic')
     ax.imshow(M, cmap='RdBu_r', vmin=-0.2, vmax=1.2, aspect='auto', alpha=0.55)
     ax.set_xticks(range(len(sizes)))
     ax.set_xticklabels([f'N = {n}' for n in sizes])
