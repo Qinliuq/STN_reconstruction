@@ -84,7 +84,11 @@ def analyse(n, cond, s):
     os.makedirs(CACHE, exist_ok=True)
     cf = os.path.join(CACHE, f'N{n}_{cond}_s{s}.json')
     if os.path.exists(cf) and os.path.getmtime(cf) > os.path.getmtime(os.path.join(p, 'model_output_metrics.json')):
-        return json.load(open(cf))
+        c = json.load(open(cf))
+        # a healthy run cached before its PD reference existed has no PPC: recompute once the reference is there
+        stale = cond == 'healthy' and not np.isfinite(c['r'].get('ppc') if c['r'].get('ppc') is not None else np.nan) and done(path_of(n, 'PD', s))
+        if not stale:
+            return c
     print('analysing', os.path.basename(p), flush=True)
     d = dict(np.load(os.path.join(p, 'model_output_spikes.npz'), allow_pickle=True))
     m = json.load(open(os.path.join(p, 'model_output_metrics.json')))
