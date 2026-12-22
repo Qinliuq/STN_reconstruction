@@ -40,3 +40,5 @@ sweeps/sweetspot_shell_run.log
 sweeps/sweetspot_uniform1206_run.log
 sweeps/pd_direction_*.log
 sweeps/sweetspot_fullPD_run.log
+sweeps/interventions_fullPD_*_run.log
+sweeps/scaleup_fullPD_run*.log
