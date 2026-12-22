@@ -1,0 +1,15 @@
+intervention,reduced_norm_beta,reduced_ppc,full_norm_beta,full_ppc
+hcn0.75,holds,holds,holds,holds
+hcn0.5,holds,holds,holds,holds
+hcn0,holds,holds,holds,holds
+kir0.8,holds,breaks,breaks,breaks
+kir0.5,holds,breaks,breaks,breaks
+kir0,holds,holds,breaks,breaks
+cat0.9,holds,holds,holds,holds
+cat0.8,holds,holds,holds,holds
+kv31x1.1,holds,holds,holds,holds
+kv31x1.3,holds,holds,holds,holds
+kv31x1.5,holds,holds,holds,holds
+hcn0.5_kv31x1.3,holds,holds,holds,holds
+cat0.9_kv31x1.3,holds,holds,holds,holds
+kir0.8_kv31x1.3,holds,holds,holds,holds
