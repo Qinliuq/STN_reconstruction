@@ -76,6 +76,8 @@ Flips: 12 of 112 comparable signs.
 | hcn0.5_kv31x1.3 | 58 | 5 | 0 | -10.9 | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 | 0/5 | 3/5 | 4/5 | 5/5 | 5/5 |
 | cat0.9_kv31x1.3 | 58 | 5 | 0 | -22.2 | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 | 0/5 | 4/5 | 5/5 | 5/5 | 5/5 |
 | kir0.8_kv31x1.3 | 58 | 5 | 0 | -12.3 | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 | 0/5 | 2/5 | 3/5 | 5/5 | 5/5 |
+| hcn0.5 | 600 | 3 | 0 | 2.22 | 0/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 2/3 | 0/3 | 0/3 |
+| kv31x1.3 | 600 | 3 | 0 | -13.4 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0/3 | 2/3 | 3/3 | 3/3 | 3/3 |
 
 ## Full state: fraction of the PD-healthy gap closed
 
@@ -95,6 +97,8 @@ Flips: 12 of 112 comparable signs.
 | hcn0.5_kv31x1.3 | 58 | 0.284 | 0.398 | 0.354 | 0.174 | -0.113 | -0.104 | 0.0323 | 0.0234 | 0.0913 | 0.14 |
 | cat0.9_kv31x1.3 | 58 | 0.58 | 0.617 | 0.536 | 0.237 | -0.302 | -0.26 | 0.0581 | 0.0205 | 0.176 | 0.261 |
 | kir0.8_kv31x1.3 | 58 | 0.321 | 0.453 | 0.406 | 0.197 | -0.188 | -0.159 | -0.0126 | 0.000849 | 0.0782 | 0.121 |
+| hcn0.5 | 600 | -0.055 | -0.07 | -0.0488 | -0.0233 | 0.0329 | 0.0296 | 0.0105 | 0.00026 | -0.00585 | -0.0108 |
+| kv31x1.3 | 600 | 0.332 | 0.467 | 0.416 | 0.212 | -0.142 | -0.142 | 0.00598 | 0.00724 | 0.0831 | 0.147 |
 
 ## Q2. Ranking on absolute beta output (mean gap closed of nu*m and population raw beta), N = 58
 
@@ -115,6 +119,13 @@ Flips: 12 of 112 comparable signs.
 | kir0.5 | -0.0709 | -0.0545 | 0/5 | -0.0873 | 0/5 | 3.14 | -0.022 | 2/5 | 0 |
 | kir0 | -0.171 | -0.129 | 0/5 | -0.213 | 0/5 | 6.86 | -0.0655 | 1/5 | 0 |
 
+## Q2. Ranking on absolute beta output (mean gap closed of nu*m and population raw beta), N = 603
+
+| intervention | abs_gap | nu_m_gap | nu_m_toward | raw_beta_gap | raw_beta_toward | rate_change_pct | norm_beta_gap | norm_beta_toward | fail_runs |
+|---|---|---|---|---|---|---|---|---|---|
+| kv31x1.3 | 0.115 | 0.0831 | 3/3 | 0.147 | 3/3 | -13.4 | -0.142 | 0/3 | 0 |
+| hcn0.5 | -0.00833 | -0.00585 | 0/3 | -0.0108 | 0/3 | 2.22 | 0.0329 | 3/3 | 0 |
+
 ## A2 pick: rate and bursting toward healthy (mean gap closed, rate / burst rate / burst fraction, each capped at 1), 58 cells
 
 | intervention | rb_gap | rate_gap | burst_rate_gap | burst_frac_gap | rate_change_pct |
@@ -132,9 +143,47 @@ Flips: 12 of 112 comparable signs.
 | kir0 | -0.0473 | -0.179 | -0.0146 | 0.0519 | 6.86 |
 | hcn0 | -0.112 | -0.115 | -0.131 | -0.0911 | 4.4 |
 
+## Q3. 58 -> 603 consistency, full state
+
+| intervention | readout | sign_58 | sign_603 | toward_58 | toward_603 | gap_58 | gap_603 | flip |
+|---|---|---|---|---|---|---|---|---|
+| hcn0.5 | rate | + | + | 0/5 | 0/3 | -0.0653 | -0.055 | False |
+| hcn0.5 | burst_rate | + | + | 0/5 | 0/3 | -0.0681 | -0.07 | False |
+| hcn0.5 | burst_frac | + | + | 0/5 | 0/3 | -0.0476 | -0.0488 | False |
+| hcn0.5 | cv | + | + | 0/5 | 0/3 | -0.0271 | -0.0233 | False |
+| hcn0.5 | norm_beta | - | - | 4/5 | 3/3 | 0.0325 | 0.0329 | False |
+| hcn0.5 | ppc | - | - | 5/5 | 3/3 | 0.0297 | 0.0296 | False |
+| hcn0.5 | sync | - | - | 2/5 | 3/3 | 0.0141 | 0.0105 | False |
+| hcn0.5 | beta_frac | + | - | 1/5 | 2/3 | -0.0179 | 0.00026 | True |
+| hcn0.5 | nu_m | + | + | 0/5 | 0/3 | -0.0167 | -0.00585 | False |
+| hcn0.5 | raw_beta | + | + | 0/5 | 0/3 | -0.0275 | -0.0108 | False |
+| kv31x1.3 | rate | - | - | 5/5 | 3/3 | 0.353 | 0.332 | False |
+| kv31x1.3 | burst_rate | - | - | 5/5 | 3/3 | 0.456 | 0.467 | False |
+| kv31x1.3 | burst_frac | - | - | 5/5 | 3/3 | 0.403 | 0.416 | False |
+| kv31x1.3 | cv | - | - | 5/5 | 3/3 | 0.187 | 0.212 | False |
+| kv31x1.3 | norm_beta | + | + | 0/5 | 0/3 | -0.176 | -0.142 | False |
+| kv31x1.3 | ppc | + | + | 0/5 | 0/3 | -0.151 | -0.142 | False |
+| kv31x1.3 | sync | - | - | 3/5 | 2/3 | 0.0228 | 0.00598 | False |
+| kv31x1.3 | beta_frac | - | - | 3/5 | 3/3 | 0.00722 | 0.00724 | False |
+| kv31x1.3 | nu_m | - | - | 5/5 | 3/3 | 0.1 | 0.0831 | False |
+| kv31x1.3 | raw_beta | - | - | 5/5 | 3/3 | 0.154 | 0.147 | False |
+
+Sign flips 58 -> 603: 1 of 20.
+
+Reduced state (x1.0, results/scaleup) signs for the same two, for reference:
+
+| intervention | size | rate | burst_rate | burst_frac | cv | norm_beta | ppc | sync | beta_frac | nu_m | raw_beta |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hcn0.5 | 58 | + | n/a | + | + | - | - | - | + | n/a | n/a |
+| hcn0.5 | 600 | + | n/a | + | + | - | - | - | - | n/a | n/a |
+| kv31x1.3 | 58 | - | n/a | - | + | + | + | - | - | n/a | n/a |
+| kv31x1.3 | 600 | - | n/a | - | + | + | + | - | - | n/a | n/a |
+
 ## Q4. Sweet spot at 603 cells (PD - healthy)
 
 | cond | n | raw_beta_x_max | raw_beta_x_max_seeds | raw_beta_dv | raw_beta_dv_seeds | raw_beta_peak | nu_m_x_max | nu_m_dv | lfp_mid_max_pair | lfp_mid_where | lfp_mid_where_seeds | lfp_mid_dorsal_over_interior | lfp_mid_x_max_interior | lfp_above_max_pair | lfp_above_where | lfp_above_where_seeds | lfp_above_dorsal_over_interior | lfp_above_x_max_interior | raw_beta_shift | lfp_mid_shift | lfp_above_shift | moves_sweet_spot | scale_vs_untreated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | PD | 3 | 0.95 | 0.95 0.95 0.95 | 4.86 | 4.34 4.75 5.61 | 100 | 0.95 | 2.18 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.51 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 1.95 | 0.85 | 0 | 0 | 0 | False | 1 |
+| hcn0.5 | 3 | 0.95 | 0.95 0.95 0.95 | 4.86 | 4.32 4.80 5.57 | 101 | 0.95 | 2.18 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.52 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 1.94 | 0.85 | 0 | 0 | 0 | False | 1.01 |
+| kv31x1.3 | 3 | 0.95 | 0.95 0.95 0.95 | 4.91 | 4.45 4.77 5.61 | 86.4 | 0.95 | 2.19 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.4 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.01 | 0.55 | 0 | 0 | 0 | False | 0.863 |
 
