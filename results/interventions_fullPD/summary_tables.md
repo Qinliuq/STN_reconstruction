@@ -78,6 +78,8 @@ Flips: 12 of 112 comparable signs.
 | kir0.8_kv31x1.3 | 58 | 5 | 0 | -12.3 | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 | 0/5 | 2/5 | 3/5 | 5/5 | 5/5 |
 | hcn0.5 | 600 | 3 | 0 | 2.22 | 0/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 2/3 | 0/3 | 0/3 |
 | kv31x1.3 | 600 | 3 | 0 | -13.4 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0/3 | 2/3 | 3/3 | 3/3 | 3/3 |
+| kv31x1.5 | 600 | 3 | 0 | -20.6 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| cat0.9_kv31x1.3 | 600 | 3 | 0 | -21.7 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 |
 
 ## Full state: fraction of the PD-healthy gap closed
 
@@ -99,6 +101,8 @@ Flips: 12 of 112 comparable signs.
 | kir0.8_kv31x1.3 | 58 | 0.321 | 0.453 | 0.406 | 0.197 | -0.188 | -0.159 | -0.0126 | 0.000849 | 0.0782 | 0.121 |
 | hcn0.5 | 600 | -0.055 | -0.07 | -0.0488 | -0.0233 | 0.0329 | 0.0296 | 0.0105 | 0.00026 | -0.00585 | -0.0108 |
 | kv31x1.3 | 600 | 0.332 | 0.467 | 0.416 | 0.212 | -0.142 | -0.142 | 0.00598 | 0.00724 | 0.0831 | 0.147 |
+| kv31x1.5 | 600 | 0.51 | 0.642 | 0.581 | 0.311 | -0.222 | -0.214 | 0.0311 | 0.0122 | 0.136 | 0.235 |
+| cat0.9_kv31x1.3 | 600 | 0.537 | 0.595 | 0.511 | 0.222 | -0.228 | -0.218 | 0.0397 | 0.0104 | 0.147 | 0.253 |
 
 ## Q2. Ranking on absolute beta output (mean gap closed of nu*m and population raw beta), N = 58
 
@@ -123,6 +127,8 @@ Flips: 12 of 112 comparable signs.
 
 | intervention | abs_gap | nu_m_gap | nu_m_toward | raw_beta_gap | raw_beta_toward | rate_change_pct | norm_beta_gap | norm_beta_toward | fail_runs |
 |---|---|---|---|---|---|---|---|---|---|
+| cat0.9_kv31x1.3 | 0.2 | 0.147 | 3/3 | 0.253 | 3/3 | -21.7 | -0.228 | 0/3 | 0 |
+| kv31x1.5 | 0.185 | 0.136 | 3/3 | 0.235 | 3/3 | -20.6 | -0.222 | 0/3 | 0 |
 | kv31x1.3 | 0.115 | 0.0831 | 3/3 | 0.147 | 3/3 | -13.4 | -0.142 | 0/3 | 0 |
 | hcn0.5 | -0.00833 | -0.00585 | 0/3 | -0.0108 | 0/3 | 2.22 | 0.0329 | 3/3 | 0 |
 
@@ -186,4 +192,6 @@ Reduced state (x1.0, results/scaleup) signs for the same two, for reference:
 | PD | 3 | 0.95 | 0.95 0.95 0.95 | 4.86 | 4.34 4.75 5.61 | 100 | 0.95 | 2.18 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.51 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 1.95 | 0.85 | 0 | 0 | 0 | False | 1 |
 | hcn0.5 | 3 | 0.95 | 0.95 0.95 0.95 | 4.86 | 4.32 4.80 5.57 | 101 | 0.95 | 2.18 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.52 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 1.94 | 0.85 | 0 | 0 | 0 | False | 1.01 |
 | kv31x1.3 | 3 | 0.95 | 0.95 0.95 0.95 | 4.91 | 4.45 4.77 5.61 | 86.4 | 0.95 | 2.19 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.4 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.01 | 0.55 | 0 | 0 | 0 | False | 0.863 |
+| kv31x1.5 | 3 | 0.95 | 0.95 0.95 0.95 | 4.76 | 4.31 4.62 5.44 | 77.4 | 0.95 | 2.16 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.31 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 1.95 | 0.55 | 0 | 0 | 0 | False | 0.773 |
+| cat0.9_kv31x1.3 | 3 | 0.95 | 0.95 0.95 0.95 | 4.86 | 4.34 4.89 5.46 | 76.1 | 0.95 | 2.17 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 2.36 | 0.65 | 0.95 | dorsal end | dorsal end, dorsal end, dorsal end | 1.93 | 0.55 | 0 | 0 | 0 | False | 0.76 |
 

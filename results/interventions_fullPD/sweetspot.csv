@@ -2,3 +2,5 @@ cond,n,raw_beta_x_max,raw_beta_x_max_seeds,raw_beta_dv,raw_beta_dv_seeds,raw_bet
 PD,3,0.95,0.95 0.95 0.95,4.855,4.34 4.75 5.61,100.1,0.95,2.181,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",2.514,0.65,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",1.953,0.85,0,0,0,False,1
 hcn0.5,3,0.95,0.95 0.95 0.95,4.856,4.32 4.80 5.57,101.2,0.95,2.182,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",2.516,0.65,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",1.944,0.85,0,0,0,False,1.01
 kv31x1.3,3,0.95,0.95 0.95 0.95,4.915,4.45 4.77 5.61,86.42,0.95,2.186,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",2.403,0.65,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",2.006,0.55,0,0,0,False,0.863
+kv31x1.5,3,0.95,0.95 0.95 0.95,4.755,4.31 4.62 5.44,77.43,0.95,2.155,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",2.312,0.65,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",1.951,0.55,0,0,0,False,0.7732
+cat0.9_kv31x1.3,3,0.95,0.95 0.95 0.95,4.861,4.34 4.89 5.46,76.08,0.95,2.167,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",2.361,0.65,0.95,dorsal end,"dorsal end, dorsal end, dorsal end",1.935,0.55,0,0,0,False,0.7597
