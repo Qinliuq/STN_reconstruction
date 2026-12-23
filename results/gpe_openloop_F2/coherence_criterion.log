@@ -1,0 +1,10 @@
+{'healthy_pairs': 14160, 'fp_mallet_alpha_0.05': 0.09675, 'fp_bonferroni_0.05_over_16': 0.00141, 'fp_two_bins_3_apart_alpha_0.05': 0.13213, 'alpha_fitted': 0.00738, 'limit_fitted': 0.04838, 'fp_at_fitted': 0.00621}
+held-out healthy false positives 0.0066
+depth 0.4: 0.073 +- 0.007
+depth 0.5: 0.288 +- 0.040
+depth 0.6: 0.604 +- 0.041
+depth 0.7: 0.605 +- 0.035
+depth 0.8: 0.723 +- 0.034
+depth 0.9: 0.782 +- 0.038
+depth 1.0: 0.688 +- 0.031
+refit depth 0.549 check {'mean': 0.4814971751412429, 'se': 0.034667493336195475} episodes (info) {'mean': 0.018785310734463278, 'se': 0.0026736856618645357}

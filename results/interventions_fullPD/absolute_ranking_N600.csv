@@ -1,0 +1,5 @@
+intervention,abs_gap,nu_m_gap,nu_m_toward,raw_beta_gap,raw_beta_toward,rate_change_pct,norm_beta_gap,norm_beta_toward,fail_runs
+cat0.9_kv31x1.3,0.2001,0.1472,3/3,0.253,3/3,-21.68,-0.2278,0/3,0
+kv31x1.5,0.1852,0.1357,3/3,0.2346,3/3,-20.57,-0.2224,0/3,0
+kv31x1.3,0.1152,0.08309,3/3,0.1473,3/3,-13.39,-0.1418,0/3,0
+hcn0.5,-0.00833,-0.005848,0/3,-0.01081,0/3,2.218,0.03289,3/3,0

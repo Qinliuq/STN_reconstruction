@@ -1,0 +1,25 @@
+config,pd_state,group,readout,n,paired,healthy,pd,diff,se,z,rel_pct,reference
+F2c,F2c_PD_sustained_fulldepth,primary,norm_beta,8,True,0.010189,0.028564,0.018375,0.0018924,9.7098,180.34,
+F2c,F2c_PD_sustained_fulldepth,primary,ppc,8,True,0.00079186,0.019916,0.019124,0.0013574,14.088,2415.1,healthy20
+F2c,F2c_PD_sustained_fulldepth,primary,beta_frac,8,True,0.1768,0.30948,0.13268,0.0062295,21.299,75.049,
+F2c,F2c_PD_sustained_fulldepth,primary,sync,8,True,0.012646,0.022833,0.010186,0.0014024,7.2635,80.546,
+F2c,F2c_PD_sustained_fulldepth,primary,bursts,8,True,0.011255,0.0084712,-0.0027837,0.0022237,-1.2518,-24.733,
+F2c,F2c_PD_sustained_fulldepth,primary,rate_PVP,8,True,29.954,39.254,9.3002,0.30778,30.217,31.048,
+F2c,F2c_PD_sustained_fulldepth,primary,rate_PVN,8,True,10.176,17.037,6.8611,0.066068,103.85,67.424,
+F2c,F2c_PD_sustained_fulldepth,primary,num,8,True,1.8821,5.0921,3.2101,0.23344,13.751,170.56,
+F2c,F2c_PD_sustained_fulldepth,per_type,norm_beta_PVP,8,True,0.0091702,0.014386,0.0052161,0.0020535,2.5401,56.881,
+F2c,F2c_PD_sustained_fulldepth,per_type,norm_beta_PVN,8,True,0.010284,0.033694,0.02341,0.0028923,8.0937,227.63,
+F2c,F2c_PD_sustained_fulldepth,per_type,ppc_PVP,8,True,-0.0002291,0.0099124,0.010141,0.00079463,12.763,4426.7,healthy20
+F2c,F2c_PD_sustained_fulldepth,per_type,ppc_PVN,8,True,0.0010582,0.022525,0.021467,0.0015463,13.883,2028.7,healthy20
+F2c,F2c_PD_sustained_fulldepth,per_type,beta_frac_PVP,8,True,0.14273,0.1456,0.002868,0.0092247,0.3109,2.0093,
+F2c,F2c_PD_sustained_fulldepth,per_type,beta_frac_PVN,8,True,0.15711,0.28892,0.13181,0.0091215,14.451,83.895,
+F2c,F2c_PD_sustained_fulldepth,per_type,sync_PVP,8,True,0.010766,0.0224,0.011635,0.0055211,2.1073,108.07,
+F2c,F2c_PD_sustained_fulldepth,per_type,sync_PVN,8,True,0.013616,0.023607,0.0099907,0.001501,6.656,73.372,
+F2c,F2c_PD_sustained_fulldepth,per_type,bursts_PVP,8,True,0.0090687,0.0016202,-0.0074485,0.0022379,-3.3284,-82.134,
+F2c,F2c_PD_sustained_fulldepth,per_type,bursts_PVN,8,True,0.012897,0.012591,-0.00030632,0.0036149,-0.08474,-2.3752,
+F2c,F2c_PD_sustained_fulldepth,per_type,num_PVP,8,True,3.6599,6.5433,2.8834,0.51148,5.6374,78.784,
+F2c,F2c_PD_sustained_fulldepth,per_type,num_PVN,8,True,1.2462,4.3543,3.1081,0.26945,11.535,249.41,
+F2c,F2c_PD_sustained_fulldepth,raw (comparison only),raw_beta_pow,8,True,0.016926,0.052564,0.035638,0.0014276,24.964,210.55,
+F2c,F2c_PD_sustained_fulldepth,raw (comparison only),raw_pair_all,8,True,1.9641e-06,1.1667e-05,9.7026e-06,4.207e-07,23.063,494,
+F2c,F2c_PD_sustained_fulldepth,raw (comparison only),raw_pair_PVP,8,True,8.1336e-06,2.2084e-05,1.3951e-05,1.9525e-06,7.1451,171.52,
+F2c,F2c_PD_sustained_fulldepth,raw (comparison only),raw_pair_PVN,8,True,1.0481e-06,9.8315e-06,8.7834e-06,5.2318e-07,16.788,838.04,

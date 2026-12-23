@@ -39,7 +39,7 @@ METRICS = [('beta_pow', 'STN beta power (13-30 Hz)'), ('sync_corr10ms', 'synchro
 def load_spec(path):
     spec = runpy.run_path(path)
     spec['name'] = os.path.splitext(os.path.basename(path))[0]
-    spec['outdir'] = os.path.join('sweeps', 'out', spec['name'])
+    spec['outdir'] = spec.get('outdir', os.path.join('sweeps', 'out', spec['name'])) # a spec may set its own output folder
     return spec
 
 
@@ -49,9 +49,9 @@ def run_dir(spec, label, seed):
 
 def write_cfg(spec, cond, seed, d):
     lines = ["exec(open('src/cfg.py').read())", f"cfg.duration = {spec['duration']}"]
+    lines += ["cfg.recordLFP = None", "cfg.analysis = {}", "cfg.savePickle = False"]  # a condition may re-enable recordLFP
     lines += [f"cfg.{k} = {v!r}" for k, v in cond['cfg'].items()]
-    lines += [f"cfg.ctx_seed = {seed}", f"cfg.gpe_seed = {100 + seed}", f"cfg.filename = {os.path.join(d, 'model_output')!r}",
-              "cfg.recordLFP = None", "cfg.analysis = {}", "cfg.savePickle = False"]
+    lines += [f"cfg.ctx_seed = {seed}", f"cfg.gpe_seed = {100 + seed}", f"cfg.filename = {os.path.join(d, 'model_output')!r}"]
     path = os.path.join(d, 'cfg_run.py')
     with open(path, 'w') as fh:
         fh.write('\n'.join(lines) + '\n')

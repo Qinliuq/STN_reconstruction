@@ -1,0 +1,6 @@
+label,n,rate_PVP,rate_PVN,rate_all,rate_all_se,in_mallet_control_range,cells_below_1Hz,cells_below_5Hz,PVN_below_5Hz,cell_runs
+F_healthy,8,40.58,18.93,23.41,0.3006,False,0,0,0,464
+F2_healthy,8,35.08,14.57,18.81,0.3817,False,0,0,0,464
+F2c_healthy,8,29.95,10.18,14.27,0.3006,True,0,0,0,464
+F2c_N57_healthy,8,30.29,10.35,14.48,0.3536,True,0,0,0,464
+F2c_N130_healthy,8,30.15,10.23,14.35,0.3214,True,0,0,0,464

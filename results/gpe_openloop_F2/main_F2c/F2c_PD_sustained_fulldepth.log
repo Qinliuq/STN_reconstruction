@@ -1,0 +1,34 @@
+healthy PPC pooled over 8 seeds: all nan, PV+ nan, PV- nan (valid cells 0); per-seed valid: 0/8
+healthy PPC from F2c_healthy20: per-seed valid 8/8, mean 0.0008
+configuration(s): ['F2c']
+config                   pd_state                 group      readout  n  paired  healthy       pd     diff      se         z    rel_pct reference
+   F2c F2c_PD_sustained_fulldepth               primary    norm_beta  8    True  0.01019  0.02856  0.01837 0.00189   9.70977  180.34144       NaN
+   F2c F2c_PD_sustained_fulldepth               primary          ppc  8    True  0.00079  0.01992  0.01912 0.00136  14.08843 2415.07410 healthy20
+   F2c F2c_PD_sustained_fulldepth               primary    beta_frac  8    True  0.17680  0.30948  0.13268 0.00623  21.29911   75.04924       NaN
+   F2c F2c_PD_sustained_fulldepth               primary         sync  8    True  0.01265  0.02283  0.01019 0.00140   7.26351   80.54625       NaN
+   F2c F2c_PD_sustained_fulldepth               primary       bursts  8    True  0.01125  0.00847 -0.00278 0.00222  -1.25184  -24.73336       NaN
+   F2c F2c_PD_sustained_fulldepth               primary     rate_PVP  8    True 29.95417 39.25439  9.30022 0.30778  30.21689   31.04817       NaN
+   F2c F2c_PD_sustained_fulldepth               primary     rate_PVN  8    True 10.17609 17.03719  6.86110 0.06607 103.84941   67.42374       NaN
+   F2c F2c_PD_sustained_fulldepth               primary          num  8    True  1.88207  5.09212  3.21005 0.23344  13.75089  170.55935       NaN
+   F2c F2c_PD_sustained_fulldepth raw (comparison only) raw_beta_pow  8    True  0.01693  0.05256  0.03564 0.00143  24.96358  210.55420       NaN
+   F2c F2c_PD_sustained_fulldepth raw (comparison only) raw_pair_all  8    True  0.00000  0.00001  0.00001 0.00000  23.06316  493.99552       NaN
+   F2c F2c_PD_sustained_fulldepth raw (comparison only) raw_pair_PVP  8    True  0.00001  0.00002  0.00001 0.00000   7.14512  171.51845       NaN
+   F2c F2c_PD_sustained_fulldepth raw (comparison only) raw_pair_PVN  8    True  0.00000  0.00001  0.00001 0.00000  16.78844  838.03778       NaN
+config                   pd_state    group       readout  n  paired  healthy      pd     diff      se        z    rel_pct reference
+   F2c F2c_PD_sustained_fulldepth per_type norm_beta_PVP  8    True  0.00917 0.01439  0.00522 0.00205  2.54015   56.88129       NaN
+   F2c F2c_PD_sustained_fulldepth per_type norm_beta_PVN  8    True  0.01028 0.03369  0.02341 0.00289  8.09367  227.63194       NaN
+   F2c F2c_PD_sustained_fulldepth per_type       ppc_PVP  8    True -0.00023 0.00991  0.01014 0.00079 12.76256 4426.67900 healthy20
+   F2c F2c_PD_sustained_fulldepth per_type       ppc_PVN  8    True  0.00106 0.02253  0.02147 0.00155 13.88279 2028.66302 healthy20
+   F2c F2c_PD_sustained_fulldepth per_type beta_frac_PVP  8    True  0.14273 0.14560  0.00287 0.00922  0.31090    2.00934       NaN
+   F2c F2c_PD_sustained_fulldepth per_type beta_frac_PVN  8    True  0.15711 0.28892  0.13181 0.00912 14.45051   83.89506       NaN
+   F2c F2c_PD_sustained_fulldepth per_type      sync_PVP  8    True  0.01077 0.02240  0.01163 0.00552  2.10734  108.07444       NaN
+   F2c F2c_PD_sustained_fulldepth per_type      sync_PVN  8    True  0.01362 0.02361  0.00999 0.00150  6.65599   73.37243       NaN
+   F2c F2c_PD_sustained_fulldepth per_type    bursts_PVP  8    True  0.00907 0.00162 -0.00745 0.00224 -3.32842  -82.13447       NaN
+   F2c F2c_PD_sustained_fulldepth per_type    bursts_PVN  8    True  0.01290 0.01259 -0.00031 0.00361 -0.08474   -2.37516       NaN
+   F2c F2c_PD_sustained_fulldepth per_type       num_PVP  8    True  3.65990 6.54330  2.88340 0.51148  5.63738   78.78351       NaN
+   F2c F2c_PD_sustained_fulldepth per_type       num_PVN  8    True  1.24616 4.35427  3.10811 0.26945 11.53494  249.41499       NaN
+                            gpe_arr_hz_PVP  gpe_g_nS_per_s_PVP  gpe_arr_hz_PVN  gpe_g_nS_per_s_PVN
+label                                                                                             
+F2c_PD_sustained_fulldepth         1342.48               65.84         1340.52               50.62
+F2c_healthy                        3198.52              108.19         3201.40               83.37
+F2c_healthy20                          NaN                 NaN             NaN                 NaN

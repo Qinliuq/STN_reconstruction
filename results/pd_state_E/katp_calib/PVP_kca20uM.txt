@@ -1,0 +1,132 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+ 
+loading STh cell data structures...
+ 
+  2 trees
+  loaded tree 0 (23 branches)
+  loaded tree 1 (11 branches)
+
+Start time:  2026-12-01 10:52:15.321743
+
+
+Creating network of 12 cell populations on 1 hosts...:   0%|          |[A
+
+Creating network of 12 cell populations on 1 hosts...:  25%|##5       |[A
+
+Creating network of 12 cell populations on 1 hosts...:  42%|####1     |[A
+
+Creating network of 12 cell populations on 1 hosts...:  58%|#####8    |[A
+
+Creating network of 12 cell populations on 1 hosts...:  75%|#######5  |[A
+
+Creating network of 12 cell populations on 1 hosts...:  92%|#########1|[A
+Creating network of 12 cell populations on 1 hosts...: 100%|##########|
+  Number of cells on node 0: 72 
+  Done; cell creation time = 1.09 s.
+Making connections...
+  Number of connections on node 0: 0 
+  Done; cell connection time = 0.00 s.
+Adding stims...
+  Number of stims on node 0: 60 
+  Done; cell stims creation time = 0.01 s.
+Recording 216 traces of 3 types on node 0
+Setting in vitro parameters based on Bevan & Wilson (1999)
+
+Running simulation using NEURON for 4000.0 ms...
+  Done; run time = 1038.09 s; real-time ratio: 0.00.
+
+Gathering data...
+  Done; gather time = 0.63 s.
+
+Analyzing...
+  Cells: 72
+  Connections: 0 (0.00 per cell)
+  Spikes: 5295 (18.39 Hz)
+  Simulated time: 4.0 s; 1 workers
+  Run time: 1038.09 s
+
+Cells without synaptic input; stats over 1000-4000 ms
+burst = >=3 spikes with ISI < 20 ms, flanked by pauses > 3x the intra-burst ISI
+
+=== spontaneous (0 nA)
+   PV+ katp_gbar=0: rate  22.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.57 ms | trough -70.2 mV | cai 35.945 uM | K_ATP o 0.760
+  PV+ katp_gbar=1e-07: rate  22.3 Hz | ISI CV 0.01 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 35.746 uM | K_ATP o 0.758
+  PV+ katp_gbar=2e-07: rate  22.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 35.565 uM | K_ATP o 0.756
+  PV+ katp_gbar=3e-07: rate  22.0 Hz | ISI CV 0.01 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 35.346 uM | K_ATP o 0.754
+  PV+ katp_gbar=4e-07: rate  22.0 Hz | ISI CV 0.01 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.57 ms | trough -70.2 mV | cai 35.160 uM | K_ATP o 0.752
+  PV+ katp_gbar=5e-07: rate  21.7 Hz | ISI CV 0.01 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 34.955 uM | K_ATP o 0.750
+  PV+ katp_gbar=7e-07: rate  21.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 34.555 uM | K_ATP o 0.746
+  PV+ katp_gbar=1e-06: rate  21.0 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 33.958 uM | K_ATP o 0.740
+  PV+ katp_gbar=2e-06: rate  19.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.2 mV | cai 32.041 uM | K_ATP o 0.717
+  PV+ katp_gbar=5e-06: rate  15.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.57 ms | trough -70.2 mV | cai 26.674 uM | K_ATP o 0.639
+  PV+ katp_gbar=1e-05: rate  10.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.56 ms | trough -70.2 mV | cai 20.006 uM | K_ATP o 0.502
+  PV+ katp_gbar=2e-05: rate   7.0 Hz | ISI CV 0.01 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.1 mV | cai 14.212 uM | K_ATP o 0.340
+=== depolarizing +0.05 nA
+   PV+ katp_gbar=0: rate  59.0 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 83.027 uM | K_ATP o 0.942
+  PV+ katp_gbar=1e-07: rate  58.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 82.910 uM | K_ATP o 0.941
+  PV+ katp_gbar=2e-07: rate  58.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 82.775 uM | K_ATP o 0.941
+  PV+ katp_gbar=3e-07: rate  58.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 82.643 uM | K_ATP o 0.941
+  PV+ katp_gbar=4e-07: rate  58.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.57 ms | trough -69.7 mV | cai 82.521 uM | K_ATP o 0.941
+  PV+ katp_gbar=5e-07: rate  58.3 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 82.401 uM | K_ATP o 0.941
+  PV+ katp_gbar=7e-07: rate  58.0 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 82.147 uM | K_ATP o 0.940
+  PV+ katp_gbar=1e-06: rate  57.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.7 mV | cai 81.769 uM | K_ATP o 0.940
+  PV+ katp_gbar=2e-06: rate  56.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.8 mV | cai 80.474 uM | K_ATP o 0.938
+  PV+ katp_gbar=5e-06: rate  53.7 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.8 mV | cai 76.482 uM | K_ATP o 0.933
+  PV+ katp_gbar=1e-05: rate  48.0 Hz | ISI CV 0.00 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -69.9 mV | cai 69.300 uM | K_ATP o 0.920
+  PV+ katp_gbar=2e-05: rate  35.3 Hz | ISI CV 0.01 | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | AP width 0.58 ms | trough -70.0 mV | cai 52.752 uM | K_ATP o 0.873
+=== hold -0.16 nA
+   PV+ katp_gbar=0: rate  13.0 Hz | ISI CV 1.36 | bursts  12 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.59 ms | trough -76.8 mV | cai 20.356 uM | K_ATP o 0.473
+  PV+ katp_gbar=1e-07: rate  13.0 Hz | ISI CV 1.36 | bursts  12 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.58 ms | trough -76.8 mV | cai 20.310 uM | K_ATP o 0.473
+  PV+ katp_gbar=2e-07: rate  13.0 Hz | ISI CV 1.36 | bursts  12 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.59 ms | trough -76.8 mV | cai 20.260 uM | K_ATP o 0.472
+  PV+ katp_gbar=3e-07: rate  12.7 Hz | ISI CV 1.34 | bursts  12 | spikes in bursts 0.95 | spikes/burst  3.0 | AP width 0.60 ms | trough -76.8 mV | cai 20.220 uM | K_ATP o 0.472
+  PV+ katp_gbar=4e-07: rate  12.3 Hz | ISI CV 1.31 | bursts  12 | spikes in bursts 0.97 | spikes/burst  3.0 | AP width 0.59 ms | trough -76.8 mV | cai 20.201 uM | K_ATP o 0.471
+  PV+ katp_gbar=5e-07: rate  12.0 Hz | ISI CV 1.36 | bursts  11 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.58 ms | trough -76.8 mV | cai 20.188 uM | K_ATP o 0.471
+  PV+ katp_gbar=7e-07: rate  12.0 Hz | ISI CV 1.36 | bursts  11 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.59 ms | trough -76.8 mV | cai 20.178 uM | K_ATP o 0.470
+  PV+ katp_gbar=1e-06: rate  12.0 Hz | ISI CV 1.36 | bursts  11 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.59 ms | trough -76.9 mV | cai 20.165 uM | K_ATP o 0.468
+  PV+ katp_gbar=2e-06: rate  12.0 Hz | ISI CV 1.37 | bursts  11 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.59 ms | trough -77.0 mV | cai 20.083 uM | K_ATP o 0.461
+  PV+ katp_gbar=5e-06: rate  12.7 Hz | ISI CV 1.34 | bursts  12 | spikes in bursts 0.95 | spikes/burst  3.0 | AP width 0.58 ms | trough -77.2 mV | cai 19.069 uM | K_ATP o 0.442
+  PV+ katp_gbar=1e-05: rate  11.0 Hz | ISI CV 1.38 | bursts  10 | spikes in bursts 0.91 | spikes/burst  3.0 | AP width 0.60 ms | trough -77.6 mV | cai 17.565 uM | K_ATP o 0.408
+  PV+ katp_gbar=2e-05: rate   8.7 Hz | ISI CV 1.38 | bursts   8 | spikes in bursts 0.92 | spikes/burst  3.0 | AP width 0.60 ms | trough -78.4 mV | cai 13.840 uM | K_ATP o 0.317
+=== hold -0.25 nA
+   PV+ katp_gbar=0: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.592 uM | K_ATP o 0.006
+  PV+ katp_gbar=1e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.592 uM | K_ATP o 0.006
+  PV+ katp_gbar=2e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.591 uM | K_ATP o 0.006
+  PV+ katp_gbar=3e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.591 uM | K_ATP o 0.006
+  PV+ katp_gbar=4e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.591 uM | K_ATP o 0.006
+  PV+ katp_gbar=5e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.590 uM | K_ATP o 0.006
+  PV+ katp_gbar=7e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.590 uM | K_ATP o 0.006
+  PV+ katp_gbar=1e-06: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.589 uM | K_ATP o 0.006
+  PV+ katp_gbar=2e-06: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.586 uM | K_ATP o 0.006
+  PV+ katp_gbar=5e-06: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.577 uM | K_ATP o 0.006
+  PV+ katp_gbar=1e-05: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.564 uM | K_ATP o 0.006
+  PV+ katp_gbar=2e-05: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.542 uM | K_ATP o 0.006
+=== hold -0.35 nA
+   PV+ katp_gbar=0: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.338 uM | K_ATP o 0.005
+  PV+ katp_gbar=1e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.338 uM | K_ATP o 0.005
+  PV+ katp_gbar=2e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.337 uM | K_ATP o 0.005
+  PV+ katp_gbar=3e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.337 uM | K_ATP o 0.005
+  PV+ katp_gbar=4e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.337 uM | K_ATP o 0.005
+  PV+ katp_gbar=5e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.337 uM | K_ATP o 0.005
+  PV+ katp_gbar=7e-07: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.337 uM | K_ATP o 0.005
+  PV+ katp_gbar=1e-06: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.337 uM | K_ATP o 0.005
+  PV+ katp_gbar=2e-06: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.336 uM | K_ATP o 0.005
+  PV+ katp_gbar=5e-06: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.334 uM | K_ATP o 0.005
+  PV+ katp_gbar=1e-05: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.330 uM | K_ATP o 0.005
+  PV+ katp_gbar=2e-05: rate   0.0 Hz | ISI CV  nan | bursts   0 | spikes in bursts 0.00 | spikes/burst  nan | cai 0.324 uM | K_ATP o 0.005
+=== rebound (-0.25 nA, 1000-1500 ms)
+   PV+ katp_gbar=0: before step  22.0 Hz | rebound  12 spikes over   69 ms ( 159 Hz) | late  22.5 Hz | cai 34.100 uM | K_ATP o 0.683
+  PV+ katp_gbar=1e-07: before step  22.0 Hz | rebound  12 spikes over   69 ms ( 158 Hz) | late  22.5 Hz | cai 34.005 uM | K_ATP o 0.682
+  PV+ katp_gbar=2e-07: before step  22.0 Hz | rebound  12 spikes over   70 ms ( 158 Hz) | late  22.0 Hz | cai 33.449 uM | K_ATP o 0.672
+  PV+ katp_gbar=3e-07: before step  22.0 Hz | rebound  12 spikes over   69 ms ( 159 Hz) | late  22.0 Hz | cai 33.316 uM | K_ATP o 0.671
+  PV+ katp_gbar=4e-07: before step  22.0 Hz | rebound  12 spikes over   69 ms ( 159 Hz) | late  22.0 Hz | cai 33.181 uM | K_ATP o 0.670
+  PV+ katp_gbar=5e-07: before step  22.0 Hz | rebound  12 spikes over   69 ms ( 159 Hz) | late  21.5 Hz | cai 33.096 uM | K_ATP o 0.670
+  PV+ katp_gbar=7e-07: before step  22.0 Hz | rebound  12 spikes over   70 ms ( 158 Hz) | late  21.5 Hz | cai 32.885 uM | K_ATP o 0.669
+  PV+ katp_gbar=1e-06: before step  22.0 Hz | rebound  12 spikes over   70 ms ( 158 Hz) | late  21.0 Hz | cai 32.589 uM | K_ATP o 0.667
+  PV+ katp_gbar=2e-06: before step  20.0 Hz | rebound  12 spikes over   70 ms ( 157 Hz) | late  19.5 Hz | cai 31.153 uM | K_ATP o 0.649
+  PV+ katp_gbar=5e-06: before step  16.0 Hz | rebound  12 spikes over   70 ms ( 156 Hz) | late  15.5 Hz | cai 26.919 uM | K_ATP o 0.588
+  PV+ katp_gbar=1e-05: before step  12.0 Hz | rebound  12 spikes over   71 ms ( 154 Hz) | late  10.5 Hz | cai 21.755 uM | K_ATP o 0.485
+  PV+ katp_gbar=2e-05: before step   6.0 Hz | rebound  11 spikes over   62 ms ( 162 Hz) | late   7.0 Hz | cai 16.470 uM | K_ATP o 0.355
+Saved results/pd_state_E/katp_calib/PVP_kca20uM.npz
+
+Saved single_cell_PVP_katp_gbar_katp_kca=0.02.png

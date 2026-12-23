@@ -1,0 +1,6 @@
+,gpe_arr_hz_PVP,gpe_arr_hz_PVP,gpe_g_nS_per_s_PVP,gpe_g_nS_per_s_PVP,gpe_arr_hz_PVN,gpe_arr_hz_PVN,gpe_g_nS_per_s_PVN,gpe_g_nS_per_s_PVN
+,mean,std,mean,std,mean,std,mean,std
+label,,,,,,,,
+F2c_N57_PD_sustained,804.1,3.693,65.73,3.712,803,1.483,50.54,2.825
+F2c_N57_healthy,1920,7.323,108.2,6.052,1921,3.22,83.37,4.618
+F2c_healthy20,,,,,,,,

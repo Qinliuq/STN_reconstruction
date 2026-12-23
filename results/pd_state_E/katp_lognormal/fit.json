@@ -1,0 +1,17 @@
+{
+ "R0": 9.9,
+ "target_rate_ratio": 0.2872340425531915,
+ "target_active": 0.55,
+ "median": 0.01987329664231972,
+ "sigma": 24.39675668362562,
+ "loss": 0.1812447012832058,
+ "rate_ratio": 0.35236357101386995,
+ "active": 0.351824087956022,
+ "PVP_rate": 8.492878896434489,
+ "PVN_rate": 2.2372794671880185,
+ "PVP_active": 0.4057971014492754,
+ "PVN_active": 0.33833083458270863,
+ "n_grid_near": 0,
+ "near_median_range": null,
+ "near_sigma_range": null
+}

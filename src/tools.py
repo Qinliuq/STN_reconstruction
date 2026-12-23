@@ -65,6 +65,39 @@ def set_conductances(cell, cfg, overrides=None):
     set_values_from_file(cell, "gcaL_HVA", soma_scale=gCaL_scale, dend_scale=gCaL_scale)
     # set_values_from_file(cell, "gcaL_HVA", "dl0.9") # 10% decrease in dendritic linear CaL (see Figure 6A, 8A)
 
+def katp_density(cfg, cell_type):
+    """Effective K_ATP gbar (S/cm2) for cell_type 'PVP' or 'PVN' in this run.
+
+    cfg.katp_gbar is a scalar (both types) or a dict {'PVP': x, 'PVN': y}; it is multiplied by
+    cfg.katp_state_scale[state] (dopamine-depletion dependence). state = cfg.katp_state if set, otherwise
+    'parkinsonian' when both cfg.ctx_state and cfg.gpe_state are 'parkinsonian', else 'healthy'.
+    """
+    g = cfg.katp_gbar
+    g = g.get(cell_type, 0.0) if isinstance(g, dict) else g
+    state = getattr(cfg, 'katp_state', None) or \
+        ('parkinsonian' if cfg.ctx_state == 'parkinsonian' and cfg.gpe_state == 'parkinsonian' else 'healthy')
+    scale = getattr(cfg, 'katp_state_scale', None) or {}
+    return float(g) * scale.get(state, 1.0)
+
+def katp_state_factor(cfg):
+    """cfg.katp_state_scale[state] for this run (state as in katp_density)."""
+    state = getattr(cfg, 'katp_state', None) or \
+        ('parkinsonian' if cfg.ctx_state == 'parkinsonian' and cfg.gpe_state == 'parkinsonian' else 'healthy')
+    return (getattr(cfg, 'katp_state_scale', None) or {}).get(state, 1.0)
+
+def katp_cell_densities(cfg, cell_type, n):
+    """Per-cell K_ATP densities (S/cm2) for n cells of cell_type 'PVP' / 'PVN' from cfg.katp_dist (results/pd_state_E):
+    {'median': m, 'sigma': s, 'seed': k}: lognormal with median m and log-sd s, the SAME distribution for both types.
+    Stratified draw: the n quantiles (i + 0.5)/n, randomly permuted over the type's cells (rng seeded by seed and type,
+    independent of the input seeds), times the state factor (katp_state_scale). Returns None if cfg.katp_dist is not set."""
+    spec = getattr(cfg, 'katp_dist', None)
+    if not spec:
+        return None
+    from scipy.stats import norm
+    q = spec['median'] * np.exp(spec['sigma'] * norm.ppf((np.arange(n) + 0.5) / n))
+    rng = np.random.default_rng([spec.get('seed', 1), {'PVP': 0, 'PVN': 1}[cell_type]])
+    return rng.permutation(q) * katp_state_factor(cfg)
+
 def add_katp(cellParams, gbar, pdscale=1.0, kca=5e-4, force=False):
     # insert the Ca2+-gated K_ATP current (mod/katp_stn.mod) uniformly in all sections (gbar in S/cm2);
     # skipped when gbar is 0 (unless force), so the model is unchanged by default
@@ -113,10 +146,17 @@ def apply_CSF_Bevan():
     # cli0_cl_ion = 4
     # clo0_cl_ion = 132.5
 
-def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient'):
+def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient', pvp_profile=None, grid='original',
+                  bin_weights=None):
     # pvp_placement: 'gradient' = PV+ cells concentrated around axis ~0.67 (skew-normal over the 12 grids);
     # 'uniform' = PV+ cells spread in proportion to the cells per grid (same total cells per grid, only the
-    # PV+ / PV- mix along the axis changes)
+    # PV+ / PV- mix along the axis changes); 'profile' = PV+ share of each grid proportional to a measured local PV+
+    # fraction profile pvp_profile {'x': axis positions, 'y': fraction} (e.g. Jeon et al. 2022 Fig. 7H Pvalb), same
+    # cells per grid and same PV+ total; largest-remainder rounding (deterministic), positions from `seed` as before
+    # grid: 'original' = cells drawn around bin centres i/12 (0..0.917; positions clipped to 0..1 later, in the axis);
+    # 'centred' (fix F1, results/edge_artefacts; cfg.loc_grid) = cells drawn around (i + 0.5)/12 and x, y reflected at 0
+    # and 1 instead of clipped. Cells per bin and PV+ per bin are unchanged (the placement rules still use the original
+    # bin positions i/12), and the random draws are the same, so every cell moves by +1/24 (then reflected).
 
     from scipy.stats import skewnorm
 
@@ -144,6 +184,16 @@ def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient'):
 
     temp = num/(n_grids-2)
     points_per_grid = [temp*.3,temp*.7,temp,temp,temp,temp,temp,temp,temp,temp,temp*.7,temp*.3] #a temporary hack!!
+    if bin_weights is not None:
+        # cfg.cell_density (results/sweetspot S5; None = the profile above, unchanged): cells per grid proportional to
+        # bin_weights (12 values), same total as above (sum = num), largest-remainder rounding to integers
+        w = np.asarray(bin_weights, float)
+        if w.shape != (n_grids,) or (w <= 0).any():
+            raise ValueError('bin_weights needs 12 positive values')
+        share = w / w.sum() * sum(points_per_grid)
+        n_int = np.floor(share).astype(int)
+        n_int[np.argsort(-(share - n_int), kind='stable')[:int(round(sum(points_per_grid))) - n_int.sum()]] += 1
+        points_per_grid = [float(v) for v in n_int]
 
     if pvp_placement == 'gradient':
         # Allocate the number of data points to each grid based on the skewed distribution
@@ -156,9 +206,26 @@ def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient'):
         pvp_points_per_grid = np.floor(share).astype(int)
         extra = int(round(total_points)) - pvp_points_per_grid.sum()
         pvp_points_per_grid[np.argsort(-(share - pvp_points_per_grid), kind='stable')[:extra]] += 1
+    elif pvp_placement == 'profile':
+        if pvp_profile is None:
+            raise ValueError("pvp_placement 'profile' needs pvp_profile = {'x': [...], 'y': [...]}")
+        n_g = np.array(points_per_grid)
+        frac = np.interp(grid_centers[:n_grids], pvp_profile['x'], pvp_profile['y'])
+        share = frac * n_g
+        share *= total_points / share.sum()
+        share = np.minimum(share, n_g)
+        pvp_points_per_grid = np.floor(share).astype(int)
+        extra = int(round(total_points)) - pvp_points_per_grid.sum()
+        pvp_points_per_grid[np.argsort(-(share - pvp_points_per_grid), kind='stable')[:extra]] += 1
     else:
-        raise ValueError(f"pvp_placement must be 'gradient' or 'uniform', not {pvp_placement!r}")
+        raise ValueError(f"pvp_placement must be 'gradient', 'uniform' or 'profile', not {pvp_placement!r}")
     pvn_points_per_grid = np.array([int(points_per_grid[i]-pvp_points_per_grid[i]) for i in range(n_grids)])
+    if grid == 'original':
+        place_centers = grid_centers
+    elif grid == 'centred':
+        place_centers = (np.arange(n_grids) + 0.5) / n_grids
+    else:
+        raise ValueError(f"grid must be 'original' or 'centred', not {grid!r}")
 
     pvp_x = np.zeros(pvp_points_per_grid.sum(),)
     pvp_y = np.zeros(pvp_points_per_grid.sum(),)
@@ -169,18 +236,22 @@ def generate_locs(num, pv_percent, seed=0, plot=True, pvp_placement='gradient'):
     for i in range(n_grids):
         end_idx = start_idx + pvp_points_per_grid[i]
         if end_idx > start_idx:  # Avoid empty ranges
-            pvp_x[start_idx:end_idx] = randGen.normal(loc=grid_centers[i], scale=0.05, size=(end_idx - start_idx))
-            pvp_y[start_idx:end_idx] = randGen.normal(loc=grid_centers[i], scale=0.05, size=(end_idx - start_idx))
+            pvp_x[start_idx:end_idx] = randGen.normal(loc=place_centers[i], scale=0.05, size=(end_idx - start_idx))
+            pvp_y[start_idx:end_idx] = randGen.normal(loc=place_centers[i], scale=0.05, size=(end_idx - start_idx))
         start_idx = end_idx
         
     start_idx = 0
     for i in range(n_grids):
         end_idx = start_idx + pvn_points_per_grid[i]
         if end_idx > start_idx:  # Avoid empty ranges
-            pvn_x[start_idx:end_idx] = randGen.normal(loc=grid_centers[i], scale=0.05, size=(end_idx - start_idx))
-            pvn_y[start_idx:end_idx] = randGen.normal(loc=grid_centers[i], scale=0.05, size=(end_idx - start_idx))
+            pvn_x[start_idx:end_idx] = randGen.normal(loc=place_centers[i], scale=0.05, size=(end_idx - start_idx))
+            pvn_y[start_idx:end_idx] = randGen.normal(loc=place_centers[i], scale=0.05, size=(end_idx - start_idx))
         start_idx = end_idx
 
+    if grid == 'centred':  # reflect at 0 and 1 (sd 0.05: one reflection suffices; asserted)
+        reflect = lambda v: 1 - np.abs(1 - np.abs(v))
+        pvp_x, pvp_y, pvn_x, pvn_y = (reflect(v) for v in (pvp_x, pvp_y, pvn_x, pvn_y))
+        assert all(((v >= 0) & (v <= 1)).all() for v in (pvp_x, pvp_y, pvn_x, pvn_y))
     pvp_z = randGen.uniform(0, 1, len(pvp_x))
     pvn_z = randGen.uniform(0, 1, len(pvn_x))
 

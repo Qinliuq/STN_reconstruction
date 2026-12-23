@@ -1,0 +1,25 @@
+config,pd_state,group,readout,n,paired,healthy,pd,diff,se,z,rel_pct,reference
+F3b,F3b_PD_sustained,primary,norm_beta,5,True,0.020231,0.32815,0.30792,0.0062394,49.35,1522,
+F3b,F3b_PD_sustained,primary,ppc,5,True,-0.00031391,0.30047,0.30079,0.0022773,132.08,95819,healthy20
+F3b,F3b_PD_sustained,primary,beta_frac,5,True,0.22855,0.6137,0.38514,0.014156,27.207,168.51,
+F3b,F3b_PD_sustained,primary,sync,5,True,0.010912,0.057591,0.046679,0.00096314,48.465,427.78,
+F3b,F3b_PD_sustained,primary,bursts,5,True,0.054124,0.043341,-0.010783,0.0040046,-2.6926,-19.922,
+F3b,F3b_PD_sustained,primary,rate_PVP,5,True,22.647,13.912,-8.7344,0.20964,-41.664,-38.568,
+F3b,F3b_PD_sustained,primary,rate_PVN,5,True,10.551,7.027,-3.5243,0.084387,-41.764,-33.402,
+F3b,F3b_PD_sustained,primary,num,5,True,2.5844,6.764,4.1796,0.14754,28.329,161.72,
+F3b,F3b_PD_sustained,per_type,norm_beta_PVP,5,True,0.010936,0.24972,0.23878,0.0069916,34.153,2183.4,
+F3b,F3b_PD_sustained,per_type,norm_beta_PVN,5,True,0.022519,0.35265,0.33013,0.0092902,35.536,1466,
+F3b,F3b_PD_sustained,per_type,ppc_PVP,5,True,1.7912e-06,0.23287,0.23286,0.0059783,38.952,1.3e+07,healthy20
+F3b,F3b_PD_sustained,per_type,ppc_PVN,5,True,-0.00039627,0.31811,0.31851,0.0032044,99.398,80376,healthy20
+F3b,F3b_PD_sustained,per_type,beta_frac_PVP,5,True,0.15134,0.40203,0.25069,0.014017,17.885,165.65,
+F3b,F3b_PD_sustained,per_type,beta_frac_PVN,5,True,0.21226,0.56005,0.34779,0.010393,33.463,163.85,
+F3b,F3b_PD_sustained,per_type,sync_PVP,5,True,0.016035,0.074668,0.058634,0.0042472,13.805,365.67,
+F3b,F3b_PD_sustained,per_type,sync_PVN,5,True,0.010892,0.053518,0.042626,0.0014968,28.479,391.35,
+F3b,F3b_PD_sustained,per_type,bursts_PVP,5,True,0.09873,0.084406,-0.014324,0.0075191,-1.9051,-14.509,
+F3b,F3b_PD_sustained,per_type,bursts_PVN,5,True,0.029113,0.022121,-0.0069919,0.0037943,-1.8427,-24.016,
+F3b,F3b_PD_sustained,per_type,num_PVP,5,True,3.177,9.7189,6.5419,0.3661,17.869,205.92,
+F3b,F3b_PD_sustained,per_type,num_PVN,5,True,2.1885,5.829,3.6405,0.18129,20.082,166.35,
+F3b,F3b_PD_sustained,raw (comparison only),raw_beta_pow,5,True,0.021008,0.082046,0.061038,0.0021414,28.504,290.55,
+F3b,F3b_PD_sustained,raw (comparison only),raw_pair_all,5,True,3.0684e-06,2.2245e-05,1.9176e-05,6.3309e-07,30.29,624.95,
+F3b,F3b_PD_sustained,raw (comparison only),raw_pair_PVP,5,True,5.239e-06,4.8277e-05,4.3038e-05,2.1865e-06,19.683,821.5,
+F3b,F3b_PD_sustained,raw (comparison only),raw_pair_PVN,5,True,2.5138e-06,1.7306e-05,1.4792e-05,5.1064e-07,28.968,588.44,
