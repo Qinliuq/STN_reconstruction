@@ -216,7 +216,10 @@ def stats(args):
             r[f'slope_{nm}'] = ols(q[col], np.log(q.rate))
             r[f'slope_axisadj_{nm}'] = ols(q[col], np.log(q.rate), q.axis)
             r[f'ppc_{nm}'], r[f'rate_{nm}'] = q[col].mean(), q.rate.mean()
+            if nm == 'all':  # position and cell type both held fixed
+                r['slope_axistypeadj_all'] = ols(q[col], np.log(q.rate), q.axis, (q.cell_type == 'PV+').astype(float))
         for k, Q in T.items():
+            r[f'track_axis_span_{k}'] = Q.groupby('track').axis.agg(np.ptp).median()
             r[f'track_slope_{k}'], r[f'track_se_{k}'], r[f'track_converged_{k}'] = mixed(Q, col)
         rows.append(r)
     return rows
@@ -265,7 +268,7 @@ def figure(C, S, out):
         ax[i, 0].set_ylabel(f'PPC, {names[ref]}')
     h, l = ax[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc='upper right', ncol=2, frameon=False, markerscale=2)
-    fig.suptitle('Per-spike beta locking against firing rate, 603 cells, seeds 1–3 (ρ: Spearman, seed mean)', x=.01, ha='left', fontsize=11)
+    fig.suptitle('Per-spike beta locking against firing rate, 603-cell runs, seeds 1–3 (ρ: Spearman, seed mean)', x=.01, ha='left', fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, .97))
     fig.savefig(os.path.join(out, 'fig_ppc_vs_rate.png'), dpi=180)
 
@@ -284,7 +287,7 @@ def main():
     S.to_csv(os.path.join(o.out, 'slopes.csv'), index=False, float_format='%.5g')
     export(o.root, o.out)
     figure(C, S, o.out)
-    cols = ['rho_all', 'rho_PVpos', 'rho_PVneg', 'slope_all', 'slope_axisadj_all', 'track_slope_random', 'track_slope_axis']
+    cols = ['rho_all', 'rho_PVpos', 'rho_PVneg', 'slope_all', 'slope_axisadj_all', 'slope_axistypeadj_all', 'track_slope_random', 'track_slope_axis']
     pd.set_option('display.width', 220)
     g = S.groupby(['size', 'state', 'reference'], sort=False)
     print(g[cols].mean().round(3).to_string())
