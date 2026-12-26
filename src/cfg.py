@@ -151,7 +151,8 @@ cfg.lfp_shell = None
 # PD components (results/pd_direction; all off by default, set in PD conditions only):
 #   G3 cfg.gpe_release_scale: GPe->STN release probability U x f with the rested amplitude x f (Baufreton & Bevan 2008)
 #   C1 cfg.ctx_corr {'c': c}: pairwise correlation c of a cell's cortical trains (MIP, same mean rate; with
-#      cfg.ctx_motor_beta for the shared beta-phase drive)
+#      cfg.ctx_motor_beta for the shared beta-phase drive); optional 'jitter_ms': SD of an independent Gaussian time
+#      shift of each copied spike, wrapped at the run edges (default 0 = off; results/burst_jitter)
 #   C2 cfg.ctx_syn_scale: factor on the cortical conductance per arrival (synapse loss, Chu et al. 2017)
 #   pause structure cfg.gpe_pause and closed loop cfg.gpe_stn_feedback: see src/gpe_openloop.py
 cfg.gpe_release_scale = 1.0
