@@ -234,6 +234,37 @@ def ctx_corr_c(cfg, nTrains):
     return c
 
 
+def ctx_corr_jitter(cfg):
+    """Volley jitter (results/burst_jitter; cfg.ctx_corr['jitter_ms'], default 0 = off): SD (ms) of the independent
+    Gaussian time shift given to each copied spike of a mother event."""
+    s = float((getattr(cfg, 'ctx_corr', None) or {}).get('jitter_ms', 0.0))
+    if not 0 <= s < np.inf:
+        raise ValueError(f"cfg.ctx_corr jitter_ms = {s} must be >= 0")
+    return s
+
+
+def jitter_trains(times, trains, sd, duration, rng):
+    """Shift every spike by N(0, sd) ms, wrapped into [0, duration): no spike is lost or added, so every train keeps its
+    spike count and mean rate. Returns (times, train index), sorted by time."""
+    t = np.mod(times + rng.normal(0.0, sd, len(times)), duration)
+    t[t >= duration] = 0.0  # np.mod can round a tiny negative value up to duration
+    order = np.argsort(t, kind='stable')
+    return t[order], trains[order]
+
+
+def conductance_stats(tt, duration, t0, peak_nS, tau1=1.0, tau2=5.0, dt=0.1):
+    """Mean and SD over t0..duration (ms) of one cell's summed cortical conductance (nS): arrivals through the 'glut'
+    Exp2Syn kernel (netParams: 1 / 5 ms, peak-normalised). Log only; not used by the simulation."""
+    from scipy.signal import lfilter
+    n = int(round(duration / dt))
+    x = np.bincount(np.clip((np.asarray(tt) / dt).astype(int), 0, n - 1), minlength=n).astype(float)
+    a1, a2 = np.exp(-dt / tau1), np.exp(-dt / tau2)
+    tp = tau1 * tau2 / (tau2 - tau1) * np.log(tau2 / tau1)
+    g = lfilter([1.0], [1.0, -a2], x) - lfilter([1.0], [1.0, -a1], x)
+    g = g[int(round(t0 / dt)):] * peak_nS / (np.exp(-tp / tau2) - np.exp(-tp / tau1))
+    return g.mean(), g.std()
+
+
 def mip_trains(tt, nT, c, rng):
     """Multiple-interaction process (Kuhn et al. 2003) built from a cell's arrival stream tt (ms, sorted): each arrival
     becomes a mother event with probability 1/(nT c) (thinning keeps the stream's time course: beta modulation, shared
@@ -320,7 +351,8 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     # F3 (cfg.ctx_placement, off by default = one somatic synapse): each cortical arrival goes to a site drawn from the
     # anatomical placement spec (synapse_sites), one VecStim population per site section
     ctxPlace = getattr(cfg, 'ctx_placement', None)
-    corrC = ctx_corr_c(cfg, nCtxTrains)
+    corrC, jitterMs = ctx_corr_c(cfg, nCtxTrains), ctx_corr_jitter(cfg)
+    gStats = np.full((nSTN, 2), np.nan)  # per cell: mean, SD of the summed cortical conductance (log; F3b trains only)
     delivered = np.bincount(neuron_id, minlength=nSTN).astype(float)  # arrivals per cell actually delivered (log)
     if ctxPlace:
         info = section_info(None)
@@ -338,8 +370,13 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
                     trainIdx = np.random.default_rng([cfg.ctx_seed, 3, first + i]).integers(int(nCtxTrains), size=len(tt))
                     if corrC:  # C1: correlated trains within the cell (MIP), same mean rate per train
                         tt, trainIdx = mip_trains(tt, int(nCtxTrains), corrC, np.random.default_rng([cfg.ctx_seed, 5, first + i]))
+                        if jitterMs:  # own random stream, so jitter 0 leaves every existing draw unchanged
+                            tt, trainIdx = jitter_trains(tt, trainIdx, jitterMs, cfg.duration,
+                                                         np.random.default_rng([cfg.ctx_seed, 6, first + i]))
                     sites = trainSites[trainIdx]
                     delivered[first + i] = len(tt)
+                    gStats[first + i] = conductance_stats(tt, cfg.duration, cfg.metrics_t0,
+                                                          params.conductance_nS * (1.0 if gScale is None else gScale[first + i]))
                 else:
                     sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
                 for s in np.unique(sites):
@@ -360,6 +397,8 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
         first += n
     CTX_SIGNALS['ctx_unitary_nS'] = np.array([params.conductance_nS], dtype=np.float64)  # per arrival, after C2 (log)
     CTX_SIGNALS['ctx_delivered_hz_cell'] = (delivered / (cfg.duration / 1000)).astype(np.float32)
+    if nCtxTrains:
+        CTX_SIGNALS['ctx_g_mean_cell'], CTX_SIGNALS['ctx_g_sd_cell'] = gStats.T.astype(np.float32)
     CTX_SIGNALS['ctx_rate'] = (np.histogram(time_ms, bins=np.arange(0, cfg.duration + 1, 1.0))[0] / nSTN * 1000).astype(np.float32)
     rates = np.bincount(neuron_id, minlength=nSTN) / (cfg.duration / 1000)
     print(f"Cortical input (v{cfg.input_version}, {cfg.ctx_state}): {len(time_ms)} arrivals to {nSTN} STN cells "
