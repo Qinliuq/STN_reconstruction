@@ -94,7 +94,7 @@ def figure(K):
     axs[1].axhline(RATE_MIN, color='#666666', lw=1, ls='--', zorder=0)
     axs[1].text(20, RATE_MIN - .03, 'pick rule: at least 1.4', ha='right', va='top', color='#666666', fontsize=8.5)
     axs[0].set_ylabel('PD / healthy')
-    axs[0].legend(frameon=False)
+    axs[0].legend(frameon=False, loc='lower left', bbox_to_anchor=(.03, .16))
     fig.text(.01, .01, '58 cells, 5 seeds: ratio of seed means, bars = seed range. Grey line: healthy.', color='#666666', fontsize=8.5)
     fig.tight_layout(rect=(0, .04, 1, 1))
     fig.savefig(os.path.join(HERE, 'fig_jitter.png'), dpi=180)
