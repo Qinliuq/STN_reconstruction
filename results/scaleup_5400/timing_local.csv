@@ -1,0 +1,8 @@
+cells,state,sim_ms,ranks,cores,run_wall_s,core_s_per_sim_s,setup_s,peak_mb_per_rank_max,note
+600,healthy,1000,1,1,1125,1125,,,original serial code
+600,PD,1000,1,1,1122,1122,,,original serial code
+600,PD,1000,16,4,577,,41.6,383,16 ranks on 4 shared cores (reproducibility only)
+600,healthy,1000,16,4,332,,57.1,387,16 ranks on 4 shared cores (reproducibility only)
+5400,PD,40,4,4,105.9,10590,98.5,2589,before the vectorised site draw
+5400,healthy,40,4,4,104.4,10440,88.0,2593,
+5400,PD,3000,4,4,,,109,2808,setup only (stopped at the start of the run)

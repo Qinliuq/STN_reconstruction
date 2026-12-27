@@ -165,6 +165,8 @@ cfg.channel_block = {}
 
 # network metrics (src/network_metrics.py) saved after each run to <filename>_metrics.json; computed from t >= metrics_t0 (ms)
 cfg.metrics_t0 = 500
+# False: save spikes / LFP only; metrics later with python src/network_metrics.py <run dir> (large MPI runs, src/parallel.py)
+cfg.metrics_in_run = True
 
 # named configuration label (src/configs.py: 'D' = these defaults, 'E' = D + F1 + F2 + T1); checked by init.py and
 # written into <filename>_metrics.json. Set via configs.overrides(name) in sweep specs.

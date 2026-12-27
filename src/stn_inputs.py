@@ -17,9 +17,10 @@ and parkinsonian beta graded along the STN axis), 4 = cortical_arrivals_v2.py + 
 
 Both generators index STN cells 0..nSTN-1 in gid order: PV+ cells first, then PV-.
 Conductances (nS per arrival) are used as NetCon weights in uS.
-Single-process runs only (the GPe coupling reads spikes on the local node).
+Runs in one process, or over MPI for configuration F3b (src/parallel.py; the closed-loop GPe reads local spikes only).
 """
 import math
+import time
 import dataclasses
 
 import numpy as np
@@ -32,6 +33,7 @@ import gpe_feedback_v2
 import gpe_feedback_v3
 import gpe_openloop
 import input_modulation
+import parallel
 
 STN_POPS = ['PVP_pop', 'PVN_pop']
 # signals of the cortical input saved with the spikes (network_metrics.spike_data): the population arrival rate
@@ -51,7 +53,43 @@ def input_models(cfg):
     raise ValueError(f'unknown cfg.input_version {cfg.input_version}')
 
 
+def stn_table(sim):
+    """All STN cells (over every rank) in STN index order (PV+ then PV-, by gid): gids, cellType, axis, gidsByPop."""
+    tab = getattr(sim.net, '_stnTable', None)
+    if tab is None:
+        own = [(STN_POPS.index(c.tags['pop']), int(c.gid), c.tags['cellType'], axis_position(c.tags))
+               for c in sim.net.cells if c.tags.get('pop') in STN_POPS]
+        rows = sorted(r for part in parallel.allgather(own) for r in part)
+        tab = dict(gids=[r[1] for r in rows], cellType=[r[2] for r in rows], axis=[r[3] for r in rows],
+                   gidsByPop={p: [r[1] for r in rows if r[0] == k] for k, p in enumerate(STN_POPS)})
+        sim.net._stnTable = tab
+    return tab
+
+
 # ------------------------------------------------ CORTEX ------------------------------------------------
+DIRECT_CTX = []  # MPI runs: (STN index, section, arrival times ms, weight uS) of this rank's cells (create_direct_cortex)
+
+
+def create_direct_cortex(sim, cfg, synMech):
+    """MPI runs (src/parallel.py): the cortical VecStims of this rank's cells, one per (cell, site section), connected to a
+    'glut' synapse at the section midpoint: the synapses, weights, delays and event times of the NetPyNE populations
+    used in serial runs, but local objects without gids."""
+    gids = stn_table(sim)['gids']
+    cells = {c.gid: c for c in sim.net.cells}
+    keep = []
+    for i, sec, tt, w in DIRECT_CTX:
+        syn = h.Exp2Syn(cells[gids[i]].secs[sec]['hObj'](0.5))
+        syn.e, syn.tau1, syn.tau2 = synMech['e'], synMech['tau1'], synMech['tau2']
+        vec = h.Vector(tt[tt <= cfg.duration])
+        vs = h.VecStim()
+        vs.play(vec)
+        nc = h.NetCon(vs, syn)
+        nc.weight[0], nc.delay = w, cfg.ctx_delay
+        keep.append((syn, vec, vs, nc))
+    DIRECT_CTX.clear()
+    sim._directCtx = keep
+
+
 def section_info(secs):
     """[(name, midpoint path distance from the soma centre in um, length um)] for a netpyne cell's secs dict, or for the
     hoc SThcell template (secs=None; names converted to netpyne's 'dend0_12' form)."""
@@ -96,12 +134,20 @@ def synapse_sites(cell_or_info, placement, n, rng, kind='gpe', cell_type=None):
             pools[k] = [(nm, L) for nm, d, L in dend if lo <= d < hi]
             if not pools[k]:
                 raise ValueError(f'synapse placement class {k!r} [{lo}, {hi}) um holds no sections')
-    out = []
-    for ci in rng.choice(len(names), size=n, p=p):
+    # vectorised rng.choice(p=...): one uniform per draw through the cumulative weights, so the random stream and the sites
+    # are those of one rng.choice call per site (needed at 5400 cells: 10^6 draws)
+    def cdf(q):
+        c = (q / q.sum()).cumsum()
+        return c / c[-1]
+    cls = cdf(p).searchsorted(rng.random(n), side='right')
+    u = rng.random(n)
+    out = np.empty(n, dtype=object)
+    for ci in np.unique(cls):
         pool = pools[names[ci]]
-        L = np.array([x[1] for x in pool], dtype=float)
-        out.append(pool[rng.choice(len(pool), p=L / L.sum())][0])
-    return out
+        k = cls == ci
+        out[k] = np.array([x[0] for x in pool], dtype=object)[
+            cdf(np.array([x[1] for x in pool], dtype=float)).searchsorted(u[k], side='right')]
+    return out.tolist()
 
 
 def axis_position(loc):
@@ -331,11 +377,23 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
     if getattr(cfg, 'ctx_motor_beta', None):
         _, _mod, boost = motor_beta_setup(cfg, axis, nSTN)
         pKeepMB = lambda ids, t: _mod(ids, t) / boost
-    time_s, neuron_id, _ = ctxModel.generate_arrivals(n_neurons=nSTN, duration_s=cfg.duration / 1000, dt_s=cfg.ctx_dt,
-                                             params=dataclasses.replace(params, rate_hz=params.rate_hz * scale.max() * boost),
-                                             n_assemblies=nAssemblies, seed=cfg.ctx_seed, **extra)
-    keep = np.random.default_rng([cfg.ctx_seed, 1]).random(len(time_s)) < (scale / scale.max())[neuron_id] * pKeepMB(neuron_id, time_s * 1000)
-    time_ms, neuron_id = time_s[keep] * 1000, neuron_id[keep]
+    par = parallel.active()  # MPI: arrivals are generated on rank 0 and each rank gets its own cells' arrivals
+    if par and not (nCtxTrains and getattr(cfg, 'ctx_placement', None)):
+        raise NotImplementedError('MPI runs need cfg.ctx_n_trains and cfg.ctx_placement (configuration F3b)')
+    if parallel.rank() == 0:
+        time_s, neuron_id, _ = ctxModel.generate_arrivals(n_neurons=nSTN, duration_s=cfg.duration / 1000, dt_s=cfg.ctx_dt,
+                                                 params=dataclasses.replace(params, rate_hz=params.rate_hz * scale.max() * boost),
+                                                 n_assemblies=nAssemblies, seed=cfg.ctx_seed, **extra)
+        keep = np.random.default_rng([cfg.ctx_seed, 1]).random(len(time_s)) < (scale / scale.max())[neuron_id] * pKeepMB(neuron_id, time_s * 1000)
+        time_ms, neuron_id = time_s[keep] * 1000, neuron_id[keep]
+        del time_s, keep
+    else:
+        time_ms, neuron_id = np.empty(0), np.empty(0, dtype=np.int32)
+    nArrivals = len(time_ms)
+    ctxRate = (np.histogram(time_ms, bins=np.arange(0, cfg.duration + 1, 1.0))[0] / nSTN * 1000).astype(np.float32)
+    rates = np.bincount(neuron_id, minlength=nSTN) / (cfg.duration / 1000)
+    if par:
+        time_ms, neuron_id = parallel.scatter_arrivals(time_ms, neuron_id, nSTN)
 
     # optional per-cell cortical conductance profile (cfg.ctx_gscale, off by default): weight x profile(axis), mean 1
     gScale = profile_scale(axis, cfg.ctx_gscale) if getattr(cfg, 'ctx_gscale', None) else None
@@ -364,6 +422,9 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
         if ctxPlace:
             bySite = {}
             for i in range(n):
+                if par and not parallel.is_local(first + i):
+                    synapse_sites(info, ctxPlace, int(nCtxTrains), placeRng, kind='ctx')  # keep the shared stream in step
+                    continue
                 tt = time_ms[neuron_id == first + i]
                 if nCtxTrains:
                     trainSites = np.array(synapse_sites(info, ctxPlace, int(nCtxTrains), placeRng, kind='ctx'))
@@ -380,7 +441,11 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
                 else:
                     sites = np.array(synapse_sites(info, ctxPlace, len(tt), placeRng, kind='ctx'))
                 for s in np.unique(sites):
-                    bySite.setdefault(s, [[] for _ in range(n)])[i] = separate_coincident(tt[sites == s]).tolist()
+                    if par:
+                        DIRECT_CTX.append((first + i, str(s), separate_coincident(tt[sites == s]),
+                                           weight[i] if isinstance(weight, list) else weight))
+                    else:
+                        bySite.setdefault(s, [[] for _ in range(n)])[i] = separate_coincident(tt[sites == s]).tolist()
             for s, spk in sorted(bySite.items()):
                 netParams.popParams[f'Ctx_{pop}_{s}'] = {'cellModel': 'VecStim', 'numCells': n, 'spkTimes': spk}
                 netParams.connParams[f'Ctx->{pop}_{s}'] = {'preConds': {'pop': f'Ctx_{pop}_{s}'}, 'postConds': {'pop': pop},
@@ -395,13 +460,18 @@ def add_cortical_input(netParams, cfg, cellLocsPerPop):
                                                'weight': weight, 'delay': cfg.ctx_delay,
                                                'sec': 'soma', 'loc': 0.5}
         first += n
+    if par:
+        own = np.arange(parallel.rank(), nSTN, parallel.nhost())
+        delivered, gStats = parallel.gather_cells(own, delivered[own]), parallel.gather_cells(own, gStats[own])
+        if parallel.rank() != 0:  # the log below is written by rank 0 only
+            CTX_SIGNALS.clear()
+            return
     CTX_SIGNALS['ctx_unitary_nS'] = np.array([params.conductance_nS], dtype=np.float64)  # per arrival, after C2 (log)
     CTX_SIGNALS['ctx_delivered_hz_cell'] = (delivered / (cfg.duration / 1000)).astype(np.float32)
     if nCtxTrains:
         CTX_SIGNALS['ctx_g_mean_cell'], CTX_SIGNALS['ctx_g_sd_cell'] = gStats.T.astype(np.float32)
-    CTX_SIGNALS['ctx_rate'] = (np.histogram(time_ms, bins=np.arange(0, cfg.duration + 1, 1.0))[0] / nSTN * 1000).astype(np.float32)
-    rates = np.bincount(neuron_id, minlength=nSTN) / (cfg.duration / 1000)
-    print(f"Cortical input (v{cfg.input_version}, {cfg.ctx_state}): {len(time_ms)} arrivals to {nSTN} STN cells "
+    CTX_SIGNALS['ctx_rate'] = ctxRate
+    print(f"Cortical input (v{cfg.input_version}, {cfg.ctx_state}): {nArrivals} arrivals to {nSTN} STN cells "
           f"({rates.mean():.1f} /s per cell, {nAssemblies} assemblies)")
     if nCtxTrains:
         print(f"  {nCtxTrains} trains per cell at {params.conductance_nS} nS: {rates.mean() / nCtxTrains:.1f} Hz per train")
@@ -534,7 +604,10 @@ class GPeFeedback:
     def __init__(self, sim, cfg, synMech):
         self.sim = sim
         self.dt = cfg.gpe_dt * 1000 # ms
-        gids = [gid for pop in STN_POPS for gid in sim.net.pops[pop].cellGids]
+        tab = stn_table(sim)
+        gids = tab['gids']
+        self.local = slice(None)  # this rank's cells (columns of the generator's trains x cells arrays); serial: all
+        self.stepSeconds = 0.0
         self.stnIndex = {gid: i for i, gid in enumerate(gids)}
         # arrivals for a step are computed from the previous step's spikes, which adds one step to the feedback delay
         _, gpeModel = input_models(cfg)
@@ -547,7 +620,7 @@ class GPeFeedback:
         synapseScale = stateParams.get('synapse_scale', 1.0) # GPe->STN conductance multiplier of the state (v3)
         cellsByGid = {cell.gid: cell for cell in sim.net.cells}
         if cfg.input_version >= 3:
-            stateParams['stn_axis'] = [axis_position(cellsByGid[gid].tags) for gid in gids]
+            stateParams['stn_axis'] = list(tab['axis'])
         # data-derived PD drive topography (cfg.pd_drive, off by default; results/drive_topography): the PD CHANGE of
         # the GPe->STN synapse scale and/or of the pallidal beta depth is distributed along the axis by s(x)
         driveS = None
@@ -592,7 +665,7 @@ class GPeFeedback:
         #    E = mean over cells of the sum over groups of the Gaussian affinity (the expected number of groups per cell).
         nGroups = np.asarray(self.generator.inputs_per_stn, dtype=float)
         axisAll = np.asarray(stateParams['stn_axis'], dtype=float) if 'stn_axis' in stateParams else None
-        baseW = np.array([gabaScale0(cfg, cellsByGid[gid].tags['cellType']) for gid in gids])  # type factor (for the mean)
+        baseW = np.array([gabaScale0(cfg, t) for t in tab['cellType']])  # type factor (for the mean)
         # F2 (gpe_openloop n_trains): the population-mean total weight is that of the reference (configuration F) layout,
         # so with the coverage normalisation each cell's total GPe weight is unchanged and the unitary weight x n_F / n
         nRefTrains = np.asarray(getattr(self.generator, 'reference_inputs_per_stn', nGroups), dtype=float)
@@ -661,13 +734,24 @@ class GPeFeedback:
             placeRng = np.random.default_rng(cfg.gpe_seed + 7919)
             CELL_SCALES['gpe_std_R0'] = np.full(len(gids), R0, dtype=np.float32)
             self.tcNetcons, siteLog = [], []
+            owned = [k for k, gid in enumerate(gids) if gid in cellsByGid]
+            if parallel.active():
+                self.local = np.array(owned)
+                siteInfo = section_info(cellsByGid[gids[owned[0]]].secs)  # same morphology in every cell
             for k, gid in enumerate(gids):
-                cell = cellsByGid[gid]
+                cell = cellsByGid.get(gid)
                 if unitary is None:
-                    w = cfg.gpe_conductance_nS * synapseScale * gabaScale[cell.tags['cellType']] * 1e-3 * (1.0 if covF is None else covF[k])
+                    w = cfg.gpe_conductance_nS * synapseScale * gabaScale[tab['cellType'][k]] * 1e-3 * (1.0 if covF is None else covF[k])
                 else:
                     w = float(unitary) * synapseScale * relS * 1e-3
-                sites = synapse_sites(cell, placement, nT, placeRng, kind='gpe')
+                if parallel.active():  # sites are drawn for all cells (one shared stream); synapses only for own cells
+                    sites = synapse_sites(siteInfo, placement, nT, placeRng, kind='gpe', cell_type=tab['cellType'][k])
+                    if cell is None:
+                        wCell.append(w * 1e3)
+                        siteLog.append(np.mean([s == 'soma' for s in sites]))
+                        continue
+                else:
+                    sites = synapse_sites(cell, placement, nT, placeRng, kind='gpe')
                 synBySec, ncs = {}, []
                 for sec in sites:
                     if sec not in synBySec:
@@ -687,9 +771,9 @@ class GPeFeedback:
             # shadow of the Exp2SynD depression state (same update as the mod file), to log the delivered peak
             # conductance per cell and step (sum of weight x R over the step's events, nS); read-out only
             self.stdU, self.stdTau = U, tauRec
-            self.stdR = np.full((nT, len(gids)), R0)
-            self.stdTlast = np.zeros((nT, len(gids)))
-            self.cellW_nS = np.array(wCell, dtype=float)
+            self.stdR = np.full((nT, len(owned)), R0)
+            self.stdTlast = np.zeros((nT, len(owned)))
+            self.cellW_nS = np.array(wCell, dtype=float)[self.local]
             self.deliveredW = []
         for k, gid in enumerate([] if self.perTrain else gids):
             cell = cellsByGid[gid]
@@ -715,14 +799,36 @@ class GPeFeedback:
         self.betaPhase, self.inBurst = [], []
 
         self.nSpikesRead = 0
-        self.rates, self.arrivalTimes, self.arrivalCells = [], [], []
+        self.rates, self.arrivalSteps = [], []  # arrivalSteps: (t ms, STN index of each arrival); rank 0 only with MPI
+
+    @property
+    def arrivalTimes(self):  # ms, one per arrival
+        return np.repeat([t for t, _ in self.arrivalSteps], [len(a) for _, a in self.arrivalSteps])
+
+    @property
+    def arrivalCells(self):  # STN index, one per arrival
+        return np.concatenate([a for _, a in self.arrivalSteps])
+
+    def arrivals_per_cell(self, t0):
+        n = np.zeros(len(self.stnIndex), dtype=int)
+        for t, a in self.arrivalSteps:
+            if t >= t0:
+                n += np.bincount(a, minlength=len(n))
+        return n
 
     def step(self, t):
+        start = time.perf_counter()
+        self._step(t)
+        self.stepSeconds += time.perf_counter() - start
+
+    def _step(self, t):
         # STN spikes recorded since the last call (spike vectors are filled during the run)
         spkid = self.sim.simData['spkid']
         n = int(spkid.size())
         newGids = spkid.c(self.nSpikesRead, n - 1).to_python() if n > self.nSpikesRead else []
         newIds = [self.stnIndex[int(g)] for g in newGids if int(g) in self.stnIndex]
+        if parallel.active():
+            newIds = []  # open-loop GPe: the generator does not use them (checked in parallel.check_supported)
         self.nSpikesRead = n
 
         if self.rateMod is not None:
@@ -734,7 +840,7 @@ class GPeFeedback:
             self.betaPhase.append(float(np.mod(2 * np.pi * self.generator.beta_hz * tb + np.angle(np.exp(1j * self.generator.beta_phase).mean()), 2 * np.pi)))
             self.inBurst.append(bool(self.generator.in_burst))
         if self.perTrain:
-            C = self.generator.last_counts_tc
+            C = self.generator.last_counts_tc[:, self.local]
             dw = np.zeros(C.shape[1])
             for tr, c in zip(*np.nonzero(C)):
                 nc = self.tcNetcons[c][tr]
@@ -751,8 +857,8 @@ class GPeFeedback:
                 ncs[self.rng.integers(len(ncs))].event(t)
         # emitted rate (includes the v2 beta modulation; equals rate_hz in v1)
         self.rates.append(getattr(self.generator, 'emitted_rate_hz', self.generator.rate_hz).tolist())
-        self.arrivalTimes.extend([t] * len(arrivals))
-        self.arrivalCells.extend(arrivals.tolist())
+        if parallel.rank() == 0:
+            self.arrivalSteps.append((t, np.asarray(arrivals, dtype=np.int32)))
 
     def run(self):
         # like sim.runSimWithIntervalFunc, but also steps the GPe model at t = 0
@@ -762,6 +868,11 @@ class GPeFeedback:
         while round(h.t) < stopTime:
             runForInterval(self.dt, self.step)
         postRun(stopTime)
+
+    def gather(self):
+        # MPI runs: delivered conductance of every rank's cells to rank 0, as (steps, all cells)
+        W = parallel.gather_cells(self.local, np.array(self.deliveredW).T)
+        self.deliveredW = None if W is None else np.ascontiguousarray(W.T)  # memory layout as in serial runs (same sums)
 
     def save(self):
         # call after sim.gatherData(); stored in the saved simulation data
@@ -774,8 +885,9 @@ class GPeFeedback:
             CTX_SIGNALS['ctx_motor_beta_phase_check'] = np.array([1 if ok else 0])
             print(f"T3b phase check: {'OK' if ok else 'MISMATCH'} ({len(live)} GPe episodes)")
         self.sim.allSimData['GPe_rate_hz'] = self.rates # one row (GPe groups) per step of cfg.gpe_dt, from t = 0
-        self.sim.allSimData['GPe_arrival_t'] = self.arrivalTimes # ms
-        self.sim.allSimData['GPe_arrival_stn'] = self.arrivalCells # STN index (PV+ first, then PV-)
+        if self.sim.cfg.savePickle or self.sim.cfg.saveJson:  # only ever read from the saved simulation data
+            self.sim.allSimData['GPe_arrival_t'] = self.arrivalTimes.tolist() # ms
+            self.sim.allSimData['GPe_arrival_stn'] = self.arrivalCells.tolist() # STN index (PV+ first, then PV-)
         if getattr(self, 'perTrain', False):
             # F3: delivered GPe peak conductance per step and cell after depression (nS; rows = steps from t = 0)
             W = np.array(self.deliveredW)
@@ -790,7 +902,7 @@ class GPeFeedback:
         ax.plot(t, rates, lw=0.8)
         ax.set_xlabel('Time (ms)')
         ax.set_ylabel('GPe group rate (Hz)')
-        ax.set_title(f'GPe groups ({rates.shape[1]}), {len(self.arrivalTimes)} arrivals to STN', fontsize=9)
+        ax.set_title(f'GPe groups ({rates.shape[1]}), {sum(len(a) for _, a in self.arrivalSteps)} arrivals to STN', fontsize=9)
         fig.tight_layout()
         fig.savefig(fileName, dpi=110)
         plt.close(fig)

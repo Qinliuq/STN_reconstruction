@@ -61,14 +61,14 @@ def find_bursts(spikes, max_isi=20.0, min_spikes=3, pause_ratio=3.0):
 
 def spike_data(sim, cfg, gpe=None):
     # everything the metrics need, as arrays (also what is saved to <filename>_spikes.npz)
-    gidsByPop = {pop: list(sim.net.pops[pop].cellGids) for pop in STN_POPS}
-    stnGids = [g for pop in STN_POPS for g in gidsByPop[pop]]
-    cellsByGid = {cell.gid: cell for cell in sim.net.cells}
+    from stn_inputs import stn_table
+    tab = stn_table(sim)
+    gidsByPop, stnGids = tab['gidsByPop'], tab['gids']
     spk = np.array(sim.allSimData['spkid'])
     spkt = np.array(sim.allSimData['spkt'])
     sel = np.isin(spk, stnGids)
     d = dict(spkid=spk[sel].astype(np.int32), spkt=spkt[sel], t0=cfg.metrics_t0, t1=cfg.duration,
-             axis=np.array([np.clip((cellsByGid[g].tags['xnorm'] + cellsByGid[g].tags['ynorm']) / 2, 0, 1) for g in stnGids]),
+             axis=np.array(tab['axis']),
              config_name=str(getattr(cfg, 'config_name', 'D')),
              **{f'gids_{pop}': np.array(gidsByPop[pop], dtype=np.int32) for pop in STN_POPS})
     if gpe is not None:
@@ -77,9 +77,9 @@ def spike_data(sim, cfg, gpe=None):
         if getattr(gpe, 'betaPhase', None):
             d['gpe_beta_phase'] = np.array(gpe.betaPhase, dtype=np.float32) # per step of gpe_dt_ms, from t = 0
             d['gpe_in_burst'] = np.array(gpe.inBurst, dtype=bool)
-        at, ac = np.asarray(gpe.arrivalTimes), np.asarray(gpe.arrivalCells, dtype=int)
-        d['gpe_arrivals_cell'] = np.bincount(ac[at >= cfg.metrics_t0], minlength=len(stnGids)).astype(np.int32)  # delivered (log)
+        d['gpe_arrivals_cell'] = gpe.arrivals_per_cell(cfg.metrics_t0).astype(np.int32)  # delivered (log)
         if getattr(cfg, 'save_gpe_arrivals', False):  # per-cell GPe arrivals per gpe_dt step, from t = 0 (volley readout, F2)
+            at, ac = np.asarray(gpe.arrivalTimes), np.asarray(gpe.arrivalCells, dtype=int)
             nStep = len(gpe.rates)
             k = np.clip(np.round(at / gpe.dt).astype(int), 0, nStep - 1)
             cnt = np.zeros((len(stnGids), nStep), dtype=np.uint16)
@@ -338,6 +338,8 @@ def save_metrics(sim, cfg, gpe=None):
                             gids=np.array(sg, dtype=np.int32), t0=cfg.metrics_t0, t1=cfg.duration,
                             axis=np.array([(cells[g].tags['xnorm'] + cells[g].tags['ynorm']) / 2 for g in sg]))
     np.savez_compressed(f'{cfg.filename}_spikes.npz', **d)
+    if not getattr(cfg, 'metrics_in_run', True):
+        return None
     return write_metrics(d, cfg.filename)
 
 

@@ -43,3 +43,4 @@ sweeps/sweetspot_fullPD_run.log
 sweeps/interventions_fullPD_*_run.log
 sweeps/scaleup_fullPD_run*.log
 sweeps/scaleup_regen58_run.log
+cluster/env.sh
