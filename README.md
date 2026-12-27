@@ -33,6 +33,8 @@ python src/sweep.py run sweeps/kir_block_gpe_beta.py --jobs 4
 python src/sweep.py summary sweeps/kir_block_gpe_beta.py
 ```
 
+Large networks over MPI, and Slurm scripts: see `cluster/README.md`.
+
 Check single-cell behaviour of PV+ and PV- cells (no synaptic input; firing/burst stats and `single_cell.png`):
 ```
 python src/single_cell.py

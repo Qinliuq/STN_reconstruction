@@ -134,12 +134,20 @@ def synapse_sites(cell_or_info, placement, n, rng, kind='gpe', cell_type=None):
             pools[k] = [(nm, L) for nm, d, L in dend if lo <= d < hi]
             if not pools[k]:
                 raise ValueError(f'synapse placement class {k!r} [{lo}, {hi}) um holds no sections')
-    out = []
-    for ci in rng.choice(len(names), size=n, p=p):
+    # vectorised rng.choice(p=...): one uniform per draw through the cumulative weights, so the random stream and the sites
+    # are those of one rng.choice call per site (needed at 5400 cells: 10^6 draws)
+    def cdf(q):
+        c = (q / q.sum()).cumsum()
+        return c / c[-1]
+    cls = cdf(p).searchsorted(rng.random(n), side='right')
+    u = rng.random(n)
+    out = np.empty(n, dtype=object)
+    for ci in np.unique(cls):
         pool = pools[names[ci]]
-        L = np.array([x[1] for x in pool], dtype=float)
-        out.append(pool[rng.choice(len(pool), p=L / L.sum())][0])
-    return out
+        k = cls == ci
+        out[k] = np.array([x[0] for x in pool], dtype=object)[
+            cdf(np.array([x[1] for x in pool], dtype=float)).searchsorted(u[k], side='right')]
+    return out.tolist()
 
 
 def axis_position(loc):

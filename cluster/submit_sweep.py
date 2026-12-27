@@ -30,8 +30,8 @@ ap.add_argument('--launcher', default='', help='default: mpiexec -n RANKS; e.g. 
 ap.add_argument('--only', nargs='*', help='run names (<label>_s<seed>) to submit; default all')
 ap.add_argument('--tag', default='', help='suffix of the output folder (e.g. one per rank count)')
 ap.add_argument('--no-metrics', action='store_true')
-ap.add_argument('--metrics-mem', default='12G')
-ap.add_argument('--metrics-time', default='01:00:00')
+ap.add_argument('--metrics-mem', default='4G')
+ap.add_argument('--metrics-time', default='00:20:00')
 ap.add_argument('--submit', action='store_true')
 a = ap.parse_args()
 if not os.path.isfile(a.env):
