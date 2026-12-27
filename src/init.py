@@ -1,5 +1,11 @@
-from netpyne import sim
 import sys
+
+try:
+    import parallel
+except ImportError:
+    import src.parallel as parallel
+parallel.init()  # MPI if '-mpi' is on the command line (src/parallel.py); otherwise nothing
+from netpyne import sim
 
 # TODO: can't avoid this hack?
 isBatchRun = sys.argv[0][-5:] == 'nrniv'
@@ -27,7 +33,13 @@ if getattr(cfg, 'recordLFP', None):  # NetPyNE 1.1.1 LFP under NEURON 9 (src/lfp
         import src.lfp_compat as lfp_compat
     lfp_compat.install()
 
+if parallel.active():
+    parallel.check_supported(cfg)
+    parallel.install_wiring()
+parallel.mark('params_and_cortex')
+
 sim.create(netParams, cfg)
+parallel.mark('create_and_connect')
 
 for cell in sim.net.cells:
     if cell.tags.get('cellType') in ['PVP_cell', 'PVN_cell']:
@@ -54,8 +66,11 @@ if getattr(cfg, 'katp_dist', None) and katp_state_factor(cfg) > 0:
     _si.CELL_SCALES['katp_gbar_cell'] = _np.concatenate(_logged).astype(_np.float64)
 # STN-STN in-degree per cell (logged for the scale-up, cfg.stn_stn_ref_cells)
 import numpy as _np2
-_stnGids = {c.gid for c in sim.net.cells if c.tags.get('pop') in ('PVP_pop', 'PVN_pop')}  # not the LFP shell (cfg.lfp_shell)
-_inDeg = _np2.array([sum(1 for cn in c.conns if cn.get('preGid') in _stnGids) for c in sim.net.cells if c.gid in _stnGids], dtype=_np2.float32)
+_stnGids = set(_si.stn_table(sim)['gids'])  # not the LFP shell (cfg.lfp_shell)
+_own = sorted((c for c in sim.net.cells if c.gid in _stnGids), key=lambda c: c.gid)
+_inDeg = _np2.array([sum(1 for cn in c.conns if cn.get('preGid') in _stnGids) for c in _own], dtype=_np2.float32)
+if parallel.active():
+    _inDeg = _np2.concatenate([v for v in parallel.allgather(_inDeg)])[_np2.argsort(_np2.concatenate(parallel.allgather([c.gid for c in _own])))]
 _si.CELL_SCALES['stn_in_degree'] = _inDeg
 print(f'STN cells: {len(_inDeg)}; STN-STN in-degree mean {_inDeg.mean():.2f} (sd {_inDeg.std():.2f})')
 set_ion_styles()
@@ -66,11 +81,28 @@ if getattr(cfg, 'lfp_shell', None):  # LFP soft-boundary shell: tonic healthy GP
 apply_CSF_Bevan()
 
 # GPe input: closed loop with the STN spikes, so the simulation is run in steps of cfg.gpe_dt (replaces sim.simulate())
+if parallel.active():
+    _si.create_direct_cortex(sim, cfg, netParams.synMechParams['glut'])
 gpe = GPeFeedback(sim, cfg, netParams.synMechParams['GABA'])
+parallel.mark('inputs')
 gpe.run()
-sim.gatherData()
-gpe.save()
-save_metrics(sim, cfg, gpe)
-gpe.plot(f'{sim.cfg.filename}_GPe_rates.png')
-sim.analyze()
+parallel.mark('run')
+parallel.read_solver_times(sim.pc)
+if not parallel.active():
+    sim.gatherData()
+    gpe.save()
+    save_metrics(sim, cfg, gpe)
+    gpe.plot(f'{sim.cfg.filename}_GPe_rates.png')
+    sim.analyze()
+else:
+    parallel.gather_data(sim)
+    gpe.gather()
+    if parallel.rank() == 0:
+        gpe.save()
+        # with cfg.metrics_in_run = False only spikes and LFP are written here; the metrics are then computed on one core
+        # (python src/network_metrics.py <run dir>) instead of with every rank waiting
+        save_metrics(sim, cfg, gpe)
+    parallel.mark('gather_and_save')
+    parallel.save_timing(cfg, {'gpe_step_s': gpe.stepSeconds})
+    sim.pc.barrier()
 
